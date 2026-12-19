@@ -11,6 +11,7 @@
     padding: var(--space-4);
     border: var(--border);
     border-radius: var(--radius);
+    corner-shape: var(--corner-shape);
     background: var(--secondary-bg-color);
     color: var(--text-color);
     text-align: center;
@@ -20,6 +21,7 @@
   .tg-upload--dashed {
     border: 0.2rem dashed var(--section-separator-color);
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
   }
   .tg-upload:focus-within {
     outline: 2px solid var(--text-link);
@@ -41,6 +43,7 @@
     block-size: 10rem;
     object-fit: cover;
     border-radius: var(--radius);
+    corner-shape: var(--corner-shape);
   }
   .tg-upload__actions {
     display: flex;
@@ -62,6 +65,7 @@
     padding: 0;
     border: var(--border);
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
     list-style: none;

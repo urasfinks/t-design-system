@@ -1,3 +1,4 @@
+@use '../base/corners';
 @use '../base';
 @layer tds.components {
   .tg-upload {
@@ -10,7 +11,7 @@
     min-block-size: 6rem;
     padding: var(--space-4);
     border: var(--border);
-    border-radius: var(--radius);
+    @include corners.apply(var(--radius));
     background: var(--secondary-bg-color);
     color: var(--text-color);
     text-align: center;
@@ -19,7 +20,7 @@
 
     &--dashed {
       border: .2rem dashed var(--section-separator-color);
-      border-radius: var(--radius-lg);
+      @include corners.apply(var(--radius-lg));
     }
 
     &:focus-within {
@@ -44,7 +45,7 @@
       max-inline-size: 100%;
       block-size: 10rem;
       object-fit: cover;
-      border-radius: var(--radius);
+      @include corners.apply(var(--radius));
     }
 
     &__actions {
@@ -70,7 +71,7 @@
     margin: 0;
     padding: 0;
     border: var(--border);
-    border-radius: var(--radius-lg);
+    @include corners.apply(var(--radius-lg));
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
     list-style: none;

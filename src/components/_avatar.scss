@@ -1,3 +1,4 @@
+@use '../base/corners';
 @use '../base/focus';
 @use 'media-surface';
 @use 'hit-target';
@@ -13,7 +14,7 @@
     block-size: var(--icon-avatar);
     padding: var(--space-1);
     border: 2px solid transparent;
-    border-radius: 50%;
+    @include corners.apply(50%);
     background: transparent;
     vertical-align: middle;
     // An avatar is a picture, not text: no I-beam and no accidental selection of initials.
@@ -41,7 +42,7 @@
       display: block;
       inline-size: 100%;
       block-size: 100%;
-      border-radius: inherit;
+      @include corners.apply(inherit);
       @include media-surface.clip;
 
       & img {
@@ -58,7 +59,7 @@
       justify-content: center;
       inline-size: 100%;
       block-size: 100%;
-      border-radius: inherit;
+      @include corners.apply(inherit);
       // An opaque fill (the same as a secondary button): overlapping avatars in a group
       // must not show through each other.
       background: var(--surface-muted);
@@ -120,7 +121,7 @@
         inline-size: max-content;
         min-inline-size: var(--icon-avatar);
         padding-inline: var(--space-2);
-        border-radius: var(--icon-avatar);
+        @include corners.apply(var(--icon-avatar));
       }
     }
   }
@@ -149,7 +150,7 @@
     padding: .125rem .5rem;
     // A status is information, not an action: no outline at rest.
     border: 0;
-    border-radius: var(--radius-pill);
+    @include corners.apply(var(--radius-pill));
     background: var(--control-idle-bg);
     color: var(--text-color);
     line-height: 1.25;
@@ -187,7 +188,7 @@
     flex: 0 0 auto;
     inline-size: .375rem;
     block-size: .375rem;
-    border-radius: 50%;
+    @include corners.apply(50%);
     background: currentColor;
   }
 }

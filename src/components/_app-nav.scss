@@ -1,3 +1,4 @@
+@use '../base/corners';
 @use '../base/focus';
 @use '../base';
 @use 'floating';
@@ -114,7 +115,7 @@
     min-block-size: var(--control-h);
     padding: 0 var(--space-3);
     border: 0;
-    border-radius: var(--radius-inset);
+    @include corners.apply(var(--radius-inset));
     background: var(--control-idle-bg, transparent);
     color: var(--text-color);
     text-decoration: none;
@@ -183,7 +184,7 @@
     max-inline-size: 100%;
     padding: var(--space-1);
     border: var(--border);
-    border-radius: var(--radius-control);
+    @include corners.apply(var(--radius-control));
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
     overflow-x: auto;
@@ -196,7 +197,7 @@
     min-block-size: 2.25rem;
     padding: 0 var(--space-3);
     border: 0;
-    border-radius: var(--radius-inset);
+    @include corners.apply(var(--radius-inset));
     background: var(--control-idle-bg, transparent);
     color: var(--text-color);
     cursor: pointer;
@@ -227,7 +228,7 @@
     @media (hover: hover) and (pointer: fine) { &:hover { color: var(--text-color); } }
     &:is([aria-current='location'], [aria-current='true']) { border-inline-start-color: var(--accent-main); color: var(--text-color); }
     &--nested { padding-inline-start: calc(var(--space-3) + var(--space-4)); }
-    &#{focus.$visible} { outline: 2px solid var(--text-link); outline-offset: -2px; border-radius: var(--radius-xs); }
+    &#{focus.$visible} { outline: 2px solid var(--text-link); outline-offset: -2px; @include corners.apply(var(--radius-xs)); }
     @media (pointer: coarse) { padding-block: var(--space-2); }
   }
 }

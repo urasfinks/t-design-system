@@ -1,3 +1,4 @@
+@use '../base/corners';
 @use 'media-surface';
 @use '../base';
 
@@ -10,7 +11,7 @@
     min-inline-size: 1.5em;
     padding: .125em .4em;
     border: 1px solid var(--border-subtle-color);
-    border-radius: var(--radius-xs);
+    @include corners.apply(var(--radius-xs));
     background: var(--background-muted);
     color: var(--text-color);
     font-family: var(--font-family-mono);
@@ -29,7 +30,7 @@
     margin: 0;
     padding: var(--space-3);
     border: 0;
-    border-radius: var(--radius-inset);
+    @include corners.apply(var(--radius-inset));
     background: var(--background-muted);
     color: var(--text-color);
     font-family: var(--font-family-mono);
@@ -80,7 +81,7 @@
       mask: var(--icon-mask-check) center / contain no-repeat;
     }
     &--off { color: var(--text-secondary); }
-    &--off::before { block-size: 2px; margin-block-start: .5625rem; border-radius: 1px; background: var(--text-secondary); mask: none; }
+    &--off::before { block-size: 2px; margin-block-start: .5625rem; @include corners.apply(1px); background: var(--text-secondary); mask: none; }
   }
 
   // Testimonial: a quote with its author. The quote mark is decoration; the rating is
@@ -93,7 +94,7 @@
     margin: 0;
     padding: var(--space-5);
     border: var(--border);
-    border-radius: var(--radius-lg);
+    @include corners.apply(var(--radius-lg));
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
     &:has(> .tg-testimonial__media) {

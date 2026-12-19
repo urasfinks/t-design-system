@@ -17,10 +17,21 @@
     --font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
     --fs-display: clamp(1.5rem, 1.3rem + 1vw, 2rem);
-    --radius-xs: .5rem;
-    --radius-sm: .625rem;
-    --radius: .75rem;
-    --radius-lg: 1rem;
+    --corner-shape: superellipse(1.5);
+    --radius-xs: .5625rem;
+    --radius-sm: .6875rem;
+    --radius: .875rem;
+    --radius-lg: 1.3125rem;
+  }
+  @supports (corner-shape: superellipse(1.5)) {
+    :root {
+      --radius-xs: .6875rem;
+      --radius-sm: .875rem;
+      --radius: 1.125rem;
+      --radius-lg: 1.75rem;
+    }
+  }
+  :root {
     --radius-pill: 9999px;
     --radius-control: var(--radius);
     --radius-inset: calc(var(--radius-control) - var(--space-1));
@@ -73,7 +84,7 @@
     --progress-duration: 1s;
     --progress-stripe-speed: .8s;
     --progress-stripe-size: 1.5rem;
-    --progress-stripe-blur: 2px;
+    --progress-stripe-blur: 0px;
     --on-fill-detail-color: rgb(from var(--color-white) r g b / 0.32);
     --progress-stripe-color: var(--on-fill-detail-color);
     --safe-area-bottom: env(safe-area-inset-bottom, 0px);
@@ -86,7 +97,8 @@
     --text-chroma-ceiling: .14;
     --border-color: rgb(from var(--text-color) r g b / 0.08);
     --border-subtle-color: rgb(from var(--text-color) r g b / 0.04);
-    --border: 1px solid var(--border-color);
+    --border-width: 1px;
+    --border: var(--border-width) solid var(--border-color);
     --border-transparent: 1px solid var(--border-subtle-color);
     --background-main: var(--bg-color);
     --background-raised: oklab(from var(--bg-color) clamp(var(--panel-lightness-floor), calc(l + var(--panel-lightness-rise)), 1) a b);
@@ -159,8 +171,9 @@
     --surface-bg: var(--section-color);
     --floating-bg: var(--section-color);
     --floating-color: var(--text-color);
-    --floating-border: var(--border);
-    --floating-shadow: var(--shadow-overlay);
+    --floating-border: 2px solid transparent;
+    --floating-shadow: inset 0 0 0 var(--border-width) var(--border-color),
+      var(--shadow-control), 0 .25rem .75rem var(--overlay-shadow-color);
     --ring-bg: var(--background-main);
     --surface-muted: var(--secondary-bg-color);
     --control-hover-surface: var(--surface-bg);
@@ -168,7 +181,8 @@
     --media-viewer-bg: rgb(from var(--background-main) r g b / 0.97);
     --overlay-text: var(--color-white);
     --shadow-control: 0 1px 3px rgb(from var(--color-black) r g b / 0.12);
-    --shadow-overlay: 0 .75rem 3rem rgb(from var(--color-black) r g b / 0.2);
+    --overlay-shadow-color: rgb(from var(--color-black) r g b / 0.2);
+    --shadow-overlay: 0 .75rem 3rem var(--overlay-shadow-color);
   }
   @media (prefers-contrast: more) {
     :root {
@@ -446,6 +460,7 @@
     padding-block: var(--space-2);
     padding-inline: var(--space-4);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
   }
   .tg-btn--ghost {
     --control-color: var(--text-link);
@@ -462,9 +477,11 @@
     min-inline-size: var(--control-h);
     padding-inline: var(--space-2);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
   }
   .tg-btn--pill, .tg-icon-btn--pill {
     border-radius: var(--radius-pill);
+    corner-shape: round;
   }
   .tg-btn--primary, .tg-icon-btn--primary {
     --control-idle-bg: var(--action-bg);
@@ -509,6 +526,7 @@
   .tg-chip {
     padding-inline: var(--space-3);
     border-radius: var(--radius-pill);
+    corner-shape: round;
   }
   .tg-chip:is([aria-pressed=true], [aria-checked=true]) {
     --control-idle-bg: var(--action-bg);
@@ -589,10 +607,12 @@
     .tg-btn-group--attached > :first-child {
       border-start-start-radius: var(--radius-control);
       border-start-end-radius: var(--radius-control);
+      corner-shape: var(--corner-shape);
     }
     .tg-btn-group--attached > :last-child {
       border-end-start-radius: var(--radius-control);
       border-end-end-radius: var(--radius-control);
+      corner-shape: var(--corner-shape);
     }
     .tg-btn-group--attached > *::before {
       inset-block: 0 auto;
@@ -616,7 +636,15 @@
     padding: var(--space-1);
     border: var(--floating-border);
     border-radius: var(--radius-control);
-    background: var(--floating-bg);
+    corner-shape: var(--corner-shape);
+    background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media (forced-colors: active) {
+    .tg-menu {
+      background: Canvas padding-box;
+    }
+  }
+  .tg-menu {
     --ring-bg: var(--floating-bg);
     color: var(--floating-color);
     box-shadow: var(--floating-shadow);
@@ -677,6 +705,7 @@
     padding: var(--space-2) var(--space-3);
     border: 0;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg, transparent);
     color: inherit;
     font: inherit;
@@ -732,6 +761,7 @@
     inline-size: 0.375rem;
     block-size: 0.375rem;
     border-radius: 50%;
+    corner-shape: round;
     mask: none;
   }
   .tg-menu__item[aria-haspopup=menu]::after {
@@ -786,6 +816,7 @@
       margin: var(--space-2);
       margin-block-end: calc(var(--space-2) + var(--safe-area-bottom));
       border-radius: var(--radius-lg);
+      corner-shape: var(--corner-shape);
     }
   }
   @media (forced-colors: active) {
@@ -825,6 +856,7 @@
     padding: var(--space-2) var(--space-3);
     border: var(--border-field);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background-color: var(--field-bg);
     color: var(--text-color);
     line-height: 1.5;
@@ -893,6 +925,7 @@
     padding-block: var(--space-2);
     padding-inline: var(--space-4);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     margin-inline: 0 var(--space-3);
     font-family: inherit;
   }
@@ -961,6 +994,7 @@
   }
   .tg-check {
     border-radius: calc(var(--choice-size) / 4);
+    corner-shape: var(--corner-shape);
   }
   .tg-check:checked::before {
     content: "";
@@ -978,12 +1012,14 @@
   }
   .tg-radio {
     border-radius: 50%;
+    corner-shape: round;
   }
   .tg-radio:checked::before {
     content: "";
     inline-size: calc(var(--choice-size) * 0.42);
     block-size: calc(var(--choice-size) * 0.42);
     border-radius: inherit;
+    corner-shape: inherit;
     background: var(--button-text-color);
   }
   @media (forced-colors: active) {
@@ -1018,6 +1054,7 @@
     padding: 0 0.125rem;
     border: 0;
     border-radius: var(--radius-pill);
+    corner-shape: round;
     background: transparent;
     cursor: pointer;
     isolation: isolate;
@@ -1030,6 +1067,7 @@
     z-index: -1;
     border: 1px solid var(--switch-border-color);
     border-radius: inherit;
+    corner-shape: inherit;
     background: var(--switch-track-color);
     transition: background-color var(--duration) var(--ease), border-color var(--duration) var(--ease);
   }
@@ -1045,6 +1083,7 @@
     inline-size: calc(var(--h) - 0.25rem);
     block-size: calc(var(--h) - 0.25rem);
     border-radius: 50%;
+    corner-shape: round;
     background: var(--switch-knob-color);
     transition: transform var(--duration) var(--ease);
   }
@@ -1088,6 +1127,7 @@
     min-block-size: var(--control-h);
     border: var(--border-field);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--field-bg);
   }
   .tg-input-group:focus-within {
@@ -1183,9 +1223,11 @@
     min-block-size: 0;
     border: 0;
     border-radius: 0 calc(var(--radius-control) - 1px) calc(var(--radius-control) - 1px) 0;
+    corner-shape: var(--corner-shape);
   }
   .tg-input-group__action:dir(rtl) {
     border-radius: calc(var(--radius-control) - 1px) 0 0 calc(var(--radius-control) - 1px);
+    corner-shape: var(--corner-shape);
   }
   .tg-input-group__action:focus-visible {
     outline-offset: -3px;
@@ -1201,6 +1243,7 @@
     padding-inline-start: var(--space-3);
     border: var(--border-field);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--field-bg);
   }
   .tg-copy:focus-within {
@@ -1273,6 +1316,7 @@
       inline-size: 100%;
       margin: 0;
       border-radius: var(--radius-inset);
+      corner-shape: var(--corner-shape);
     }
   }
   .tg-requirements {
@@ -1297,6 +1341,7 @@
     margin-block-start: calc((1lh - 1rem) / 2);
     border: 2px solid var(--control-border-color);
     border-radius: 50%;
+    corner-shape: round;
   }
   .tg-requirements__item[data-met=true] {
     color: var(--text-link);
@@ -1330,6 +1375,7 @@
     padding: var(--space-4);
     border: var(--border);
     border-radius: var(--radius);
+    corner-shape: var(--corner-shape);
     background: var(--secondary-bg-color);
     color: var(--text-color);
     text-align: center;
@@ -1339,6 +1385,7 @@
   .tg-upload--dashed {
     border: 0.2rem dashed var(--section-separator-color);
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
   }
   .tg-upload:focus-within {
     outline: 2px solid var(--text-link);
@@ -1360,6 +1407,7 @@
     block-size: 10rem;
     object-fit: cover;
     border-radius: var(--radius);
+    corner-shape: var(--corner-shape);
   }
   .tg-upload__actions {
     display: flex;
@@ -1381,6 +1429,7 @@
     padding: 0;
     border: var(--border);
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
     list-style: none;
@@ -1437,6 +1486,7 @@
     min-inline-size: 0;
     border: var(--panel-border, var(--border));
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
     color: var(--panel-color, inherit);
@@ -1458,6 +1508,7 @@
   .tg-card__media {
     margin: calc(var(--card-padding) * -1) calc(var(--card-padding) * -1) 0;
     border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+    corner-shape: var(--corner-shape);
     clip-path: var(--media-clip, border-box);
     mask-image: var(--media-mask, linear-gradient(var(--mask-opaque), var(--mask-opaque)));
     background: var(--background-muted);
@@ -1492,6 +1543,7 @@
     z-index: -1;
     margin: 0;
     border-radius: inherit;
+    corner-shape: inherit;
   }
   .tg-card--overlay > .tg-card__media > :is(img, video, picture) {
     block-size: 100%;
@@ -1578,6 +1630,7 @@
     inset: 0;
     z-index: 1;
     border-radius: inherit;
+    corner-shape: inherit;
   }
   .tg-stat {
     display: grid;
@@ -1673,6 +1726,7 @@
     gap: var(--space-3);
     padding: var(--space-3) var(--space-4);
     border-radius: var(--radius);
+    corner-shape: var(--corner-shape);
     background: var(--header-bg-color);
   }
   .tg-header-secondary {
@@ -1724,6 +1778,7 @@
     padding: var(--space-1);
     border: var(--border);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--secondary-bg-color);
     overflow-x: auto;
     scrollbar-width: thin;
@@ -1738,6 +1793,7 @@
     padding: var(--space-2) var(--space-4);
     border: 0;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg);
     color: var(--text-secondary);
     cursor: pointer;
@@ -1766,6 +1822,7 @@
     padding: var(--space-1);
     border: var(--border);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--secondary-bg-color);
     overflow-x: auto;
     scrollbar-width: thin;
@@ -1790,6 +1847,7 @@
     padding: var(--space-2) var(--space-4);
     border: 0;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg);
     color: var(--text-secondary);
     cursor: pointer;
@@ -1804,6 +1862,7 @@
     inset: 0;
     margin: 0;
     border-radius: inherit;
+    corner-shape: inherit;
     opacity: 0;
     cursor: inherit;
     appearance: none;
@@ -1830,6 +1889,7 @@
     padding: var(--space-1);
     border: var(--border);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--secondary-bg-color);
   }
   .tg-tabs--vertical {
@@ -1926,6 +1986,7 @@
     min-block-size: var(--control-h);
     padding-inline: var(--space-3);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg, transparent);
     color: var(--text-secondary);
     text-decoration: none;
@@ -1958,6 +2019,7 @@
     padding-inline: var(--space-3);
     border: 0;
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg, transparent);
     color: var(--text-color);
     font-variant-numeric: tabular-nums;
@@ -2006,6 +2068,7 @@
     padding: var(--space-2);
     border: 0;
     border-radius: var(--radius-sm);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg);
     color: var(--text-secondary);
     text-decoration: none;
@@ -2033,6 +2096,7 @@
     padding: var(--space-2);
     border: 0;
     border-radius: 50%;
+    corner-shape: round;
     background: transparent;
     color: var(--text-link);
     cursor: pointer;
@@ -2042,6 +2106,7 @@
     inline-size: 0.625rem;
     block-size: 0.625rem;
     border-radius: 50%;
+    corner-shape: round;
     background: var(--section-separator-color);
   }
   .tg-dot:is([aria-current=true], [aria-current=page])::after {
@@ -2060,6 +2125,7 @@
     padding: var(--space-1);
     border: 2px solid transparent;
     border-radius: 50%;
+    corner-shape: round;
     background: transparent;
     vertical-align: middle;
     -webkit-user-select: none;
@@ -2084,6 +2150,7 @@
     inline-size: 100%;
     block-size: 100%;
     border-radius: inherit;
+    corner-shape: inherit;
     clip-path: var(--media-clip, border-box);
     mask-image: var(--media-mask, linear-gradient(var(--mask-opaque), var(--mask-opaque)));
   }
@@ -2100,6 +2167,7 @@
     inline-size: 100%;
     block-size: 100%;
     border-radius: inherit;
+    corner-shape: inherit;
     background: var(--surface-muted);
     color: var(--avatar-initials-color);
     text-transform: uppercase;
@@ -2158,6 +2226,7 @@
     min-inline-size: var(--icon-avatar);
     padding-inline: var(--space-2);
     border-radius: var(--icon-avatar);
+    corner-shape: round;
   }
   .tg-avatar-group__more {
     background: var(--background-muted);
@@ -2180,6 +2249,7 @@
     padding: 0.125rem 0.5rem;
     border: 0;
     border-radius: var(--radius-pill);
+    corner-shape: round;
     background: var(--control-idle-bg);
     color: var(--text-color);
     line-height: 1.25;
@@ -2213,6 +2283,7 @@
     inline-size: 0.375rem;
     block-size: 0.375rem;
     border-radius: 50%;
+    corner-shape: round;
     background: currentColor;
   }
 }
@@ -2260,6 +2331,7 @@
     border: var(--border);
     color: var(--text-color);
     border-radius: var(--radius);
+    corner-shape: var(--corner-shape);
     background: var(--section-bg-color);
     --ring-bg: var(--section-bg-color);
     overflow-wrap: anywhere;
@@ -2269,6 +2341,7 @@
     color: var(--button-text-color);
     border-color: transparent;
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
   }
   .tg-notice--destructive {
     background: var(--notice-danger-bg);
@@ -2326,6 +2399,7 @@
     min-block-size: var(--control-h);
     padding: var(--space-2) var(--space-3);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     color: var(--text-color);
     overflow-wrap: anywhere;
   }
@@ -2338,6 +2412,7 @@
     appearance: none;
     border: 0;
     border-radius: inherit;
+    corner-shape: inherit;
     overflow: hidden;
     background: var(--progress-track-color);
     pointer-events: none;
@@ -2362,6 +2437,7 @@
     appearance: none;
     border: 0;
     border-radius: var(--radius-pill);
+    corner-shape: round;
     background: var(--progress-track-color);
     overflow: hidden;
     color: var(--progress-color);
@@ -2369,14 +2445,17 @@
   .tg-progress::-webkit-progress-bar {
     background: var(--progress-track-color);
     border-radius: var(--radius-pill);
+    corner-shape: round;
   }
   .tg-progress::-webkit-progress-value {
     background: var(--progress-color);
     border-radius: var(--radius-pill);
+    corner-shape: round;
   }
   .tg-progress::-moz-progress-bar {
     background: var(--progress-color);
     border-radius: var(--radius-pill);
+    corner-shape: round;
   }
   .tg-progress__bar {
     display: block;
@@ -2419,6 +2498,7 @@
     border: 2px solid currentColor;
     border-inline-end-color: transparent;
     border-radius: 50%;
+    corner-shape: round;
     animation: tg-spin 0.8s linear infinite;
     vertical-align: middle;
   }
@@ -2439,7 +2519,15 @@
     padding: var(--space-3) var(--space-5);
     border: var(--floating-border);
     border-radius: var(--radius);
-    background: var(--floating-bg);
+    corner-shape: var(--corner-shape);
+    background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media (forced-colors: active) {
+    .tg-toast {
+      background: Canvas padding-box;
+    }
+  }
+  .tg-toast {
     --ring-bg: var(--floating-bg);
     color: var(--floating-color);
     box-shadow: var(--floating-shadow);
@@ -2485,7 +2573,15 @@
     padding: 0;
     border: var(--floating-border);
     border-radius: var(--radius-lg);
-    background: var(--floating-bg);
+    corner-shape: var(--corner-shape);
+    background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media (forced-colors: active) {
+    dialog.tg-modal {
+      background: Canvas padding-box;
+    }
+  }
+  dialog.tg-modal {
     --ring-bg: var(--floating-bg);
     color: var(--floating-color);
     box-shadow: var(--floating-shadow);
@@ -2617,6 +2713,7 @@
     border-radius: 0;
     border-start-start-radius: var(--radius-lg);
     border-end-start-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
   }
   dialog.tg-modal--side[open] {
     animation: tg-slide-in var(--duration) var(--ease);
@@ -2703,6 +2800,7 @@
   .tg-ripple--inline {
     display: inline-flex;
     border-radius: var(--radius-pill);
+    corner-shape: round;
   }
   .tg-ripple__wave, .tg-ripple__ring, .tg-ripple__wash {
     position: absolute;
@@ -2711,6 +2809,7 @@
   }
   .tg-ripple__wave {
     border-radius: 50%;
+    corner-shape: round;
     background: var(--ripple-color);
     transform: translate(-50%, -50%) scale(0);
     inline-size: var(--ripple-size, 0px);
@@ -2720,6 +2819,7 @@
   .tg-ripple__ring, .tg-ripple__wash {
     inset: 0;
     border-radius: inherit;
+    corner-shape: inherit;
     opacity: 0;
   }
   .tg-ripple__ring {
@@ -2773,6 +2873,7 @@
     background: var(--background-panel);
     --ring-bg: var(--background-panel);
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     -webkit-tap-highlight-color: transparent;
   }
   .tg-glass > * {
@@ -2889,6 +2990,7 @@
     inset: 0;
     z-index: -1;
     border-radius: inherit;
+    corner-shape: inherit;
     pointer-events: none;
   }
   :is(.tg-effect-sheen, .tg-effect-border-beam, .tg-effect-spotlight):is(:disabled, [aria-disabled=true], [aria-busy=true], :has(:disabled))::before,
@@ -2930,6 +3032,7 @@
     inline-size: 22rem;
     aspect-ratio: 1;
     border-radius: 50%;
+    corner-shape: round;
     background: radial-gradient(closest-side, var(--accent-main), transparent);
     opacity: 0;
     translate: calc(var(--pointer-x, 0px) - 50%) calc(var(--pointer-y, 0px) - 50%);
@@ -2943,6 +3046,7 @@
     inline-size: 100%;
     block-size: 100%;
     border-radius: inherit;
+    corner-shape: inherit;
     background: var(--effect-layer-bg, var(--background-main));
     color: var(--accent-main);
     pointer-events: none;
@@ -2954,6 +3058,7 @@
   .tg-carousel[data-tg-effect=ripple] > .tg-carousel__viewport {
     grid-area: 1/1;
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     clip-path: var(--media-clip, border-box);
     mask-image: var(--media-mask, linear-gradient(var(--mask-opaque), var(--mask-opaque)));
   }
@@ -2963,6 +3068,7 @@
     grid-area: 1/1;
     z-index: 1;
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     clip-path: var(--media-clip, border-box);
     mask-image: var(--media-mask, linear-gradient(var(--mask-opaque), var(--mask-opaque)));
     background: none;
@@ -3160,6 +3266,7 @@
   .tg-card-border-radius {
     border: var(--border);
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
   }
   .tg-no-radius-top {
     border-start-start-radius: 0;
@@ -3312,7 +3419,15 @@
     padding: var(--space-1);
     border: var(--floating-border);
     border-radius: var(--radius-control);
-    background: var(--floating-bg);
+    corner-shape: var(--corner-shape);
+    background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media (forced-colors: active) {
+    .tg-toolbar--floating {
+      background: Canvas padding-box;
+    }
+  }
+  .tg-toolbar--floating {
     --ring-bg: var(--floating-bg);
     color: var(--floating-color);
     box-shadow: var(--floating-shadow);
@@ -3447,6 +3562,7 @@
   .tg-message__body code {
     padding: 0.1em 0.35em;
     border-radius: var(--radius-xs);
+    corner-shape: var(--corner-shape);
     background: var(--background-muted);
     font-family: var(--font-family-mono);
   }
@@ -3454,6 +3570,7 @@
     overflow-x: auto;
     padding: var(--space-3) var(--space-4);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--background-muted);
     font-family: var(--font-family-mono);
     line-height: 1.5;
@@ -3470,7 +3587,9 @@
   .tg-message--user > .tg-message__body {
     padding: var(--space-2) var(--space-4);
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     border-end-end-radius: var(--radius-xs);
+    corner-shape: var(--corner-shape);
     background: var(--background-muted);
   }
   .tg-message__meta {
@@ -3490,6 +3609,7 @@
     margin-inline-start: 0.125em;
     vertical-align: text-bottom;
     border-radius: 1px;
+    corner-shape: var(--corner-shape);
     background: currentColor;
     animation: tg-caret 1s steps(2, jump-none) infinite;
   }
@@ -3573,6 +3693,7 @@
     z-index: -1;
     background: var(--background-panel);
     border-radius: var(--radius);
+    corner-shape: var(--corner-shape);
   }
   .tg-comment--focus-menu:has(.tg-menu:popover-open) .tg-menu:popover-open {
     pointer-events: auto;
@@ -3783,6 +3904,7 @@
     outline: 2px solid var(--text-link);
     outline-offset: 2px;
     border-radius: var(--radius-xs);
+    corner-shape: var(--corner-shape);
   }
   .tg-agent-step__detail > ul, .tg-agent-step__detail > ol {
     display: grid;
@@ -3804,6 +3926,7 @@
     padding: var(--space-4);
     border: var(--border);
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
   }
@@ -3869,11 +3992,20 @@
     overscroll-behavior: contain;
     border: var(--floating-border);
     border-radius: 0;
-    background: var(--floating-bg);
+    corner-shape: var(--corner-shape);
+    background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media (forced-colors: active) {
+    .tg-bottom-panel {
+      background: Canvas padding-box;
+    }
+  }
+  .tg-bottom-panel {
     --ring-bg: var(--floating-bg);
     color: var(--floating-color);
     box-shadow: var(--floating-shadow);
     border-block-end: 0;
+    corner-shape: var(--corner-shape);
     border-start-start-radius: var(--radius-lg);
     border-start-end-radius: var(--radius-lg);
     border-end-start-radius: 0;
@@ -3884,6 +4016,16 @@
     --panel-border: var(--floating-border);
     --panel-color: var(--floating-color);
     --panel-shadow: var(--floating-shadow);
+  }
+  .tg-bottom-panel--list > .tg-list {
+    background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media (forced-colors: active) {
+    .tg-bottom-panel--list > .tg-list {
+      background: Canvas padding-box;
+    }
+  }
+  .tg-bottom-panel--list {
     inline-size: min(100%, var(--bottom-panel-width, var(--layout-reading-width)));
     padding: var(--space-4);
     padding-block-end: max(var(--space-4), var(--safe-area-bottom));
@@ -3970,6 +4112,7 @@
     padding-inline: var(--space-3) 0;
     border: var(--border-field);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--field-bg);
   }
   .tg-search:focus-within {
@@ -4065,6 +4208,7 @@
     min-inline-size: 0;
     border: var(--border);
     border-radius: var(--disclosure-radius-start) var(--disclosure-radius-start) var(--disclosure-radius-end) var(--disclosure-radius-end);
+    corner-shape: var(--corner-shape);
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
   }
@@ -4104,6 +4248,7 @@
     min-block-size: var(--control-h);
     padding: var(--disclosure-trigger-padding, var(--disclosure-default-padding, var(--space-3) var(--space-4)));
     border-radius: var(--disclosure-inner-start) var(--disclosure-inner-start) var(--disclosure-inner-end) var(--disclosure-inner-end);
+    corner-shape: var(--corner-shape);
     cursor: pointer;
     overflow-wrap: anywhere;
   }
@@ -4134,16 +4279,19 @@
     inline-size: 100%;
     block-size: var(--control-h);
     border-radius: var(--radius-sm);
+    corner-shape: var(--corner-shape);
     background: var(--background-muted);
   }
   .tg-skeleton--text {
     block-size: 1em;
     border-radius: var(--radius-xs);
+    corner-shape: var(--corner-shape);
   }
   .tg-skeleton--circle {
     inline-size: var(--control-h);
     aspect-ratio: 1;
     border-radius: 50%;
+    corner-shape: round;
   }
   .tg-table-wrap {
     min-inline-size: 0;
@@ -4151,6 +4299,7 @@
     overflow-x: auto;
     border: var(--border);
     border-radius: var(--radius);
+    corner-shape: var(--corner-shape);
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
   }
@@ -4230,6 +4379,7 @@
     padding: var(--space-1) var(--space-2);
     border: 0;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg, transparent);
     text-align: start;
     cursor: pointer;
@@ -4258,6 +4408,7 @@
     gap: var(--space-2);
     padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--background-muted);
   }
   .tg-bulk-bar > [role=status] {
@@ -4453,6 +4604,7 @@
     padding: var(--space-4);
     border: var(--border);
     border-radius: var(--radius);
+    corner-shape: var(--corner-shape);
   }
   .tg-fieldset legend {
     padding-inline: var(--space-2);
@@ -4463,6 +4615,7 @@
     padding: var(--space-3) var(--space-4);
     border: 1px solid transparent;
     border-radius: var(--radius);
+    corner-shape: var(--corner-shape);
     background: var(--notice-danger-bg);
     color: var(--text-color);
     overflow-wrap: anywhere;
@@ -4521,6 +4674,7 @@
     block-size: 6px;
     border: 0;
     border-radius: var(--radius-pill);
+    corner-shape: round;
     background: var(--range-track-bg, linear-gradient(to right, var(--accent-main) var(--range-progress, 50%), var(--background-muted) var(--range-progress, 50%)));
   }
   input[type=range].tg-range::-webkit-slider-thumb {
@@ -4530,6 +4684,7 @@
     margin-block-start: -5px;
     border: 0;
     border-radius: 50%;
+    corner-shape: round;
     background: var(--range-thumb-bg, var(--accent-main));
     box-shadow: 0 0 0 3px var(--range-thumb-ring, var(--ring-bg));
   }
@@ -4537,6 +4692,7 @@
     block-size: 6px;
     border: 0;
     border-radius: var(--radius-pill);
+    corner-shape: round;
     background: var(--range-track-bg, var(--background-muted));
   }
   input[type=range].tg-range::-moz-range-thumb {
@@ -4544,6 +4700,7 @@
     block-size: 16px;
     border: 0;
     border-radius: 50%;
+    corner-shape: round;
     background: var(--range-thumb-bg, var(--accent-main));
     box-shadow: 0 0 0 3px var(--range-thumb-ring, var(--ring-bg));
   }
@@ -4551,6 +4708,7 @@
     block-size: 6px;
     border: 0;
     border-radius: var(--radius-pill);
+    corner-shape: round;
     background: var(--range-progress-bg, var(--accent-main));
   }
   input[type=range].tg-range:disabled {
@@ -4611,6 +4769,7 @@
     padding: 0;
     border: var(--border);
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
     list-style: none;
@@ -4632,10 +4791,12 @@
   .tg-sortable__item:first-child {
     border-start-start-radius: inherit;
     border-start-end-radius: inherit;
+    corner-shape: inherit;
   }
   .tg-sortable__item:last-child {
     border-end-start-radius: inherit;
     border-end-end-radius: inherit;
+    corner-shape: inherit;
   }
   .tg-sortable__item > .tg-num, .tg-sortable__item > .tg-badge {
     margin-inline-start: auto;
@@ -4643,6 +4804,7 @@
   .tg-sortable__item[data-grabbed] {
     z-index: 2;
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     box-shadow: var(--shadow-overlay);
     transform: scale(1.01);
   }
@@ -4652,6 +4814,7 @@
     inset-inline: var(--space-2);
     block-size: 2px;
     border-radius: 1px;
+    corner-shape: var(--corner-shape);
     background: var(--accent-main);
   }
   .tg-sortable__item[data-drop=before]::before {
@@ -4670,6 +4833,7 @@
     padding: 0;
     border: 0;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg, transparent);
     color: var(--text-secondary);
     cursor: grab;
@@ -4702,6 +4866,7 @@
     z-index: -1;
     overflow: clip;
     border-radius: inherit;
+    corner-shape: inherit;
     pointer-events: none;
     opacity: 0.25;
   }
@@ -4770,7 +4935,15 @@
     padding: var(--space-1) var(--space-2);
     border: var(--floating-border);
     border-radius: var(--radius-sm);
-    background: var(--floating-bg);
+    corner-shape: var(--corner-shape);
+    background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media (forced-colors: active) {
+    .tg-tooltip {
+      background: Canvas padding-box;
+    }
+  }
+  .tg-tooltip {
     --ring-bg: var(--floating-bg);
     color: var(--floating-color);
     box-shadow: var(--floating-shadow);
@@ -5023,7 +5196,15 @@
     padding: var(--space-4);
     border: var(--floating-border);
     border-radius: var(--radius-lg);
-    background: var(--floating-bg);
+    corner-shape: var(--corner-shape);
+    background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media (forced-colors: active) {
+    .tg-hover-card {
+      background: Canvas padding-box;
+    }
+  }
+  .tg-hover-card {
     --ring-bg: var(--floating-bg);
     color: var(--floating-color);
     box-shadow: var(--floating-shadow);
@@ -5166,6 +5347,7 @@
     padding: var(--space-2) var(--space-3);
     border: 0;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg, transparent);
     color: inherit;
     font: inherit;
@@ -5238,6 +5420,7 @@
     padding: var(--space-3);
     border: 0;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: var(--background-muted);
     color: var(--text-color);
     font-family: var(--font-family-mono);
@@ -5253,6 +5436,7 @@
     padding: 0.125em 0.4em;
     border: 1px solid var(--border-subtle-color);
     border-radius: var(--radius-xs);
+    corner-shape: var(--corner-shape);
     background: var(--background-muted);
     color: var(--text-color);
     font-family: var(--font-family-mono);
@@ -5276,6 +5460,7 @@
     padding: 0.125em 0.4em;
     border: 1px solid var(--border-subtle-color);
     border-radius: var(--radius-xs);
+    corner-shape: var(--corner-shape);
     background: var(--background-muted);
     color: var(--text-color);
     font-family: var(--font-family-mono);
@@ -5330,6 +5515,7 @@
     block-size: 2px;
     margin-block-start: 0.5625rem;
     border-radius: 1px;
+    corner-shape: var(--corner-shape);
     background: var(--text-secondary);
     mask: none;
   }
@@ -5342,6 +5528,7 @@
     padding: var(--space-5);
     border: var(--border);
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
   }
@@ -5572,6 +5759,7 @@
     block-size: var(--timeline-marker);
     border: 2px solid var(--border-color);
     border-radius: 50%;
+    corner-shape: round;
     background: var(--surface-bg);
     color: var(--text-secondary);
     font-variant-numeric: tabular-nums;
@@ -5683,6 +5871,7 @@
     min-inline-size: var(--space-4);
     block-size: 2px;
     border-radius: 1px;
+    corner-shape: var(--corner-shape);
     background: var(--border-color);
   }
   .tg-stepper__step[data-state=done]:not(:last-child)::after {
@@ -5704,6 +5893,7 @@
     block-size: var(--stepper-marker);
     border: 2px solid var(--border-color);
     border-radius: 50%;
+    corner-shape: round;
     background: var(--surface-bg);
     color: var(--text-secondary);
     font-variant-numeric: tabular-nums;
@@ -5782,6 +5972,7 @@
     flex: none;
     min-inline-size: 0;
     border-radius: 1px;
+    corner-shape: var(--corner-shape);
   }
   .tg-schedule {
     --schedule-row: 1.25rem;
@@ -5791,6 +5982,7 @@
     min-inline-size: 0;
     border: var(--border);
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
     overflow: clip;
@@ -5837,6 +6029,7 @@
     padding: var(--space-1) var(--space-2);
     border-inline-start: 3px solid var(--accent-main);
     border-radius: var(--radius-xs);
+    corner-shape: var(--corner-shape);
     background: var(--accent-soft);
     color: var(--text-color);
     line-height: 1.35;
@@ -5880,6 +6073,7 @@
     inline-size: 8px;
     block-size: 8px;
     border-radius: 50%;
+    corner-shape: round;
     background: inherit;
   }
   @media (max-width: 36rem) {
@@ -5915,6 +6109,7 @@
     padding-inline-end: var(--space-10);
     border: var(--border-field);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--field-bg);
     background-image: var(--select-arrow);
     background-repeat: no-repeat;
@@ -5971,7 +6166,15 @@
     overscroll-behavior: contain;
     border: var(--floating-border);
     border-radius: var(--radius-control);
-    background: var(--floating-bg);
+    corner-shape: var(--corner-shape);
+    background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media (forced-colors: active) {
+    .tg-listbox {
+      background: Canvas padding-box;
+    }
+  }
+  .tg-listbox {
     --ring-bg: var(--floating-bg);
     color: var(--floating-color);
     box-shadow: var(--floating-shadow);
@@ -6037,6 +6240,7 @@
       margin: var(--space-2);
       margin-block-end: calc(var(--space-2) + var(--safe-area-bottom));
       border-radius: var(--radius-lg);
+      corner-shape: var(--corner-shape);
     }
   }
   .tg-listbox__option {
@@ -6050,6 +6254,7 @@
     padding: var(--space-2) var(--space-3);
     border: 0;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg, transparent);
     color: inherit;
     font: inherit;
@@ -6138,6 +6343,7 @@
     padding: var(--space-1) var(--space-2);
     border: var(--border-field);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--field-bg);
   }
   .tg-tag-input:focus-within {
@@ -6175,6 +6381,7 @@
     padding-inline: var(--space-3) max(var(--space-1), (var(--control-h) - var(--space-6)) / 2 - 1px);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-pill);
+    corner-shape: round;
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
     color: var(--text-color);
@@ -6211,6 +6418,7 @@
     border: var(--space-2) solid transparent;
     box-sizing: content-box;
     border-radius: 50%;
+    corner-shape: round;
     background: transparent;
     background-clip: padding-box;
     color: var(--text-secondary);
@@ -6225,7 +6433,7 @@
   }
   .tg-tag-input__field {
     min-inline-size: 0;
-    min-block-size: var(--control-h);
+    min-block-size: calc(var(--control-h) - 2 * (var(--space-1) + 1px));
     border: 0;
     border-radius: 0;
     background: transparent;
@@ -6244,7 +6452,6 @@
   .tg-tag-input__field {
     flex: 1 1 8ch;
     min-inline-size: 8ch;
-    min-block-size: calc(var(--control-h) - var(--space-2) - 2px);
     padding: 0 var(--space-1);
   }
   .tg-number {
@@ -6255,6 +6462,7 @@
     min-block-size: var(--control-h);
     border: var(--border-field);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--field-bg);
   }
   .tg-number:focus-within {
@@ -6280,9 +6488,11 @@
   }
   .tg-number--pill {
     border-radius: var(--radius-pill);
+    corner-shape: round;
   }
   .tg-number--pill > .tg-number__step {
     border-radius: var(--radius-pill);
+    corner-shape: round;
   }
   .tg-number__input {
     min-inline-size: 0;
@@ -6322,6 +6532,7 @@
     block-size: auto;
     min-block-size: 0;
     border-radius: calc(var(--radius-control) - 1px);
+    corner-shape: var(--corner-shape);
   }
   .tg-otp {
     --otp-cell: 2.75rem;
@@ -6366,6 +6577,7 @@
     block-size: calc(var(--otp-cell) + var(--space-2));
     border: var(--border-field);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--field-bg);
     color: var(--text-color);
     font-variant-numeric: tabular-nums;
@@ -6402,6 +6614,7 @@
     inline-size: var(--space-2);
     block-size: 2px;
     border-radius: 1px;
+    corner-shape: var(--corner-shape);
     background: var(--border-color);
   }
   .tg-otp[data-state=error] .tg-otp__slot {
@@ -6432,6 +6645,7 @@
     padding: var(--space-4);
     border: var(--border);
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
     color: var(--text-color);
@@ -6462,6 +6676,7 @@
     grid-column: 1/-1;
     margin: calc(var(--space-4) * -1) calc(var(--space-4) * -1) var(--space-2);
     border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+    corner-shape: var(--corner-shape);
     clip-path: var(--media-clip, border-box);
     mask-image: var(--media-mask, linear-gradient(var(--mask-opaque), var(--mask-opaque)));
   }
@@ -6533,6 +6748,7 @@
     align-self: center;
     block-size: 6px;
     border-radius: var(--radius-pill);
+    corner-shape: round;
     background: linear-gradient(to right, var(--background-muted) var(--range-start, 0%), var(--accent-main) var(--range-start, 0%), var(--accent-main) var(--range-end, 100%), var(--background-muted) var(--range-end, 100%));
   }
   .tg-range-dual:dir(rtl)::before {
@@ -6563,6 +6779,7 @@
     padding: 0 var(--space-2);
     border: var(--border);
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
   }
@@ -6574,6 +6791,7 @@
     block-size: var(--wheel-item);
     translate: 0 -50%;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: var(--background-muted);
     pointer-events: none;
   }
@@ -6597,6 +6815,7 @@
     outline: 2px solid var(--text-link);
     outline-offset: -2px;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
   }
   @media (prefers-reduced-motion: no-preference) {
     .tg-wheel__column {
@@ -6629,6 +6848,7 @@
     padding-inline-end: var(--space-3);
     border: var(--border-field);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--field-bg);
   }
   .tg-color-field:focus-within {
@@ -6654,11 +6874,12 @@
   }
   .tg-color-field__swatch {
     flex: 0 0 auto;
-    inline-size: calc(var(--control-h) - var(--space-2) - 2px);
-    block-size: calc(var(--control-h) - var(--space-2) - 2px);
+    inline-size: calc(var(--control-h) - 2 * (var(--space-1) + 1px));
+    block-size: calc(var(--control-h) - 2 * (var(--space-1) + 1px));
     padding: 0;
     border: 0;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: none;
     cursor: pointer;
   }
@@ -6668,10 +6889,12 @@
   .tg-color-field__swatch::-webkit-color-swatch {
     border: 1px solid var(--border-color);
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
   }
   .tg-color-field__swatch::-moz-color-swatch {
     border: 1px solid var(--border-color);
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
   }
   .tg-color-field__swatch:focus-visible:not(:where([data-tg-suppress-focus-ring] *)) {
     outline: 2px solid var(--text-link);
@@ -6679,7 +6902,7 @@
   }
   .tg-color-field__input {
     min-inline-size: 0;
-    min-block-size: var(--control-h);
+    min-block-size: calc(var(--control-h) - 2 * (var(--space-1) + 1px));
     border: 0;
     border-radius: 0;
     background: transparent;
@@ -6733,13 +6956,22 @@
   .tg-color-picker:not([popover]) {
     border: var(--border);
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
   }
   .tg-color-picker[popover] {
     border: var(--floating-border);
     border-radius: var(--radius-lg);
-    background: var(--floating-bg);
+    corner-shape: var(--corner-shape);
+    background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media (forced-colors: active) {
+    .tg-color-picker[popover] {
+      background: Canvas padding-box;
+    }
+  }
+  .tg-color-picker[popover] {
     --ring-bg: var(--floating-bg);
     color: var(--floating-color);
     box-shadow: var(--floating-shadow);
@@ -6795,12 +7027,14 @@
       margin: var(--space-2);
       margin-block-end: calc(var(--space-2) + var(--safe-area-bottom));
       border-radius: var(--radius-lg);
+      corner-shape: var(--corner-shape);
     }
   }
   .tg-color-picker__area {
     position: relative;
     aspect-ratio: 3/2;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: linear-gradient(to top, var(--color-black), transparent), linear-gradient(to right, var(--color-white), hsl(var(--picker-hue, 210) 100% 50%));
     touch-action: none;
     cursor: crosshair;
@@ -6817,6 +7051,7 @@
     block-size: 1.125rem;
     border: 2px solid var(--color-white);
     border-radius: 50%;
+    corner-shape: round;
     box-shadow: 0 0 0 1px var(--color-black);
     translate: -50% -50%;
     pointer-events: none;
@@ -6848,6 +7083,7 @@
     inline-size: 2rem;
     block-size: 2rem;
     border-radius: 50%;
+    corner-shape: round;
     background: var(--swatch, transparent);
     box-shadow: inset 0 0 0 1px var(--border-color);
     cursor: pointer;
@@ -6873,6 +7109,7 @@
     padding: var(--space-2);
     border: var(--border);
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
   }
@@ -6899,6 +7136,7 @@
     padding: 0;
     border: 0;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg, transparent);
     line-height: 1;
     cursor: pointer;
@@ -6963,6 +7201,7 @@
     min-inline-size: 0;
     margin: 0;
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     background: var(--background-muted);
     clip-path: var(--carousel-slide-clip, border-box);
     mask-image: var(--carousel-slide-mask, linear-gradient(var(--mask-opaque), var(--mask-opaque)));
@@ -6985,6 +7224,7 @@
     margin: var(--space-3);
     padding: var(--space-1) var(--space-2);
     border-radius: var(--radius-sm);
+    corner-shape: var(--corner-shape);
     background: var(--overlay-bg);
     color: var(--overlay-text);
   }
@@ -7055,6 +7295,7 @@
     padding: 0;
     border: 2px solid transparent;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: var(--background-muted);
     clip-path: var(--media-clip, border-box);
     mask-image: var(--media-mask, linear-gradient(var(--mask-opaque), var(--mask-opaque)));
@@ -7180,6 +7421,7 @@
     flex: 1 1 0;
     min-inline-size: var(--control-h);
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     clip-path: var(--media-clip, border-box);
     mask-image: var(--media-mask, linear-gradient(var(--mask-opaque), var(--mask-opaque)));
     background: var(--background-muted);
@@ -7223,6 +7465,7 @@
   .tg-image-accordion__trigger > span {
     padding: var(--space-1) var(--space-2);
     border-radius: var(--radius-sm);
+    corner-shape: var(--corner-shape);
     background: var(--overlay-bg);
     color: var(--overlay-text);
     overflow: hidden;
@@ -7241,6 +7484,7 @@
     margin: 0;
     padding: var(--space-1) var(--space-2);
     border-radius: var(--radius-sm);
+    corner-shape: var(--corner-shape);
     background: var(--overlay-bg);
     color: var(--overlay-text);
     pointer-events: none;
@@ -7434,6 +7678,7 @@
       }
       .tg-carousel:is(.tg-carousel--coverflow, .tg-carousel--fan, .tg-carousel--ring) > .tg-carousel__viewport > .tg-carousel__slide > img, .tg-carousel:is(.tg-carousel--coverflow, .tg-carousel--fan, .tg-carousel--ring) > .tg-carousel__viewport > .tg-carousel__slide > picture, .tg-carousel:is(.tg-carousel--coverflow, .tg-carousel--fan, .tg-carousel--ring) > .tg-carousel__viewport > .tg-carousel__slide > video, .tg-carousel:is(.tg-carousel--coverflow, .tg-carousel--fan, .tg-carousel--ring) > .tg-carousel__viewport > .tg-carousel__slide > figure > img {
         border-radius: var(--radius-lg);
+        corner-shape: var(--corner-shape);
         clip-path: var(--media-clip, border-box);
         mask-image: var(--media-mask, linear-gradient(var(--mask-opaque), var(--mask-opaque)));
         animation: tg-carousel-coverflow linear both;
@@ -7589,6 +7834,7 @@
     padding: var(--space-2) var(--space-3);
     border: 0;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg, transparent);
     color: inherit;
     font: inherit;
@@ -7698,6 +7944,7 @@
     padding: 0 var(--space-3);
     border: 0;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg, transparent);
     color: var(--text-color);
     text-decoration: none;
@@ -7733,7 +7980,15 @@
     padding: var(--space-3);
     border: var(--floating-border);
     border-radius: var(--radius-lg);
-    background: var(--floating-bg);
+    corner-shape: var(--corner-shape);
+    background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media (forced-colors: active) {
+    .tg-nav-menu__panel {
+      background: Canvas padding-box;
+    }
+  }
+  .tg-nav-menu__panel {
     --ring-bg: var(--floating-bg);
     color: var(--floating-color);
     box-shadow: var(--floating-shadow);
@@ -7777,6 +8032,7 @@
     padding: var(--space-2) var(--space-3);
     border: 0;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg, transparent);
     color: inherit;
     font: inherit;
@@ -7839,6 +8095,7 @@
     padding: var(--space-1);
     border: var(--border);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
     overflow-x: auto;
@@ -7852,6 +8109,7 @@
     padding: 0 var(--space-3);
     border: 0;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg, transparent);
     color: var(--text-color);
     cursor: pointer;
@@ -7912,6 +8170,7 @@
     outline: 2px solid var(--text-link);
     outline-offset: -2px;
     border-radius: var(--radius-xs);
+    corner-shape: var(--corner-shape);
   }
   @media (pointer: coarse) {
     .tg-toc__link {
@@ -7939,6 +8198,7 @@
     padding: var(--space-1) var(--space-3);
     border: var(--border-field);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--field-bg);
     color: var(--text-color);
     font-variant-numeric: tabular-nums;
@@ -7961,6 +8221,7 @@
     min-inline-size: 2ch;
     padding: 0.125rem 0.1875rem;
     border-radius: var(--radius-xs);
+    corner-shape: var(--corner-shape);
     text-align: center;
     caret-color: transparent;
     cursor: text;
@@ -8036,6 +8297,7 @@
     padding: 0;
     border: 0;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg, transparent);
     color: inherit;
     font: inherit;
@@ -8075,6 +8337,7 @@
     inline-size: 4px;
     block-size: 4px;
     border-radius: 50%;
+    corner-shape: round;
     background: var(--accent-main);
   }
   .tg-calendar__event-dot--danger {
@@ -8127,10 +8390,12 @@
   .tg-calendar--range td:first-child:has(> .tg-calendar__day--in-range) {
     border-start-start-radius: var(--radius-inset);
     border-end-start-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
   }
   .tg-calendar--range td:last-child:has(> .tg-calendar__day--in-range) {
     border-start-end-radius: var(--radius-inset);
     border-end-end-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
   }
   .tg-calendar--range .tg-calendar__day--in-range {
     --control-hover-bg: var(--accent-soft);
@@ -8326,19 +8591,23 @@
     inline-size: 8px;
     block-size: 8px;
     border-radius: 50%;
+    corner-shape: round;
     background: var(--series);
   }
   .tg-chart__legend-item[data-shape=square]::before {
     border-radius: 2px;
+    corner-shape: var(--corner-shape);
   }
   .tg-chart__legend-item[data-shape=diamond]::before {
     border-radius: 1px;
+    corner-shape: var(--corner-shape);
     transform: rotate(45deg) scale(0.85);
   }
   .tg-chart__legend-item[data-shape=line]::before {
     inline-size: 14px;
     block-size: 2px;
     border-radius: 1px;
+    corner-shape: var(--corner-shape);
   }
   .tg-chart__legend-item[data-shape=dash]::before {
     inline-size: 14px;
@@ -8360,7 +8629,15 @@
     padding: var(--space-2) var(--space-3);
     border: var(--floating-border);
     border-radius: var(--radius-sm);
-    background: var(--floating-bg);
+    corner-shape: var(--corner-shape);
+    background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media (forced-colors: active) {
+    .tg-chart__tooltip {
+      background: Canvas padding-box;
+    }
+  }
+  .tg-chart__tooltip {
     --ring-bg: var(--floating-bg);
     color: var(--floating-color);
     box-shadow: var(--floating-shadow);
@@ -8425,6 +8702,7 @@
     outline: 2px solid var(--text-link);
     outline-offset: 2px;
     border-radius: var(--radius-xs);
+    corner-shape: var(--corner-shape);
   }
   .tg-chart__data > .tg-table-wrap {
     margin-block-start: var(--space-2);
@@ -8498,6 +8776,7 @@
     min-inline-size: 0;
     border: var(--border);
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
     overflow: clip;
@@ -8577,12 +8856,14 @@
   .tg-editor__content code {
     padding: 0.1em 0.3em;
     border-radius: var(--radius-xs);
+    corner-shape: var(--corner-shape);
     background: var(--background-muted);
     font-family: var(--font-family-mono);
   }
   .tg-editor__content pre {
     padding: var(--space-3) var(--space-4);
     border-radius: var(--radius);
+    corner-shape: var(--corner-shape);
     background: var(--background-muted);
     overflow-x: auto;
   }
@@ -8611,6 +8892,7 @@
     margin-inline: calc(var(--space-2) * -1);
     padding: var(--space-1) var(--space-2);
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     box-shadow: inset 0 0 0 1px transparent;
     transition: background-color var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease);
   }
@@ -8642,7 +8924,15 @@
     padding: var(--space-1);
     border: var(--floating-border);
     border-radius: var(--radius-control);
-    background: var(--floating-bg);
+    corner-shape: var(--corner-shape);
+    background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media (forced-colors: active) {
+    .tg-selection-toolbar {
+      background: Canvas padding-box;
+    }
+  }
+  .tg-selection-toolbar {
     --ring-bg: var(--floating-bg);
     color: var(--floating-color);
     box-shadow: var(--floating-shadow);
@@ -8709,6 +8999,7 @@
     min-block-size: calc(var(--control-h) + var(--space-2));
     padding: var(--space-1);
     border-radius: var(--radius-pill);
+    corner-shape: round;
     background: var(--background-muted);
     isolation: isolate;
   }
@@ -8720,6 +9011,7 @@
     inset: var(--space-1);
     z-index: -1;
     border-radius: inherit;
+    corner-shape: inherit;
     background: var(--accent-soft);
     --slide-rest: calc((1 - var(--slide-progress, 0)) * (100% - var(--control-h)));
     clip-path: inset(0 var(--slide-rest) 0 0 round var(--radius-pill));
@@ -8756,6 +9048,7 @@
     inline-size: var(--control-h);
     block-size: var(--control-h);
     border-radius: 50%;
+    corner-shape: round;
     background: var(--icon-chevron-right-on-action) center/1.25rem no-repeat, var(--action-bg);
   }
   .tg-slide-confirm__thumb::-moz-range-track {
@@ -8767,6 +9060,7 @@
     block-size: var(--control-h);
     border: 0;
     border-radius: 50%;
+    corner-shape: round;
     background: var(--icon-chevron-right-on-action) center/1.25rem no-repeat, var(--action-bg);
   }
   .tg-slide-confirm__thumb:focus-visible {
@@ -8793,6 +9087,7 @@
     inline-size: var(--control-h);
     block-size: var(--control-h);
     border-radius: var(--radius-pill);
+    corner-shape: round;
     box-shadow: var(--shadow-overlay);
   }
   .tg-fab--extended {
@@ -8826,12 +9121,20 @@
     gap: var(--space-3);
     min-block-size: var(--control-h);
     padding-inline: var(--space-4) var(--space-2);
-    border: var(--border);
+    border: var(--floating-border);
     border-radius: var(--radius-pill);
-    background: var(--surface-bg);
-    --ring-bg: var(--surface-bg);
-    color: var(--text-color);
-    box-shadow: var(--shadow-overlay);
+    corner-shape: round;
+    background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media (forced-colors: active) {
+    .tg-fab-menu__item {
+      background: Canvas padding-box;
+    }
+  }
+  .tg-fab-menu__item {
+    --ring-bg: var(--floating-bg);
+    color: var(--floating-color);
+    box-shadow: var(--floating-shadow);
     font: inherit;
     cursor: pointer;
   }
@@ -8876,6 +9179,7 @@
     padding: var(--space-3);
     border: var(--border);
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
   }
@@ -8884,6 +9188,7 @@
     block-size: 4rem;
     margin: 0;
     border-radius: var(--radius);
+    corner-shape: var(--corner-shape);
     background: var(--background-muted);
     clip-path: var(--media-clip, border-box);
     mask-image: var(--media-mask, linear-gradient(var(--mask-opaque), var(--mask-opaque)));
@@ -8928,6 +9233,7 @@
     display: grid;
     min-inline-size: 0;
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     clip-path: var(--media-clip, border-box);
     mask-image: var(--media-mask, linear-gradient(var(--mask-opaque), var(--mask-opaque)));
     background: var(--background-muted);
@@ -8958,6 +9264,7 @@
     inset-block-start: var(--space-3);
     padding: var(--space-1) var(--space-2);
     border-radius: var(--radius-sm);
+    corner-shape: var(--corner-shape);
     background: var(--overlay-bg);
     color: var(--overlay-text);
     pointer-events: none;
@@ -9025,6 +9332,7 @@
     inline-size: var(--control-h);
     block-size: var(--control-h);
     border-radius: 50%;
+    corner-shape: round;
     background: var(--overlay-text);
     color: var(--overlay-bg);
     border: var(--border-action);
@@ -9052,6 +9360,7 @@
     min-inline-size: 1px;
     block-size: 100%;
     border-radius: 1px;
+    corner-shape: var(--corner-shape);
     background: var(--text-secondary);
     transform: scaleY(var(--level, 0.5));
   }
@@ -9091,6 +9400,7 @@
     outline: 2px solid var(--text-link);
     outline-offset: 2px;
     border-radius: var(--radius-xs);
+    corner-shape: var(--corner-shape);
   }
   .tg-selection-box {
     position: absolute;
@@ -9100,6 +9410,7 @@
     block-size: var(--box-h, 6rem);
     border: 2px solid var(--accent-main);
     border-radius: 2px;
+    corner-shape: var(--corner-shape);
     cursor: move;
     touch-action: none;
   }
@@ -9113,6 +9424,7 @@
     block-size: 12px;
     border: 2px solid var(--accent-main);
     border-radius: 2px;
+    corner-shape: var(--corner-shape);
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
     translate: -50% -50%;

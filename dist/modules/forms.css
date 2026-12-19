@@ -27,6 +27,7 @@
     padding: var(--space-2) var(--space-3);
     border: var(--border-field);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background-color: var(--field-bg);
     color: var(--text-color);
     line-height: 1.5;
@@ -95,6 +96,7 @@
     padding-block: var(--space-2);
     padding-inline: var(--space-4);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     margin-inline: 0 var(--space-3);
     font-family: inherit;
   }
@@ -163,6 +165,7 @@
   }
   .tg-check {
     border-radius: calc(var(--choice-size) / 4);
+    corner-shape: var(--corner-shape);
   }
   .tg-check:checked::before {
     content: "";
@@ -180,12 +183,14 @@
   }
   .tg-radio {
     border-radius: 50%;
+    corner-shape: round;
   }
   .tg-radio:checked::before {
     content: "";
     inline-size: calc(var(--choice-size) * 0.42);
     block-size: calc(var(--choice-size) * 0.42);
     border-radius: inherit;
+    corner-shape: inherit;
     background: var(--button-text-color);
   }
   @media (forced-colors: active) {
@@ -220,6 +225,7 @@
     padding: 0 0.125rem;
     border: 0;
     border-radius: var(--radius-pill);
+    corner-shape: round;
     background: transparent;
     cursor: pointer;
     isolation: isolate;
@@ -232,6 +238,7 @@
     z-index: -1;
     border: 1px solid var(--switch-border-color);
     border-radius: inherit;
+    corner-shape: inherit;
     background: var(--switch-track-color);
     transition: background-color var(--duration) var(--ease), border-color var(--duration) var(--ease);
   }
@@ -247,6 +254,7 @@
     inline-size: calc(var(--h) - 0.25rem);
     block-size: calc(var(--h) - 0.25rem);
     border-radius: 50%;
+    corner-shape: round;
     background: var(--switch-knob-color);
     transition: transform var(--duration) var(--ease);
   }
@@ -290,6 +298,7 @@
     min-block-size: var(--control-h);
     border: var(--border-field);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--field-bg);
   }
   .tg-input-group:focus-within {
@@ -385,9 +394,11 @@
     min-block-size: 0;
     border: 0;
     border-radius: 0 calc(var(--radius-control) - 1px) calc(var(--radius-control) - 1px) 0;
+    corner-shape: var(--corner-shape);
   }
   .tg-input-group__action:dir(rtl) {
     border-radius: calc(var(--radius-control) - 1px) 0 0 calc(var(--radius-control) - 1px);
+    corner-shape: var(--corner-shape);
   }
   .tg-input-group__action:focus-visible {
     outline-offset: -3px;
@@ -403,6 +414,7 @@
     padding-inline-start: var(--space-3);
     border: var(--border-field);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--field-bg);
   }
   .tg-copy:focus-within {
@@ -475,6 +487,7 @@
       inline-size: 100%;
       margin: 0;
       border-radius: var(--radius-inset);
+      corner-shape: var(--corner-shape);
     }
   }
   .tg-requirements {
@@ -499,6 +512,7 @@
     margin-block-start: calc((1lh - 1rem) / 2);
     border: 2px solid var(--control-border-color);
     border-radius: 50%;
+    corner-shape: round;
   }
   .tg-requirements__item[data-met=true] {
     color: var(--text-link);

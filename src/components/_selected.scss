@@ -1,3 +1,4 @@
+@use '../base/corners';
 // Selected-state engine. One vocabulary for "this one is chosen" across segmented tabs,
 // segmented controls, toggles, chips and choice cards. Owners include a mixin; the
 // colours stay palette roles so a custom accent flows everywhere.
@@ -6,7 +7,7 @@
 @mixin track {
   padding: var(--space-1);
   border: var(--border);
-  border-radius: var(--radius-control);
+  @include corners.apply(var(--radius-control));
   background: var(--secondary-bg-color);
 }
 
@@ -15,7 +16,7 @@
   min-block-size: var(--control-h);
   padding: var(--space-2) var(--space-4);
   border: 0;
-  border-radius: var(--radius-inset);
+  @include corners.apply(var(--radius-inset));
   background: var(--control-idle-bg);
   color: var(--text-secondary);
   cursor: pointer;

@@ -1,3 +1,4 @@
+@use '../base/corners';
 @use '../base/focus';
 @use 'media-surface';
 @use '../base';
@@ -5,7 +6,7 @@
   .tg-card, .tg-list {
     min-inline-size: 0;
     border: var(--panel-border, var(--border));
-    border-radius: var(--radius-lg);
+    @include corners.apply(var(--radius-lg));
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
     color: var(--panel-color, inherit);
@@ -29,7 +30,7 @@
   }
   .tg-card__media {
     margin: calc(var(--card-padding) * -1) calc(var(--card-padding) * -1) 0;
-    border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+    @include corners.apply(calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0);
     @include media-surface.clip;
     background: var(--background-muted);
 
@@ -64,7 +65,7 @@
       inset: 0;
       z-index: -1;
       margin: 0;
-      border-radius: inherit;
+      @include corners.apply(inherit);
       > :is(img, video, picture) { block-size: 100%; aspect-ratio: auto; }
       &::after {
         content: '';
@@ -126,7 +127,7 @@
       position: absolute;
       inset: 0;
       z-index: 1;
-      border-radius: inherit;
+      @include corners.apply(inherit);
     }
   }
 
@@ -227,7 +228,7 @@
       align-items: center;
       gap: var(--space-3);
       padding: var(--space-3) var(--space-4);
-      border-radius: var(--radius);
+      @include corners.apply(var(--radius));
       background: var(--header-bg-color);
     }
 

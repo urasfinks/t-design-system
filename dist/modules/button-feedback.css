@@ -12,6 +12,7 @@
     z-index: -1;
     overflow: clip;
     border-radius: inherit;
+    corner-shape: inherit;
     pointer-events: none;
     opacity: 0.25;
   }

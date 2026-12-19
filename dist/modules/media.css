@@ -9,6 +9,7 @@
     padding: var(--space-3);
     border: var(--border);
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
   }
@@ -17,6 +18,7 @@
     block-size: 4rem;
     margin: 0;
     border-radius: var(--radius);
+    corner-shape: var(--corner-shape);
     background: var(--background-muted);
     clip-path: var(--media-clip, border-box);
     mask-image: var(--media-mask, linear-gradient(var(--mask-opaque), var(--mask-opaque)));
@@ -61,6 +63,7 @@
     display: grid;
     min-inline-size: 0;
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     clip-path: var(--media-clip, border-box);
     mask-image: var(--media-mask, linear-gradient(var(--mask-opaque), var(--mask-opaque)));
     background: var(--background-muted);
@@ -91,6 +94,7 @@
     inset-block-start: var(--space-3);
     padding: var(--space-1) var(--space-2);
     border-radius: var(--radius-sm);
+    corner-shape: var(--corner-shape);
     background: var(--overlay-bg);
     color: var(--overlay-text);
     pointer-events: none;
@@ -158,6 +162,7 @@
     inline-size: var(--control-h);
     block-size: var(--control-h);
     border-radius: 50%;
+    corner-shape: round;
     background: var(--overlay-text);
     color: var(--overlay-bg);
     border: var(--border-action);
@@ -185,6 +190,7 @@
     min-inline-size: 1px;
     block-size: 100%;
     border-radius: 1px;
+    corner-shape: var(--corner-shape);
     background: var(--text-secondary);
     transform: scaleY(var(--level, 0.5));
   }
@@ -224,6 +230,7 @@
     outline: 2px solid var(--text-link);
     outline-offset: 2px;
     border-radius: var(--radius-xs);
+    corner-shape: var(--corner-shape);
   }
   .tg-selection-box {
     position: absolute;
@@ -233,6 +240,7 @@
     block-size: var(--box-h, 6rem);
     border: 2px solid var(--accent-main);
     border-radius: 2px;
+    corner-shape: var(--corner-shape);
     cursor: move;
     touch-action: none;
   }
@@ -246,6 +254,7 @@
     block-size: 12px;
     border: 2px solid var(--accent-main);
     border-radius: 2px;
+    corner-shape: var(--corner-shape);
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
     translate: -50% -50%;

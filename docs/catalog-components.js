@@ -1534,7 +1534,8 @@ export function initColorPickers({ root = document } = {}) {
         // opener before showPopover so native Escape also restores it after a
         // pointer-selected preset has moved focus outside the sliders.
         trigger.focus({ preventScroll: true });
-        showAnchored(trigger, popup, 'block-end');
+        // Anchor to the whole field so the swatch inset cannot consume the gap.
+        showAnchored(field, popup, 'block-end');
         popup.querySelector('input[type="range"]')?.focus({ preventScroll: true });
       });
       popup.addEventListener('toggle', event => trigger.setAttribute('aria-expanded', String(event.newState === 'open')));

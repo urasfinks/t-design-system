@@ -1,8 +1,9 @@
+@use '../base/corners';
 // Shared declarations only; importing this module emits no CSS.
 @mixin surface {
   padding: var(--space-3) var(--space-4);
   border: 1px solid transparent;
-  border-radius: var(--radius);
+  @include corners.apply(var(--radius));
   background: var(--notice-danger-bg);
   color: var(--text-color);
   overflow-wrap: anywhere;

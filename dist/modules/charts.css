@@ -129,19 +129,23 @@
     inline-size: 8px;
     block-size: 8px;
     border-radius: 50%;
+    corner-shape: round;
     background: var(--series);
   }
   .tg-chart__legend-item[data-shape=square]::before {
     border-radius: 2px;
+    corner-shape: var(--corner-shape);
   }
   .tg-chart__legend-item[data-shape=diamond]::before {
     border-radius: 1px;
+    corner-shape: var(--corner-shape);
     transform: rotate(45deg) scale(0.85);
   }
   .tg-chart__legend-item[data-shape=line]::before {
     inline-size: 14px;
     block-size: 2px;
     border-radius: 1px;
+    corner-shape: var(--corner-shape);
   }
   .tg-chart__legend-item[data-shape=dash]::before {
     inline-size: 14px;
@@ -163,7 +167,15 @@
     padding: var(--space-2) var(--space-3);
     border: var(--floating-border);
     border-radius: var(--radius-sm);
-    background: var(--floating-bg);
+    corner-shape: var(--corner-shape);
+    background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media (forced-colors: active) {
+    .tg-chart__tooltip {
+      background: Canvas padding-box;
+    }
+  }
+  .tg-chart__tooltip {
     --ring-bg: var(--floating-bg);
     color: var(--floating-color);
     box-shadow: var(--floating-shadow);
@@ -228,6 +240,7 @@
     outline: 2px solid var(--text-link);
     outline-offset: 2px;
     border-radius: var(--radius-xs);
+    corner-shape: var(--corner-shape);
   }
   .tg-chart__data > .tg-table-wrap {
     margin-block-start: var(--space-2);

@@ -1,3 +1,4 @@
+@use '../base/corners';
 @use '../base/focus';
 @use '../base';
 @use 'field-surface';
@@ -31,7 +32,7 @@
   .tg-date-field__segment {
     min-inline-size: 2ch;
     padding: .125rem .1875rem;
-    border-radius: var(--radius-xs);
+    @include corners.apply(var(--radius-xs));
     text-align: center;
     caret-color: transparent;
     cursor: text;
@@ -82,7 +83,7 @@
     block-size: var(--calendar-day);
     padding: 0;
     border: 0;
-    border-radius: var(--radius-inset);
+    @include corners.apply(var(--radius-inset));
     background: var(--control-idle-bg, transparent);
     color: inherit;
     font: inherit;
@@ -111,7 +112,7 @@
   .tg-calendar__event-dot {
     inline-size: 4px;
     block-size: 4px;
-    border-radius: 50%;
+    @include corners.apply(50%);
     background: var(--accent-main);
     &--danger { background: var(--danger-main); }
     &--neutral { background: var(--text-secondary); }
@@ -140,8 +141,8 @@
       td:has(> .tg-calendar__day--range-end) { background: linear-gradient(to right, transparent 50%, var(--accent-soft) 50%); }
     }
     // The band breaks at week edges: first and last cells of a row round their outer side.
-    td:first-child:has(> .tg-calendar__day--in-range) { border-start-start-radius: var(--radius-inset); border-end-start-radius: var(--radius-inset); }
-    td:last-child:has(> .tg-calendar__day--in-range) { border-start-end-radius: var(--radius-inset); border-end-end-radius: var(--radius-inset); }
+    td:first-child:has(> .tg-calendar__day--in-range) { border-start-start-radius: var(--radius-inset); border-end-start-radius: var(--radius-inset); @include corners.smooth; }
+    td:last-child:has(> .tg-calendar__day--in-range) { border-start-end-radius: var(--radius-inset); border-end-end-radius: var(--radius-inset); @include corners.smooth; }
     // Days on the band keep its tint and darken on hover like any control.
     .tg-calendar__day--in-range { --control-hover-bg: var(--accent-soft); --control-hover-filter: initial; color: var(--text-link); }
     .tg-calendar__day--in-range.tg-calendar__day--outside { color: var(--text-secondary); }

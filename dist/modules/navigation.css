@@ -8,6 +8,7 @@
     padding: var(--space-1);
     border: var(--border);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--secondary-bg-color);
     overflow-x: auto;
     scrollbar-width: thin;
@@ -22,6 +23,7 @@
     padding: var(--space-2) var(--space-4);
     border: 0;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg);
     color: var(--text-secondary);
     cursor: pointer;
@@ -50,6 +52,7 @@
     padding: var(--space-1);
     border: var(--border);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--secondary-bg-color);
     overflow-x: auto;
     scrollbar-width: thin;
@@ -74,6 +77,7 @@
     padding: var(--space-2) var(--space-4);
     border: 0;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg);
     color: var(--text-secondary);
     cursor: pointer;
@@ -88,6 +92,7 @@
     inset: 0;
     margin: 0;
     border-radius: inherit;
+    corner-shape: inherit;
     opacity: 0;
     cursor: inherit;
     appearance: none;
@@ -114,6 +119,7 @@
     padding: var(--space-1);
     border: var(--border);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--secondary-bg-color);
   }
   .tg-tabs--vertical {
@@ -210,6 +216,7 @@
     min-block-size: var(--control-h);
     padding-inline: var(--space-3);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg, transparent);
     color: var(--text-secondary);
     text-decoration: none;
@@ -242,6 +249,7 @@
     padding-inline: var(--space-3);
     border: 0;
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg, transparent);
     color: var(--text-color);
     font-variant-numeric: tabular-nums;
@@ -290,6 +298,7 @@
     padding: var(--space-2);
     border: 0;
     border-radius: var(--radius-sm);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg);
     color: var(--text-secondary);
     text-decoration: none;
@@ -317,6 +326,7 @@
     padding: var(--space-2);
     border: 0;
     border-radius: 50%;
+    corner-shape: round;
     background: transparent;
     color: var(--text-link);
     cursor: pointer;
@@ -326,6 +336,7 @@
     inline-size: 0.625rem;
     block-size: 0.625rem;
     border-radius: 50%;
+    corner-shape: round;
     background: var(--section-separator-color);
   }
   .tg-dot:is([aria-current=true], [aria-current=page])::after {

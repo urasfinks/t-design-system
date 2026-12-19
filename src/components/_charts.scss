@@ -1,3 +1,4 @@
+@use '../base/corners';
 @use '../base/focus';
 @use 'disclosure-indicator';
 @use '../base';
@@ -86,12 +87,12 @@
       flex: 0 0 auto;
       inline-size: 8px;
       block-size: 8px;
-      border-radius: 50%;
+      @include corners.apply(50%);
       background: var(--series);
     }
-    &[data-shape='square']::before { border-radius: 2px; }
-    &[data-shape='diamond']::before { border-radius: 1px; transform: rotate(45deg) scale(.85); }
-    &[data-shape='line']::before { inline-size: 14px; block-size: 2px; border-radius: 1px; }
+    &[data-shape='square']::before { @include corners.apply(2px); }
+    &[data-shape='diamond']::before { @include corners.apply(1px); transform: rotate(45deg) scale(.85); }
+    &[data-shape='line']::before { inline-size: 14px; block-size: 2px; @include corners.apply(1px); }
     &[data-shape='dash']::before { inline-size: 14px; block-size: 2px; background: repeating-linear-gradient(to right, var(--series) 0 5px, transparent 5px 8px); }
     > .tg-num, > strong { color: var(--text-color); font-variant-numeric: tabular-nums; }
   }
@@ -124,7 +125,7 @@
       min-block-size: var(--control-h);
       color: var(--text-link);
       cursor: pointer;
-      &#{focus.$visible} { outline: 2px solid var(--text-link); outline-offset: 2px; border-radius: var(--radius-xs); }
+      &#{focus.$visible} { outline: 2px solid var(--text-link); outline-offset: 2px; @include corners.apply(var(--radius-xs)); }
     }
     > .tg-table-wrap { margin-block-start: var(--space-2); }
   }

@@ -65,6 +65,7 @@
     padding: var(--space-2) var(--space-3);
     border: 0;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg, transparent);
     color: inherit;
     font: inherit;
@@ -174,6 +175,7 @@
     padding: 0 var(--space-3);
     border: 0;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg, transparent);
     color: var(--text-color);
     text-decoration: none;
@@ -209,7 +211,15 @@
     padding: var(--space-3);
     border: var(--floating-border);
     border-radius: var(--radius-lg);
-    background: var(--floating-bg);
+    corner-shape: var(--corner-shape);
+    background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media (forced-colors: active) {
+    .tg-nav-menu__panel {
+      background: Canvas padding-box;
+    }
+  }
+  .tg-nav-menu__panel {
     --ring-bg: var(--floating-bg);
     color: var(--floating-color);
     box-shadow: var(--floating-shadow);
@@ -253,6 +263,7 @@
     padding: var(--space-2) var(--space-3);
     border: 0;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg, transparent);
     color: inherit;
     font: inherit;
@@ -315,6 +326,7 @@
     padding: var(--space-1);
     border: var(--border);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
     overflow-x: auto;
@@ -328,6 +340,7 @@
     padding: 0 var(--space-3);
     border: 0;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg, transparent);
     color: var(--text-color);
     cursor: pointer;
@@ -388,6 +401,7 @@
     outline: 2px solid var(--text-link);
     outline-offset: -2px;
     border-radius: var(--radius-xs);
+    corner-shape: var(--corner-shape);
   }
   @media (pointer: coarse) {
     .tg-toc__link {

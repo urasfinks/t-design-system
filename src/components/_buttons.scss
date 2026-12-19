@@ -1,3 +1,4 @@
+@use '../base/corners';
 @use '../base';
 @use 'selected';
 @use 'button-surface';
@@ -37,9 +38,9 @@
   .tg-icon-btn {
     min-inline-size: var(--control-h);
     padding-inline: var(--space-2);
-    border-radius: var(--radius-control);
+    @include corners.apply(var(--radius-control));
   }
-  .tg-btn--pill, .tg-icon-btn--pill { border-radius: var(--radius-pill); }
+  .tg-btn--pill, .tg-icon-btn--pill { @include corners.apply(var(--radius-pill)); }
   .tg-btn--primary, .tg-icon-btn--primary {
     --control-idle-bg: var(--action-bg);
     --control-color: var(--button-text-color);
@@ -76,7 +77,7 @@
   .tg-btn--icon-end { flex-direction: row-reverse; }
   .tg-chip {
     padding-inline: var(--space-3);
-    border-radius: var(--radius-pill);
+    @include corners.apply(var(--radius-pill));
     // A filter toggles with aria-pressed; a choice in a group may use role=checkbox.
     &:is([aria-pressed='true'], [aria-checked='true']) { @include selected.filled; }
   }
@@ -140,8 +141,8 @@
       inline-size: 100%;
       > :not(:first-child) { margin-inline-start: 0; margin-block-start: -1px; }
       > :not(:first-child), > :not(:last-child) { border-radius: 0; }
-      > :first-child { border-start-start-radius: var(--radius-control); border-start-end-radius: var(--radius-control); }
-      > :last-child { border-end-start-radius: var(--radius-control); border-end-end-radius: var(--radius-control); }
+      > :first-child { border-start-start-radius: var(--radius-control); border-start-end-radius: var(--radius-control); @include corners.smooth; }
+      > :last-child { border-end-start-radius: var(--radius-control); border-end-end-radius: var(--radius-control); @include corners.smooth; }
       // Stacked parts: the hairline turns horizontal.
       > *::before { inset-block: 0 auto; inset-inline: 25%; inline-size: auto; block-size: 1px; }
     }

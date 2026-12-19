@@ -1,3 +1,4 @@
+@use '../base/corners';
 @use '../base/focus';
 @use 'media-surface';
 @use '../base';
@@ -13,7 +14,7 @@
     min-inline-size: 0;
     padding: var(--space-3);
     border: var(--border);
-    border-radius: var(--radius-lg);
+    @include corners.apply(var(--radius-lg));
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
   }
@@ -21,7 +22,7 @@
     inline-size: 4rem;
     block-size: 4rem;
     margin: 0;
-    border-radius: var(--radius);
+    @include corners.apply(var(--radius));
     background: var(--background-muted);
     @include media-surface.clip;
     > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
@@ -55,7 +56,7 @@
     position: relative;
     display: grid;
     min-inline-size: 0;
-    border-radius: var(--radius-lg);
+    @include corners.apply(var(--radius-lg));
     @include media-surface.clip;
     background: var(--background-muted);
     > img, > picture { grid-area: 1 / 1; display: block; inline-size: 100%; block-size: auto; }
@@ -109,7 +110,7 @@
     place-items: center;
     inline-size: var(--control-h);
     block-size: var(--control-h);
-    border-radius: 50%;
+    @include corners.apply(50%);
     background: var(--overlay-text);
     color: var(--overlay-bg);
     border: var(--border-action);
@@ -137,7 +138,7 @@
     flex: 1 1 0;
     min-inline-size: 1px;
     block-size: 100%;
-    border-radius: 1px;
+    @include corners.apply(1px);
     // Opaque: the secondary text tone for what is still to play, the accent for what was played.
     background: var(--text-secondary);
     transform: scaleY(var(--level, .5));
@@ -155,7 +156,7 @@
     &::-webkit-slider-thumb { appearance: none; inline-size: 2px; block-size: 100%; background: var(--text-color); }
     &::-moz-range-track { background: none; }
     &::-moz-range-thumb { inline-size: 2px; block-size: 100%; border: 0; border-radius: 0; background: var(--text-color); }
-    &#{focus.$visible} { outline: 2px solid var(--text-link); outline-offset: 2px; border-radius: var(--radius-xs); }
+    &#{focus.$visible} { outline: 2px solid var(--text-link); outline-offset: 2px; @include corners.apply(var(--radius-xs)); }
   }
 
   // Selection box on a canvas: a 2px accent frame with 12px handles (44px targets).
@@ -166,7 +167,7 @@
     inline-size: var(--box-w, 8rem);
     block-size: var(--box-h, 6rem);
     border: 2px solid var(--accent-main);
-    border-radius: 2px;
+    @include corners.apply(2px);
     cursor: move;
     // Dragging the frame must not scroll the page on touch screens.
     touch-action: none;
@@ -177,7 +178,7 @@
     inline-size: 12px;
     block-size: 12px;
     border: 2px solid var(--accent-main);
-    border-radius: 2px;
+    @include corners.apply(2px);
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
     translate: -50% -50%;

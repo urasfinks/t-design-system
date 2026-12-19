@@ -9,11 +9,21 @@ try {
   await mkdir('/tmp/tds-color-popup', { recursive: true });
   for (const width of [320, 1440]) for (const theme of ['light', 'dark', 'ios-dark']) {
     await page.setViewportSize({ width, height: 900 }); await page.selectOption('#theme', theme);
+    const gaps = await trigger.evaluate(button => {
+      const frame = button.parentElement.getBoundingClientRect();
+      const chip = button.getBoundingClientRect();
+      return [chip.left - frame.left, chip.top - frame.top, frame.bottom - chip.bottom];
+    });
+    assert.ok(Math.max(...gaps) - Math.min(...gaps) < 0.5, `${theme}/${width}: swatch gaps ${gaps}`);
     const before = await swatch.inputValue();
     await trigger.click();
     assert.ok(await popup.evaluate(el => el.matches(':popover-open')));
     assert.equal(await swatch.inputValue(), before, 'opening never changes the selected color');
+    await popup.evaluate(el => Promise.all(el.getAnimations().filter(a => a.transitionProperty).map(a => a.finished)));
     const box = await popup.boundingBox(); assert.ok(box.x >= 0 && box.x + box.width <= width + 1);
+    const anchor = await field.boundingBox();
+    assert.ok(box.y > anchor.y + anchor.height || box.y + box.height < anchor.y,
+      `${theme}/${width}: popup clears the whole color field`);
     const style = await popup.evaluate(el => { const s = getComputedStyle(el); return { padding: parseFloat(s.paddingTop), radius: parseFloat(s.borderRadius), shadow: s.boxShadow }; });
     assert.ok(style.padding > 0 && style.radius >= 12 && style.shadow !== 'none');
     await popup.screenshot({ path: `/tmp/tds-color-popup/${process.argv.includes('--webkit') ? 'webkit' : 'chromium'}-${width}-${theme}.png` });

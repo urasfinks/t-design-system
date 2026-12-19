@@ -16,10 +16,21 @@
     --font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
     --fs-display: clamp(1.5rem, 1.3rem + 1vw, 2rem);
-    --radius-xs: .5rem;
-    --radius-sm: .625rem;
-    --radius: .75rem;
-    --radius-lg: 1rem;
+    --corner-shape: superellipse(1.5);
+    --radius-xs: .5625rem;
+    --radius-sm: .6875rem;
+    --radius: .875rem;
+    --radius-lg: 1.3125rem;
+  }
+  @supports (corner-shape: superellipse(1.5)) {
+    :root {
+      --radius-xs: .6875rem;
+      --radius-sm: .875rem;
+      --radius: 1.125rem;
+      --radius-lg: 1.75rem;
+    }
+  }
+  :root {
     --radius-pill: 9999px;
     --radius-control: var(--radius);
     --radius-inset: calc(var(--radius-control) - var(--space-1));
@@ -72,7 +83,7 @@
     --progress-duration: 1s;
     --progress-stripe-speed: .8s;
     --progress-stripe-size: 1.5rem;
-    --progress-stripe-blur: 2px;
+    --progress-stripe-blur: 0px;
     --on-fill-detail-color: rgb(from var(--color-white) r g b / 0.32);
     --progress-stripe-color: var(--on-fill-detail-color);
     --safe-area-bottom: env(safe-area-inset-bottom, 0px);
@@ -85,7 +96,8 @@
     --text-chroma-ceiling: .14;
     --border-color: rgb(from var(--text-color) r g b / 0.08);
     --border-subtle-color: rgb(from var(--text-color) r g b / 0.04);
-    --border: 1px solid var(--border-color);
+    --border-width: 1px;
+    --border: var(--border-width) solid var(--border-color);
     --border-transparent: 1px solid var(--border-subtle-color);
     --background-main: var(--bg-color);
     --background-raised: oklab(from var(--bg-color) clamp(var(--panel-lightness-floor), calc(l + var(--panel-lightness-rise)), 1) a b);
@@ -158,8 +170,9 @@
     --surface-bg: var(--section-color);
     --floating-bg: var(--section-color);
     --floating-color: var(--text-color);
-    --floating-border: var(--border);
-    --floating-shadow: var(--shadow-overlay);
+    --floating-border: 2px solid transparent;
+    --floating-shadow: inset 0 0 0 var(--border-width) var(--border-color),
+      var(--shadow-control), 0 .25rem .75rem var(--overlay-shadow-color);
     --ring-bg: var(--background-main);
     --surface-muted: var(--secondary-bg-color);
     --control-hover-surface: var(--surface-bg);
@@ -167,7 +180,8 @@
     --media-viewer-bg: rgb(from var(--background-main) r g b / 0.97);
     --overlay-text: var(--color-white);
     --shadow-control: 0 1px 3px rgb(from var(--color-black) r g b / 0.12);
-    --shadow-overlay: 0 .75rem 3rem rgb(from var(--color-black) r g b / 0.2);
+    --overlay-shadow-color: rgb(from var(--color-black) r g b / 0.2);
+    --shadow-overlay: 0 .75rem 3rem var(--overlay-shadow-color);
   }
   @media (prefers-contrast: more) {
     :root {

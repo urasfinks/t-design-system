@@ -35,6 +35,7 @@
     min-block-size: calc(var(--control-h) + var(--space-2));
     padding: var(--space-1);
     border-radius: var(--radius-pill);
+    corner-shape: round;
     background: var(--background-muted);
     isolation: isolate;
   }
@@ -46,6 +47,7 @@
     inset: var(--space-1);
     z-index: -1;
     border-radius: inherit;
+    corner-shape: inherit;
     background: var(--accent-soft);
     --slide-rest: calc((1 - var(--slide-progress, 0)) * (100% - var(--control-h)));
     clip-path: inset(0 var(--slide-rest) 0 0 round var(--radius-pill));
@@ -82,6 +84,7 @@
     inline-size: var(--control-h);
     block-size: var(--control-h);
     border-radius: 50%;
+    corner-shape: round;
     background: var(--icon-chevron-right-on-action) center/1.25rem no-repeat, var(--action-bg);
   }
   .tg-slide-confirm__thumb::-moz-range-track {
@@ -93,6 +96,7 @@
     block-size: var(--control-h);
     border: 0;
     border-radius: 50%;
+    corner-shape: round;
     background: var(--icon-chevron-right-on-action) center/1.25rem no-repeat, var(--action-bg);
   }
   .tg-slide-confirm__thumb:focus-visible {
@@ -119,6 +123,7 @@
     inline-size: var(--control-h);
     block-size: var(--control-h);
     border-radius: var(--radius-pill);
+    corner-shape: round;
     box-shadow: var(--shadow-overlay);
   }
   .tg-fab--extended {
@@ -152,12 +157,20 @@
     gap: var(--space-3);
     min-block-size: var(--control-h);
     padding-inline: var(--space-4) var(--space-2);
-    border: var(--border);
+    border: var(--floating-border);
     border-radius: var(--radius-pill);
-    background: var(--surface-bg);
-    --ring-bg: var(--surface-bg);
-    color: var(--text-color);
-    box-shadow: var(--shadow-overlay);
+    corner-shape: round;
+    background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media (forced-colors: active) {
+    .tg-fab-menu__item {
+      background: Canvas padding-box;
+    }
+  }
+  .tg-fab-menu__item {
+    --ring-bg: var(--floating-bg);
+    color: var(--floating-color);
+    box-shadow: var(--floating-shadow);
     font: inherit;
     cursor: pointer;
   }

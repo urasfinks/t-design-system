@@ -19,10 +19,18 @@
     --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
     // One display step above --fs-lg: key figures in stat tiles.
     --fs-display: clamp(1.5rem, 1.3rem + 1vw, 2rem);
-    --radius-xs: .5rem;
-    --radius-sm: .625rem;
-    --radius: .75rem;
-    --radius-lg: 1rem;
+    --corner-shape: superellipse(1.5);
+    // A circular arc needs less space than a continuous corner.
+    --radius-xs: .5625rem;
+    --radius-sm: .6875rem;
+    --radius: .875rem;
+    --radius-lg: 1.3125rem;
+    @supports (corner-shape: superellipse(1.5)) {
+      --radius-xs: .6875rem;
+      --radius-sm: .875rem;
+      --radius: 1.125rem;
+      --radius-lg: 1.75rem;
+    }
     --radius-pill: 9999px;
     --radius-control: var(--radius);
     --radius-inset: calc(var(--radius-control) - var(--space-1));
@@ -81,7 +89,7 @@
     --progress-duration: 1s;
     --progress-stripe-speed: .8s;
     --progress-stripe-size: 1.5rem;
-    --progress-stripe-blur: 2px;
+    --progress-stripe-blur: 0px;
     // A light detail on a saturated fill: progress stripes, the hairline between joined actions.
     --on-fill-detail-color: #{color.alpha(var(--color-white), .32)};
     --progress-stripe-color: var(--on-fill-detail-color);
@@ -96,7 +104,8 @@
     --text-chroma-ceiling: .14;
     --border-color: #{color.alpha(var(--text-color), .08)};
     --border-subtle-color: #{color.alpha(var(--text-color), .04)};
-    --border: 1px solid var(--border-color);
+    --border-width: 1px;
+    --border: var(--border-width) solid var(--border-color);
     --border-transparent: 1px solid var(--border-subtle-color);
     --background-main: var(--bg-color);
     --background-raised: #{color.panel(var(--bg-color))};
@@ -187,8 +196,10 @@
     // Canonical paint for every floating surface; never redefine in a component.
     --floating-bg: var(--section-color);
     --floating-color: var(--text-color);
-    --floating-border: var(--border);
-    --floating-shadow: var(--shadow-overlay);
+    --floating-border: 2px solid transparent;
+    // Trace the same edge as an inline panel inside the transparent gutter.
+    --floating-shadow: inset 0 0 0 var(--border-width) var(--border-color),
+      var(--shadow-control), 0 .25rem .75rem var(--overlay-shadow-color);
     // The background a ring cuts out of (range thumb, avatar group). On the page it is the
     // page; every surface sets it to its own fill, so rings match what is under them.
     --ring-bg: var(--background-main);
@@ -198,7 +209,8 @@
     --media-viewer-bg: #{color.alpha(var(--background-main), .97)};
     --overlay-text: var(--color-white);
     --shadow-control: 0 1px 3px #{color.alpha(var(--color-black), .12)};
-    --shadow-overlay: 0 .75rem 3rem #{color.alpha(var(--color-black), .2)};
+    --overlay-shadow-color: #{color.alpha(var(--color-black), .2)};
+    --shadow-overlay: 0 .75rem 3rem var(--overlay-shadow-color);
   }
   @media (prefers-contrast: more) {
     :root {

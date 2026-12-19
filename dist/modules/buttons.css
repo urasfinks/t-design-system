@@ -38,6 +38,7 @@
     padding-block: var(--space-2);
     padding-inline: var(--space-4);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
   }
   .tg-btn--ghost {
     --control-color: var(--text-link);
@@ -54,9 +55,11 @@
     min-inline-size: var(--control-h);
     padding-inline: var(--space-2);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
   }
   .tg-btn--pill, .tg-icon-btn--pill {
     border-radius: var(--radius-pill);
+    corner-shape: round;
   }
   .tg-btn--primary, .tg-icon-btn--primary {
     --control-idle-bg: var(--action-bg);
@@ -101,6 +104,7 @@
   .tg-chip {
     padding-inline: var(--space-3);
     border-radius: var(--radius-pill);
+    corner-shape: round;
   }
   .tg-chip:is([aria-pressed=true], [aria-checked=true]) {
     --control-idle-bg: var(--action-bg);
@@ -181,10 +185,12 @@
     .tg-btn-group--attached > :first-child {
       border-start-start-radius: var(--radius-control);
       border-start-end-radius: var(--radius-control);
+      corner-shape: var(--corner-shape);
     }
     .tg-btn-group--attached > :last-child {
       border-end-start-radius: var(--radius-control);
       border-end-end-radius: var(--radius-control);
+      corner-shape: var(--corner-shape);
     }
     .tg-btn-group--attached > *::before {
       inset-block: 0 auto;

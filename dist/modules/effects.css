@@ -25,6 +25,7 @@
   .tg-ripple--inline {
     display: inline-flex;
     border-radius: var(--radius-pill);
+    corner-shape: round;
   }
   .tg-ripple__wave, .tg-ripple__ring, .tg-ripple__wash {
     position: absolute;
@@ -33,6 +34,7 @@
   }
   .tg-ripple__wave {
     border-radius: 50%;
+    corner-shape: round;
     background: var(--ripple-color);
     transform: translate(-50%, -50%) scale(0);
     inline-size: var(--ripple-size, 0px);
@@ -42,6 +44,7 @@
   .tg-ripple__ring, .tg-ripple__wash {
     inset: 0;
     border-radius: inherit;
+    corner-shape: inherit;
     opacity: 0;
   }
   .tg-ripple__ring {
@@ -95,6 +98,7 @@
     background: var(--background-panel);
     --ring-bg: var(--background-panel);
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     -webkit-tap-highlight-color: transparent;
   }
   .tg-glass > * {
@@ -211,6 +215,7 @@
     inset: 0;
     z-index: -1;
     border-radius: inherit;
+    corner-shape: inherit;
     pointer-events: none;
   }
   :is(.tg-effect-sheen, .tg-effect-border-beam, .tg-effect-spotlight):is(:disabled, [aria-disabled=true], [aria-busy=true], :has(:disabled))::before,
@@ -252,6 +257,7 @@
     inline-size: 22rem;
     aspect-ratio: 1;
     border-radius: 50%;
+    corner-shape: round;
     background: radial-gradient(closest-side, var(--accent-main), transparent);
     opacity: 0;
     translate: calc(var(--pointer-x, 0px) - 50%) calc(var(--pointer-y, 0px) - 50%);
@@ -265,6 +271,7 @@
     inline-size: 100%;
     block-size: 100%;
     border-radius: inherit;
+    corner-shape: inherit;
     background: var(--effect-layer-bg, var(--background-main));
     color: var(--accent-main);
     pointer-events: none;
@@ -276,6 +283,7 @@
   .tg-carousel[data-tg-effect=ripple] > .tg-carousel__viewport {
     grid-area: 1/1;
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     clip-path: var(--media-clip, border-box);
     mask-image: var(--media-mask, linear-gradient(var(--mask-opaque), var(--mask-opaque)));
   }
@@ -285,6 +293,7 @@
     grid-area: 1/1;
     z-index: 1;
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     clip-path: var(--media-clip, border-box);
     mask-image: var(--media-mask, linear-gradient(var(--mask-opaque), var(--mask-opaque)));
     background: none;

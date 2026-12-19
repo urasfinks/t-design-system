@@ -4,6 +4,7 @@
     min-inline-size: 0;
     border: var(--panel-border, var(--border));
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
     color: var(--panel-color, inherit);
@@ -25,6 +26,7 @@
   .tg-card__media {
     margin: calc(var(--card-padding) * -1) calc(var(--card-padding) * -1) 0;
     border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
+    corner-shape: var(--corner-shape);
     clip-path: var(--media-clip, border-box);
     mask-image: var(--media-mask, linear-gradient(var(--mask-opaque), var(--mask-opaque)));
     background: var(--background-muted);
@@ -59,6 +61,7 @@
     z-index: -1;
     margin: 0;
     border-radius: inherit;
+    corner-shape: inherit;
   }
   .tg-card--overlay > .tg-card__media > :is(img, video, picture) {
     block-size: 100%;
@@ -145,6 +148,7 @@
     inset: 0;
     z-index: 1;
     border-radius: inherit;
+    corner-shape: inherit;
   }
   .tg-stat {
     display: grid;
@@ -240,6 +244,7 @@
     gap: var(--space-3);
     padding: var(--space-3) var(--space-4);
     border-radius: var(--radius);
+    corner-shape: var(--corner-shape);
     background: var(--header-bg-color);
   }
   .tg-header-secondary {

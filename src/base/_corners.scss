@@ -1,0 +1,16 @@
+// Keep the radius and its profile together, including on nested paint layers.
+// Circles and capsules must reset the profile of their rectangular base.
+@mixin apply($radius) {
+  border-radius: $radius;
+  @if $radius == inherit {
+    corner-shape: inherit;
+  } @else if $radius == 50% or $radius == var(--radius-pill) or $radius == var(--icon-avatar) {
+    corner-shape: round;
+  } @else {
+    @include smooth;
+  }
+}
+
+@mixin smooth {
+  corner-shape: var(--corner-shape);
+}

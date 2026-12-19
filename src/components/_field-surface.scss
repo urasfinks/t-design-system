@@ -1,9 +1,10 @@
+@use '../base/corners';
 // One field surface for composite fields (search, input group): the wrapper owns
 // the border, fill and focus ring; the native control inside stays transparent.
 // The static frame: border, radius and fill of a field.
 @mixin frame {
   border: var(--border-field);
-  border-radius: var(--radius-control);
+  @include corners.apply(var(--radius-control));
   background: var(--field-bg);
 }
 
@@ -23,10 +24,12 @@
   }
 }
 
-// The control inside a composite field: no own surface, the iOS-safe 16px type.
-@mixin bare-control {
+// Padded frames reserve one space and the 1px field border on each side.
+$inset-height: calc(var(--control-h) - 2 * (var(--space-1) + 1px));
+
+@mixin bare-control($height: var(--control-h)) {
   min-inline-size: 0;
-  min-block-size: var(--control-h);
+  min-block-size: $height;
   border: 0;
   border-radius: 0;
   background: transparent;

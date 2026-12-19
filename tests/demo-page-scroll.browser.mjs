@@ -5,6 +5,8 @@ try {
   for(const selector of ['.example-body a.tg-effect-sheen','.example-body a.tg-card__link','.example-body a.tg-banner__action']) {
     const link=page.locator(selector).first();
     await link.scrollIntoViewIfNeeded();
+    // Let the scroll spy publish the position reached by scrollIntoViewIfNeeded.
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     const before=await page.evaluate(()=>({y:scrollY,hash:location.hash}));
     await link.click();
     await page.waitForTimeout(100);

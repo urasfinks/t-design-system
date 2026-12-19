@@ -1,3 +1,4 @@
+@use '../base/corners';
 @use '../base/focus';
 @use 'floating';
 @use '../base';
@@ -6,7 +7,7 @@
     padding: var(--space-3) var(--space-4);
     border: var(--border);
     color: var(--text-color);
-    border-radius: var(--radius);
+    @include corners.apply(var(--radius));
     background: var(--section-bg-color);
     --ring-bg: var(--section-bg-color);
     overflow-wrap: anywhere;
@@ -15,7 +16,7 @@
       background: var(--action-bg);
       color: var(--button-text-color);
       border-color: transparent;
-      border-radius: var(--radius-lg);
+      @include corners.apply(var(--radius-lg));
     }
 
     &--destructive {
@@ -78,7 +79,7 @@
     gap: var(--space-2);
     min-block-size: var(--control-h);
     padding: var(--space-2) var(--space-3);
-    border-radius: var(--radius-control);
+    @include corners.apply(var(--radius-control));
     color: var(--text-color);
     overflow-wrap: anywhere;
 
@@ -90,7 +91,7 @@
       block-size: 100%;
       appearance: none;
       border: 0;
-      border-radius: inherit;
+      @include corners.apply(inherit);
       overflow: hidden;
       background: var(--progress-track-color);
       pointer-events: none;
@@ -112,24 +113,24 @@
     block-size: var(--progress-height);
     appearance: none;
     border: 0;
-    border-radius: var(--radius-pill);
+    @include corners.apply(var(--radius-pill));
     background: var(--progress-track-color);
     overflow: hidden;
     color: var(--progress-color);
 
     &::-webkit-progress-bar {
       background: var(--progress-track-color);
-      border-radius: var(--radius-pill);
+      @include corners.apply(var(--radius-pill));
     }
 
     &::-webkit-progress-value {
       background: var(--progress-color);
-      border-radius: var(--radius-pill);
+      @include corners.apply(var(--radius-pill));
     }
 
     &::-moz-progress-bar {
       background: var(--progress-color);
-      border-radius: var(--radius-pill);
+      @include corners.apply(var(--radius-pill));
     }
 
     &__bar {
@@ -183,7 +184,7 @@
     block-size: 1.25em;
     border: 2px solid currentColor;
     border-inline-end-color: transparent;
-    border-radius: 50%;
+    @include corners.apply(50%);
     animation: tg-spin .8s linear infinite;
     vertical-align: middle;
 
@@ -381,7 +382,7 @@
     border-inline-end: 0;
     border-radius: 0;
     border-start-start-radius: var(--radius-lg);
-    border-end-start-radius: var(--radius-lg);
+    border-end-start-radius: var(--radius-lg); @include corners.smooth;
     &[open] { animation: tg-slide-in var(--duration) var(--ease); }
     &:dir(rtl)[open] { --tg-slide-from: -1rem; }
     > .tg-modal__sheet { block-size: 100%; }

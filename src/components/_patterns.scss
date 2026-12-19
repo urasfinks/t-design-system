@@ -1,3 +1,4 @@
+@use '../base/corners';
 @use '../base/focus';
 @use '../base';
 @use 'error-surface';
@@ -61,7 +62,7 @@
     --disclosure-radius-end: var(--radius);
     min-inline-size: 0;
     border: var(--border);
-    border-radius: var(--disclosure-radius-start) var(--disclosure-radius-start) var(--disclosure-radius-end) var(--disclosure-radius-end);
+    @include corners.apply(var(--disclosure-radius-start) var(--disclosure-radius-start) var(--disclosure-radius-end) var(--disclosure-radius-end));
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
     &__trigger {
@@ -70,7 +71,7 @@
       --disclosure-inner-end: max(0px, calc(var(--disclosure-radius-end, var(--radius)) - 1px));
       min-block-size: var(--control-h);
       padding: var(--disclosure-trigger-padding, var(--disclosure-default-padding, var(--space-3) var(--space-4)));
-      border-radius: var(--disclosure-inner-start) var(--disclosure-inner-start) var(--disclosure-inner-end) var(--disclosure-inner-end);
+      @include corners.apply(var(--disclosure-inner-start) var(--disclosure-inner-start) var(--disclosure-inner-end) var(--disclosure-inner-end));
       cursor: pointer;
       overflow-wrap: anywhere;
     }
@@ -101,10 +102,10 @@
     display: block;
     inline-size: 100%;
     block-size: var(--control-h);
-    border-radius: var(--radius-sm);
+    @include corners.apply(var(--radius-sm));
     background: var(--background-muted);
-    &--text { block-size: 1em; border-radius: var(--radius-xs); }
-    &--circle { inline-size: var(--control-h); aspect-ratio: 1; border-radius: 50%; }
+    &--text { block-size: 1em; @include corners.apply(var(--radius-xs)); }
+    &--circle { inline-size: var(--control-h); aspect-ratio: 1; @include corners.apply(50%); }
   }
 
   .tg-table-wrap {
@@ -112,7 +113,7 @@
     max-inline-size: 100%;
     overflow-x: auto;
     border: var(--border);
-    border-radius: var(--radius);
+    @include corners.apply(var(--radius));
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
   }
@@ -169,7 +170,7 @@
     margin-inline: calc(var(--space-2) * -1);
     padding: var(--space-1) var(--space-2);
     border: 0;
-    border-radius: var(--radius-inset);
+    @include corners.apply(var(--radius-inset));
     background: var(--control-idle-bg, transparent);
     text-align: start;
     cursor: pointer;
@@ -197,7 +198,7 @@
     align-items: center;
     gap: var(--space-2);
     padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
-    border-radius: var(--radius-control);
+    @include corners.apply(var(--radius-control));
     background: var(--background-muted);
     > [role='status'] { margin-inline-end: auto; font-variant-numeric: tabular-nums; }
     &[data-empty] > [role='status'] { color: var(--text-secondary); }
@@ -284,7 +285,7 @@
     margin: 0;
     padding: var(--space-4);
     border: var(--border);
-    border-radius: var(--radius);
+    @include corners.apply(var(--radius));
     legend { padding-inline: var(--space-2); overflow-wrap: anywhere; max-inline-size: 100%; }
   }
 
@@ -313,7 +314,7 @@
     &::-webkit-slider-runnable-track {
       block-size: 6px;
       border: 0;
-      border-radius: var(--radius-pill);
+      @include corners.apply(var(--radius-pill));
       background: var(--range-track-bg, linear-gradient(to right, var(--accent-main) var(--range-progress, 50%), var(--background-muted) var(--range-progress, 50%)));
     }
     // One thumb for every range (single, dual, hue): an accent circle with a ring cut out of
@@ -324,28 +325,28 @@
       block-size: 16px;
       margin-block-start: -5px;
       border: 0;
-      border-radius: 50%;
+      @include corners.apply(50%);
       background: var(--range-thumb-bg, var(--accent-main));
       box-shadow: 0 0 0 3px var(--range-thumb-ring, var(--ring-bg));
     }
     &::-moz-range-track {
       block-size: 6px;
       border: 0;
-      border-radius: var(--radius-pill);
+      @include corners.apply(var(--radius-pill));
       background: var(--range-track-bg, var(--background-muted));
     }
     &::-moz-range-thumb {
       inline-size: 16px;
       block-size: 16px;
       border: 0;
-      border-radius: 50%;
+      @include corners.apply(50%);
       background: var(--range-thumb-bg, var(--accent-main));
       box-shadow: 0 0 0 3px var(--range-thumb-ring, var(--ring-bg));
     }
     &::-moz-range-progress {
       block-size: 6px;
       border: 0;
-      border-radius: var(--radius-pill);
+      @include corners.apply(var(--radius-pill));
       background: var(--range-progress-bg, var(--accent-main));
     }
     &:disabled { cursor: not-allowed; opacity: var(--disabled-opacity, .5); }
@@ -385,7 +386,7 @@
     margin: 0;
     padding: 0;
     border: var(--border);
-    border-radius: var(--radius-lg);
+    @include corners.apply(var(--radius-lg));
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
     list-style: none;
@@ -401,12 +402,12 @@
     --ring-bg: var(--surface-bg);
     transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
     & + & { border-block-start: var(--border); }
-    &:first-child { border-start-start-radius: inherit; border-start-end-radius: inherit; }
-    &:last-child { border-end-start-radius: inherit; border-end-end-radius: inherit; }
+    &:first-child { border-start-start-radius: inherit; border-start-end-radius: inherit; corner-shape: inherit; }
+    &:last-child { border-end-start-radius: inherit; border-end-end-radius: inherit; corner-shape: inherit; }
     > .tg-num, > .tg-badge { margin-inline-start: auto; }
     &[data-grabbed] {
       z-index: 2;
-      border-radius: var(--radius-control);
+      @include corners.apply(var(--radius-control));
       box-shadow: var(--shadow-overlay);
       transform: scale(1.01);
     }
@@ -415,7 +416,7 @@
       position: absolute;
       inset-inline: var(--space-2);
       block-size: 2px;
-      border-radius: 1px;
+      @include corners.apply(1px);
       background: var(--accent-main);
     }
     &[data-drop='before']::before { inset-block-start: -1px; }
@@ -430,7 +431,7 @@
     block-size: var(--control-h);
     padding: 0;
     border: 0;
-    border-radius: var(--radius-inset);
+    @include corners.apply(var(--radius-inset));
     background: var(--control-idle-bg, transparent);
     color: var(--text-secondary);
     cursor: grab;

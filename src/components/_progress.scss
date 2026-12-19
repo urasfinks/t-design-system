@@ -1,3 +1,4 @@
+@use '../base/corners';
 @use '../base/focus';
 @use '../base';
 @use 'steps';
@@ -158,7 +159,7 @@
       flex: 1 1 var(--space-4);
       min-inline-size: var(--space-4);
       block-size: 2px;
-      border-radius: 1px;
+      @include corners.apply(1px);
       background: var(--border-color);
     }
     &[data-state='done']:not(:last-child)::after { background: var(--accent-main); }
@@ -205,7 +206,7 @@
         @include steps.through-line(block, var(--stepper-marker));
         flex: none;
         min-inline-size: 0;
-        border-radius: 1px;
+        @include corners.apply(1px);
       }
     }
   }
@@ -219,7 +220,7 @@
     grid-template-columns: 3.5rem minmax(0, 1fr);
     min-inline-size: 0;
     border: var(--border);
-    border-radius: var(--radius-lg);
+    @include corners.apply(var(--radius-lg));
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
     overflow: clip;
@@ -258,7 +259,7 @@
     margin-block: 1px;
     padding: var(--space-1) var(--space-2);
     border-inline-start: 3px solid var(--accent-main);
-    border-radius: var(--radius-xs);
+    @include corners.apply(var(--radius-xs));
     background: var(--accent-soft);
     color: var(--text-color);
     line-height: 1.35;
@@ -277,7 +278,7 @@
     block-size: 2px;
     background: var(--danger-main);
     pointer-events: none;
-    &::before { content: ''; position: absolute; inset-inline-start: -4px; inset-block-start: -3px; inline-size: 8px; block-size: 8px; border-radius: 50%; background: inherit; }
+    &::before { content: ''; position: absolute; inset-inline-start: -4px; inset-block-start: -3px; inline-size: 8px; block-size: 8px; @include corners.apply(50%); background: inherit; }
   }
   // Phones: the grid gives way to the list of events by time.
   @media (max-width: 36rem) {

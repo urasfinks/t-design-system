@@ -1,3 +1,4 @@
+@use '../base/corners';
 // One rounded boundary for composited media: image, fill, shade and caption.
 // The opaque alpha mask groups the layers before clipping, preventing bright
 // antialiasing fringes. border-box reads the owner's existing border-radius.
@@ -12,7 +13,7 @@
 // Position, margin and font size remain with the component's geometry owner.
 @mixin caption {
   padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-sm);
+  @include corners.apply(var(--radius-sm));
   background: var(--overlay-bg);
   color: var(--overlay-text);
 }

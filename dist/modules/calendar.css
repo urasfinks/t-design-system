@@ -19,6 +19,7 @@
     padding: var(--space-1) var(--space-3);
     border: var(--border-field);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--field-bg);
     color: var(--text-color);
     font-variant-numeric: tabular-nums;
@@ -41,6 +42,7 @@
     min-inline-size: 2ch;
     padding: 0.125rem 0.1875rem;
     border-radius: var(--radius-xs);
+    corner-shape: var(--corner-shape);
     text-align: center;
     caret-color: transparent;
     cursor: text;
@@ -116,6 +118,7 @@
     padding: 0;
     border: 0;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg, transparent);
     color: inherit;
     font: inherit;
@@ -155,6 +158,7 @@
     inline-size: 4px;
     block-size: 4px;
     border-radius: 50%;
+    corner-shape: round;
     background: var(--accent-main);
   }
   .tg-calendar__event-dot--danger {
@@ -207,10 +211,12 @@
   .tg-calendar--range td:first-child:has(> .tg-calendar__day--in-range) {
     border-start-start-radius: var(--radius-inset);
     border-end-start-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
   }
   .tg-calendar--range td:last-child:has(> .tg-calendar__day--in-range) {
     border-start-end-radius: var(--radius-inset);
     border-end-end-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
   }
   .tg-calendar--range .tg-calendar__day--in-range {
     --control-hover-bg: var(--accent-soft);

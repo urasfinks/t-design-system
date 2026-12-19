@@ -1,7 +1,7 @@
 {
   "componentFiles": 40,
-  "foundationFiles": 3,
-  "declarations": 819,
+  "foundationFiles": 4,
+  "declarations": 709,
   "consumers": [
     {
       "file": "base/_index.scss",
@@ -42,14 +42,6 @@
         "--text-link"
       ],
       "value": "var(--text-link)"
-    },
-    {
-      "file": "components/_actions.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-pill"
-      ],
-      "value": "var(--radius-pill)"
     },
     {
       "file": "components/_actions.scss",
@@ -116,62 +108,6 @@
         "--text-link"
       ],
       "value": "2px solid var(--text-link)"
-    },
-    {
-      "file": "components/_actions.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-pill"
-      ],
-      "value": "var(--radius-pill)"
-    },
-    {
-      "file": "components/_actions.scss",
-      "property": "box-shadow",
-      "roles": [
-        "--shadow-overlay"
-      ],
-      "value": "var(--shadow-overlay)"
-    },
-    {
-      "file": "components/_actions.scss",
-      "property": "border",
-      "roles": [
-        "--border"
-      ],
-      "value": "var(--border)"
-    },
-    {
-      "file": "components/_actions.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-pill"
-      ],
-      "value": "var(--radius-pill)"
-    },
-    {
-      "file": "components/_actions.scss",
-      "property": "background",
-      "roles": [
-        "--surface-bg"
-      ],
-      "value": "var(--surface-bg)"
-    },
-    {
-      "file": "components/_actions.scss",
-      "property": "--ring-bg",
-      "roles": [
-        "--surface-bg"
-      ],
-      "value": "var(--surface-bg)"
-    },
-    {
-      "file": "components/_actions.scss",
-      "property": "color",
-      "roles": [
-        "--text-color"
-      ],
-      "value": "var(--text-color)"
     },
     {
       "file": "components/_actions.scss",
@@ -287,14 +223,6 @@
     },
     {
       "file": "components/_app-nav.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-inset"
-      ],
-      "value": "var(--radius-inset)"
-    },
-    {
-      "file": "components/_app-nav.scss",
       "property": "background",
       "roles": [
         "--control-idle-bg"
@@ -367,14 +295,6 @@
     },
     {
       "file": "components/_app-nav.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-control"
-      ],
-      "value": "var(--radius-control)"
-    },
-    {
-      "file": "components/_app-nav.scss",
       "property": "background",
       "roles": [
         "--surface-bg"
@@ -388,14 +308,6 @@
         "--surface-bg"
       ],
       "value": "var(--surface-bg)"
-    },
-    {
-      "file": "components/_app-nav.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-inset"
-      ],
-      "value": "var(--radius-inset)"
     },
     {
       "file": "components/_app-nav.scss",
@@ -492,14 +404,6 @@
         "--text-link"
       ],
       "value": "2px solid var(--text-link)"
-    },
-    {
-      "file": "components/_app-nav.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-xs"
-      ],
-      "value": "var(--radius-xs)"
     },
     {
       "file": "components/_avatar.scss",
@@ -601,14 +505,6 @@
     },
     {
       "file": "components/_avatar.scss",
-      "property": "border-radius",
-      "roles": [
-        "--icon-avatar"
-      ],
-      "value": "var(--icon-avatar)"
-    },
-    {
-      "file": "components/_avatar.scss",
       "property": "background",
       "roles": [
         "--background-muted"
@@ -655,14 +551,6 @@
         "--control-idle-bg"
       ],
       "value": "var(--control-idle-bg)"
-    },
-    {
-      "file": "components/_avatar.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-pill"
-      ],
-      "value": "var(--radius-pill)"
     },
     {
       "file": "components/_avatar.scss",
@@ -916,14 +804,6 @@
       "value": "var(--control-color)"
     },
     {
-      "file": "components/_button-surface.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-control"
-      ],
-      "value": "var(--radius-control)"
-    },
-    {
       "file": "components/_buttons.scss",
       "property": "--control-color",
       "roles": [
@@ -949,22 +829,6 @@
     },
     {
       "file": "components/_buttons.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-control"
-      ],
-      "value": "var(--radius-control)"
-    },
-    {
-      "file": "components/_buttons.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-pill"
-      ],
-      "value": "var(--radius-pill)"
-    },
-    {
-      "file": "components/_buttons.scss",
       "property": "--control-idle-bg",
       "roles": [
         "--action-bg"
@@ -986,14 +850,6 @@
         "--text-secondary"
       ],
       "value": "var(--text-secondary)"
-    },
-    {
-      "file": "components/_buttons.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-pill"
-      ],
-      "value": "var(--radius-pill)"
     },
     {
       "file": "components/_buttons.scss",
@@ -1085,14 +941,6 @@
     },
     {
       "file": "components/_calendar.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-xs"
-      ],
-      "value": "var(--radius-xs)"
-    },
-    {
-      "file": "components/_calendar.scss",
       "property": "color",
       "roles": [
         "--text-secondary"
@@ -1138,14 +986,6 @@
         "--text-secondary"
       ],
       "value": "var(--text-secondary)"
-    },
-    {
-      "file": "components/_calendar.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-inset"
-      ],
-      "value": "var(--radius-inset)"
     },
     {
       "file": "components/_calendar.scss",
@@ -1389,14 +1229,6 @@
     },
     {
       "file": "components/_carousel.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
-    },
-    {
-      "file": "components/_carousel.scss",
       "property": "background",
       "roles": [
         "--background-muted"
@@ -1410,14 +1242,6 @@
         "--text-secondary"
       ],
       "value": "var(--text-secondary)"
-    },
-    {
-      "file": "components/_carousel.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-inset"
-      ],
-      "value": "var(--radius-inset)"
     },
     {
       "file": "components/_carousel.scss",
@@ -1450,14 +1274,6 @@
         "--shadow-control"
       ],
       "value": "var(--shadow-control)"
-    },
-    {
-      "file": "components/_carousel.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
     },
     {
       "file": "components/_carousel.scss",
@@ -1516,14 +1332,6 @@
         "--text-link"
       ],
       "value": "2px solid var(--text-link)"
-    },
-    {
-      "file": "components/_carousel.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
     },
     {
       "file": "components/_charts.scss",
@@ -1695,14 +1503,6 @@
     },
     {
       "file": "components/_charts.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-xs"
-      ],
-      "value": "var(--radius-xs)"
-    },
-    {
-      "file": "components/_charts.scss",
       "property": "fill",
       "roles": [
         "--series"
@@ -1815,14 +1615,6 @@
     },
     {
       "file": "components/_compositions.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-xs"
-      ],
-      "value": "var(--radius-xs)"
-    },
-    {
-      "file": "components/_compositions.scss",
       "property": "background",
       "roles": [
         "--background-muted"
@@ -1831,27 +1623,11 @@
     },
     {
       "file": "components/_compositions.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-control"
-      ],
-      "value": "var(--radius-control)"
-    },
-    {
-      "file": "components/_compositions.scss",
       "property": "background",
       "roles": [
         "--background-muted"
       ],
       "value": "var(--background-muted)"
-    },
-    {
-      "file": "components/_compositions.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
     },
     {
       "file": "components/_compositions.scss",
@@ -1900,14 +1676,6 @@
         "--background-panel"
       ],
       "value": "var(--background-panel)"
-    },
-    {
-      "file": "components/_compositions.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius"
-      ],
-      "value": "var(--radius)"
     },
     {
       "file": "components/_compositions.scss",
@@ -1975,14 +1743,6 @@
     },
     {
       "file": "components/_compositions.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-xs"
-      ],
-      "value": "var(--radius-xs)"
-    },
-    {
-      "file": "components/_compositions.scss",
       "property": "border-inline-start",
       "roles": [
         "--border-subtle-color"
@@ -2012,14 +1772,6 @@
         "--border"
       ],
       "value": "var(--border)"
-    },
-    {
-      "file": "components/_compositions.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
     },
     {
       "file": "components/_compositions.scss",
@@ -2087,14 +1839,6 @@
     },
     {
       "file": "components/_content.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-xs"
-      ],
-      "value": "var(--radius-xs)"
-    },
-    {
-      "file": "components/_content.scss",
       "property": "background",
       "roles": [
         "--background-muted"
@@ -2108,14 +1852,6 @@
         "--text-color"
       ],
       "value": "var(--text-color)"
-    },
-    {
-      "file": "components/_content.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-inset"
-      ],
-      "value": "var(--radius-inset)"
     },
     {
       "file": "components/_content.scss",
@@ -2204,14 +1940,6 @@
         "--border"
       ],
       "value": "var(--border)"
-    },
-    {
-      "file": "components/_content.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
     },
     {
       "file": "components/_content.scss",
@@ -2347,14 +2075,6 @@
     },
     {
       "file": "components/_editor.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
-    },
-    {
-      "file": "components/_editor.scss",
       "property": "background",
       "roles": [
         "--surface-bg"
@@ -2419,27 +2139,11 @@
     },
     {
       "file": "components/_editor.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-xs"
-      ],
-      "value": "var(--radius-xs)"
-    },
-    {
-      "file": "components/_editor.scss",
       "property": "background",
       "roles": [
         "--background-muted"
       ],
       "value": "var(--background-muted)"
-    },
-    {
-      "file": "components/_editor.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius"
-      ],
-      "value": "var(--radius)"
     },
     {
       "file": "components/_editor.scss",
@@ -2480,14 +2184,6 @@
         "--accent-soft"
       ],
       "value": "var(--accent-soft)"
-    },
-    {
-      "file": "components/_editor.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-inset"
-      ],
-      "value": "var(--radius-inset)"
     },
     {
       "file": "components/_editor.scss",
@@ -2539,14 +2235,6 @@
     },
     {
       "file": "components/_effects.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-pill"
-      ],
-      "value": "var(--radius-pill)"
-    },
-    {
-      "file": "components/_effects.scss",
       "property": "background",
       "roles": [
         "--ripple-color"
@@ -2587,14 +2275,6 @@
         "--background-panel"
       ],
       "value": "var(--background-panel)"
-    },
-    {
-      "file": "components/_effects.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
     },
     {
       "file": "components/_effects.scss",
@@ -2671,30 +2351,6 @@
       "value": "var(--accent-main)"
     },
     {
-      "file": "components/_effects.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
-    },
-    {
-      "file": "components/_effects.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
-    },
-    {
-      "file": "components/_error-surface.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius"
-      ],
-      "value": "var(--radius)"
-    },
-    {
       "file": "components/_error-surface.scss",
       "property": "background",
       "roles": [
@@ -2736,14 +2392,6 @@
     },
     {
       "file": "components/_feedback.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius"
-      ],
-      "value": "var(--radius)"
-    },
-    {
-      "file": "components/_feedback.scss",
       "property": "background",
       "roles": [
         "--section-bg-color"
@@ -2776,14 +2424,6 @@
     },
     {
       "file": "components/_feedback.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
-    },
-    {
-      "file": "components/_feedback.scss",
       "property": "background",
       "roles": [
         "--notice-danger-bg"
@@ -2805,14 +2445,6 @@
         "--text-danger"
       ],
       "value": "var(--text-danger)"
-    },
-    {
-      "file": "components/_feedback.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-control"
-      ],
-      "value": "var(--radius-control)"
     },
     {
       "file": "components/_feedback.scss",
@@ -2864,14 +2496,6 @@
     },
     {
       "file": "components/_feedback.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-pill"
-      ],
-      "value": "var(--radius-pill)"
-    },
-    {
-      "file": "components/_feedback.scss",
       "property": "background",
       "roles": [
         "--progress-track-color"
@@ -2896,14 +2520,6 @@
     },
     {
       "file": "components/_feedback.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-pill"
-      ],
-      "value": "var(--radius-pill)"
-    },
-    {
-      "file": "components/_feedback.scss",
       "property": "background",
       "roles": [
         "--progress-color"
@@ -2912,27 +2528,11 @@
     },
     {
       "file": "components/_feedback.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-pill"
-      ],
-      "value": "var(--radius-pill)"
-    },
-    {
-      "file": "components/_feedback.scss",
       "property": "background",
       "roles": [
         "--progress-color"
       ],
       "value": "var(--progress-color)"
-    },
-    {
-      "file": "components/_feedback.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-pill"
-      ],
-      "value": "var(--radius-pill)"
     },
     {
       "file": "components/_feedback.scss",
@@ -3024,14 +2624,6 @@
     },
     {
       "file": "components/_field-surface.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-control"
-      ],
-      "value": "var(--radius-control)"
-    },
-    {
-      "file": "components/_field-surface.scss",
       "property": "background",
       "roles": [
         "--field-bg"
@@ -3104,19 +2696,19 @@
     },
     {
       "file": "components/_floating.scss",
+      "property": "background",
+      "roles": [
+        "--floating-bg"
+      ],
+      "value": "linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box"
+    },
+    {
+      "file": "components/_floating.scss",
       "property": "border",
       "roles": [
         "--floating-border"
       ],
       "value": "var(--floating-border)"
-    },
-    {
-      "file": "components/_floating.scss",
-      "property": "background",
-      "roles": [
-        "--floating-bg"
-      ],
-      "value": "var(--floating-bg)"
     },
     {
       "file": "components/_floating.scss",
@@ -3151,14 +2743,6 @@
       "value": "var(--overlay-bg)"
     },
     {
-      "file": "components/_floating.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
-    },
-    {
       "file": "components/_forms.scss",
       "property": "color",
       "roles": [
@@ -3189,14 +2773,6 @@
         "--border-field"
       ],
       "value": "var(--border-field)"
-    },
-    {
-      "file": "components/_forms.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-control"
-      ],
-      "value": "var(--radius-control)"
     },
     {
       "file": "components/_forms.scss",
@@ -3360,14 +2936,6 @@
     },
     {
       "file": "components/_forms.scss",
-      "property": "border-radius",
-      "roles": [
-        "--choice-size"
-      ],
-      "value": "calc(var(--choice-size) / 4)"
-    },
-    {
-      "file": "components/_forms.scss",
       "property": "border",
       "roles": [
         "--button-text-color"
@@ -3389,14 +2957,6 @@
         "--button-text-color"
       ],
       "value": "var(--button-text-color)"
-    },
-    {
-      "file": "components/_forms.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-pill"
-      ],
-      "value": "var(--radius-pill)"
     },
     {
       "file": "components/_forms.scss",
@@ -3497,22 +3057,6 @@
     },
     {
       "file": "components/_forms.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-control"
-      ],
-      "value": "0 calc(var(--radius-control) - 1px) calc(var(--radius-control) - 1px) 0"
-    },
-    {
-      "file": "components/_forms.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-control"
-      ],
-      "value": "calc(var(--radius-control) - 1px) 0 0 calc(var(--radius-control) - 1px)"
-    },
-    {
-      "file": "components/_forms.scss",
       "property": "border-color",
       "roles": [
         "--accent-main"
@@ -3542,14 +3086,6 @@
         "--group-border-color"
       ],
       "value": "var(--group-border-color)"
-    },
-    {
-      "file": "components/_forms.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-inset"
-      ],
-      "value": "var(--radius-inset)"
     },
     {
       "file": "components/_forms.scss",
@@ -3593,14 +3129,6 @@
     },
     {
       "file": "components/_media-surface.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-sm"
-      ],
-      "value": "var(--radius-sm)"
-    },
-    {
-      "file": "components/_media-surface.scss",
       "property": "background",
       "roles": [
         "--overlay-bg"
@@ -3625,14 +3153,6 @@
     },
     {
       "file": "components/_media.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
-    },
-    {
-      "file": "components/_media.scss",
       "property": "background",
       "roles": [
         "--surface-bg"
@@ -3646,14 +3166,6 @@
         "--surface-bg"
       ],
       "value": "var(--surface-bg)"
-    },
-    {
-      "file": "components/_media.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius"
-      ],
-      "value": "var(--radius)"
     },
     {
       "file": "components/_media.scss",
@@ -3678,14 +3190,6 @@
         "--text-secondary"
       ],
       "value": "var(--text-secondary)"
-    },
-    {
-      "file": "components/_media.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
     },
     {
       "file": "components/_media.scss",
@@ -3790,14 +3294,6 @@
         "--text-link"
       ],
       "value": "2px solid var(--text-link)"
-    },
-    {
-      "file": "components/_media.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-xs"
-      ],
-      "value": "var(--radius-xs)"
     },
     {
       "file": "components/_media.scss",
@@ -3913,14 +3409,6 @@
     },
     {
       "file": "components/_navigation.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-control"
-      ],
-      "value": "var(--radius-control)"
-    },
-    {
-      "file": "components/_navigation.scss",
       "property": "background",
       "roles": [
         "--control-idle-bg"
@@ -3958,14 +3446,6 @@
         "--text-color"
       ],
       "value": "var(--text-color)"
-    },
-    {
-      "file": "components/_navigation.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-control"
-      ],
-      "value": "var(--radius-control)"
     },
     {
       "file": "components/_navigation.scss",
@@ -4038,14 +3518,6 @@
         "--bottom-bar-bg-color"
       ],
       "value": "var(--bottom-bar-bg-color)"
-    },
-    {
-      "file": "components/_navigation.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-sm"
-      ],
-      "value": "var(--radius-sm)"
     },
     {
       "file": "components/_navigation.scss",
@@ -4142,14 +3614,6 @@
         "--text-color"
       ],
       "value": "var(--text-color)"
-    },
-    {
-      "file": "components/_option.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-inset"
-      ],
-      "value": "var(--radius-inset)"
     },
     {
       "file": "components/_option.scss",
@@ -4369,15 +3833,6 @@
     },
     {
       "file": "components/_patterns.scss",
-      "property": "border-radius",
-      "roles": [
-        "--disclosure-radius-start",
-        "--disclosure-radius-end"
-      ],
-      "value": "var(--disclosure-radius-start) var(--disclosure-radius-start) var(--disclosure-radius-end) var(--disclosure-radius-end)"
-    },
-    {
-      "file": "components/_patterns.scss",
       "property": "background",
       "roles": [
         "--surface-bg"
@@ -4394,28 +3849,11 @@
     },
     {
       "file": "components/_patterns.scss",
-      "property": "border-radius",
-      "roles": [
-        "--disclosure-inner-start",
-        "--disclosure-inner-end"
-      ],
-      "value": "var(--disclosure-inner-start) var(--disclosure-inner-start) var(--disclosure-inner-end) var(--disclosure-inner-end)"
-    },
-    {
-      "file": "components/_patterns.scss",
       "property": "--control-hover-bg",
       "roles": [
         "--control-idle-bg"
       ],
       "value": "var(--control-idle-bg)"
-    },
-    {
-      "file": "components/_patterns.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-sm"
-      ],
-      "value": "var(--radius-sm)"
     },
     {
       "file": "components/_patterns.scss",
@@ -4427,27 +3865,11 @@
     },
     {
       "file": "components/_patterns.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-xs"
-      ],
-      "value": "var(--radius-xs)"
-    },
-    {
-      "file": "components/_patterns.scss",
       "property": "border",
       "roles": [
         "--border"
       ],
       "value": "var(--border)"
-    },
-    {
-      "file": "components/_patterns.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius"
-      ],
-      "value": "var(--radius)"
     },
     {
       "file": "components/_patterns.scss",
@@ -4539,14 +3961,6 @@
     },
     {
       "file": "components/_patterns.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-inset"
-      ],
-      "value": "var(--radius-inset)"
-    },
-    {
-      "file": "components/_patterns.scss",
       "property": "background",
       "roles": [
         "--control-idle-bg"
@@ -4568,14 +3982,6 @@
         "--text-color"
       ],
       "value": "var(--text-color)"
-    },
-    {
-      "file": "components/_patterns.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-control"
-      ],
-      "value": "var(--radius-control)"
     },
     {
       "file": "components/_patterns.scss",
@@ -4691,14 +4097,6 @@
     },
     {
       "file": "components/_patterns.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius"
-      ],
-      "value": "var(--radius)"
-    },
-    {
-      "file": "components/_patterns.scss",
       "property": "color",
       "roles": [
         "--text-danger"
@@ -4712,14 +4110,6 @@
         "--text-secondary"
       ],
       "value": "var(--text-secondary)"
-    },
-    {
-      "file": "components/_patterns.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-pill"
-      ],
-      "value": "var(--radius-pill)"
     },
     {
       "file": "components/_patterns.scss",
@@ -4752,14 +4142,6 @@
     },
     {
       "file": "components/_patterns.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-pill"
-      ],
-      "value": "var(--radius-pill)"
-    },
-    {
-      "file": "components/_patterns.scss",
       "property": "background",
       "roles": [
         "--range-track-bg",
@@ -4784,14 +4166,6 @@
         "--ring-bg"
       ],
       "value": "0 0 0 3px var(--range-thumb-ring, var(--ring-bg))"
-    },
-    {
-      "file": "components/_patterns.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-pill"
-      ],
-      "value": "var(--radius-pill)"
     },
     {
       "file": "components/_patterns.scss",
@@ -4825,14 +4199,6 @@
         "--border"
       ],
       "value": "var(--border)"
-    },
-    {
-      "file": "components/_patterns.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
     },
     {
       "file": "components/_patterns.scss",
@@ -4876,14 +4242,6 @@
     },
     {
       "file": "components/_patterns.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-control"
-      ],
-      "value": "var(--radius-control)"
-    },
-    {
-      "file": "components/_patterns.scss",
       "property": "box-shadow",
       "roles": [
         "--shadow-overlay"
@@ -4897,14 +4255,6 @@
         "--accent-main"
       ],
       "value": "var(--accent-main)"
-    },
-    {
-      "file": "components/_patterns.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-inset"
-      ],
-      "value": "var(--radius-inset)"
     },
     {
       "file": "components/_patterns.scss",
@@ -5036,14 +4386,6 @@
     },
     {
       "file": "components/_pickers.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-pill"
-      ],
-      "value": "var(--radius-pill)"
-    },
-    {
-      "file": "components/_pickers.scss",
       "property": "background",
       "roles": [
         "--surface-bg"
@@ -5105,30 +4447,6 @@
         "--text-secondary"
       ],
       "value": "var(--text-secondary)"
-    },
-    {
-      "file": "components/_pickers.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-pill"
-      ],
-      "value": "var(--radius-pill)"
-    },
-    {
-      "file": "components/_pickers.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-pill"
-      ],
-      "value": "var(--radius-pill)"
-    },
-    {
-      "file": "components/_pickers.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-control"
-      ],
-      "value": "calc(var(--radius-control) - 1px)"
     },
     {
       "file": "components/_pickers.scss",
@@ -5212,14 +4530,6 @@
     },
     {
       "file": "components/_pickers.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
-    },
-    {
-      "file": "components/_pickers.scss",
       "property": "background",
       "roles": [
         "--surface-bg"
@@ -5260,14 +4570,6 @@
     },
     {
       "file": "components/_pickers.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0"
-    },
-    {
-      "file": "components/_pickers.scss",
       "property": "color",
       "roles": [
         "--text-link"
@@ -5297,14 +4599,6 @@
         "--text-secondary"
       ],
       "value": "var(--text-secondary)"
-    },
-    {
-      "file": "components/_pickers.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-pill"
-      ],
-      "value": "var(--radius-pill)"
     },
     {
       "file": "components/_pickers.scss",
@@ -5338,14 +4632,6 @@
     },
     {
       "file": "components/_pickers.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
-    },
-    {
-      "file": "components/_pickers.scss",
       "property": "background",
       "roles": [
         "--surface-bg"
@@ -5359,14 +4645,6 @@
         "--surface-bg"
       ],
       "value": "var(--surface-bg)"
-    },
-    {
-      "file": "components/_pickers.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-inset"
-      ],
-      "value": "var(--radius-inset)"
     },
     {
       "file": "components/_pickers.scss",
@@ -5394,14 +4672,6 @@
     },
     {
       "file": "components/_pickers.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-inset"
-      ],
-      "value": "var(--radius-inset)"
-    },
-    {
-      "file": "components/_pickers.scss",
       "property": "color",
       "roles": [
         "--text-secondary"
@@ -5418,14 +4688,6 @@
     },
     {
       "file": "components/_pickers.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-inset"
-      ],
-      "value": "var(--radius-inset)"
-    },
-    {
-      "file": "components/_pickers.scss",
       "property": "border",
       "roles": [
         "--border-color"
@@ -5434,27 +4696,11 @@
     },
     {
       "file": "components/_pickers.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-inset"
-      ],
-      "value": "var(--radius-inset)"
-    },
-    {
-      "file": "components/_pickers.scss",
       "property": "border",
       "roles": [
         "--border-color"
       ],
       "value": "1px solid var(--border-color)"
-    },
-    {
-      "file": "components/_pickers.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-inset"
-      ],
-      "value": "var(--radius-inset)"
     },
     {
       "file": "components/_pickers.scss",
@@ -5506,14 +4752,6 @@
     },
     {
       "file": "components/_pickers.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
-    },
-    {
-      "file": "components/_pickers.scss",
       "property": "background",
       "roles": [
         "--surface-bg"
@@ -5527,14 +4765,6 @@
         "--surface-bg"
       ],
       "value": "var(--surface-bg)"
-    },
-    {
-      "file": "components/_pickers.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-inset"
-      ],
-      "value": "var(--radius-inset)"
     },
     {
       "file": "components/_pickers.scss",
@@ -5603,14 +4833,6 @@
     },
     {
       "file": "components/_pickers.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
-    },
-    {
-      "file": "components/_pickers.scss",
       "property": "background",
       "roles": [
         "--surface-bg"
@@ -5632,14 +4854,6 @@
         "--text-secondary"
       ],
       "value": "var(--text-secondary)"
-    },
-    {
-      "file": "components/_pickers.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-inset"
-      ],
-      "value": "var(--radius-inset)"
     },
     {
       "file": "components/_pickers.scss",
@@ -5779,14 +4993,6 @@
     },
     {
       "file": "components/_progress.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
-    },
-    {
-      "file": "components/_progress.scss",
       "property": "background",
       "roles": [
         "--surface-bg"
@@ -5832,14 +5038,6 @@
         "--accent-main"
       ],
       "value": "3px solid var(--accent-main)"
-    },
-    {
-      "file": "components/_progress.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-xs"
-      ],
-      "value": "var(--radius-xs)"
     },
     {
       "file": "components/_progress.scss",
@@ -5907,27 +5105,11 @@
     },
     {
       "file": "components/_selected.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-control"
-      ],
-      "value": "var(--radius-control)"
-    },
-    {
-      "file": "components/_selected.scss",
       "property": "background",
       "roles": [
         "--secondary-bg-color"
       ],
       "value": "var(--secondary-bg-color)"
-    },
-    {
-      "file": "components/_selected.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-inset"
-      ],
-      "value": "var(--radius-inset)"
     },
     {
       "file": "components/_selected.scss",
@@ -6133,14 +5315,6 @@
     },
     {
       "file": "components/_surfaces.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
-    },
-    {
-      "file": "components/_surfaces.scss",
       "property": "background",
       "roles": [
         "--surface-bg"
@@ -6170,14 +5344,6 @@
         "--panel-shadow"
       ],
       "value": "var(--panel-shadow, none)"
-    },
-    {
-      "file": "components/_surfaces.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0"
     },
     {
       "file": "components/_surfaces.scss",
@@ -6309,14 +5475,6 @@
     },
     {
       "file": "components/_surfaces.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius"
-      ],
-      "value": "var(--radius)"
-    },
-    {
-      "file": "components/_surfaces.scss",
       "property": "background",
       "roles": [
         "--header-bg-color"
@@ -6389,14 +5547,6 @@
     },
     {
       "file": "components/_upload.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius"
-      ],
-      "value": "var(--radius)"
-    },
-    {
-      "file": "components/_upload.scss",
       "property": "background",
       "roles": [
         "--secondary-bg-color"
@@ -6421,27 +5571,11 @@
     },
     {
       "file": "components/_upload.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
-    },
-    {
-      "file": "components/_upload.scss",
       "property": "outline",
       "roles": [
         "--text-link"
       ],
       "value": "2px solid var(--text-link)"
-    },
-    {
-      "file": "components/_upload.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius"
-      ],
-      "value": "var(--radius)"
     },
     {
       "file": "components/_upload.scss",
@@ -6458,14 +5592,6 @@
         "--border"
       ],
       "value": "var(--border)"
-    },
-    {
-      "file": "components/_upload.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
     },
     {
       "file": "components/_upload.scss",
@@ -6586,14 +5712,6 @@
         "--border"
       ],
       "value": "var(--border)"
-    },
-    {
-      "file": "utilities/_index.scss",
-      "property": "border-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
     }
   ]
 }

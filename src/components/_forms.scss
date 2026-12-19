@@ -1,3 +1,4 @@
+@use '../base/corners';
 @use '../base';
 @use 'field-surface';
 @use 'button-surface';
@@ -33,7 +34,7 @@
     min-block-size: var(--control-h);
     padding: var(--space-2) var(--space-3);
     border: var(--border-field);
-    border-radius: var(--radius-control);
+    @include corners.apply(var(--radius-control));
     background-color: var(--field-bg);
     color: var(--text-color);
     line-height: 1.5;
@@ -166,7 +167,7 @@
   }
 
   .tg-check {
-    border-radius: calc(var(--choice-size) / 4);
+    @include corners.apply(calc(var(--choice-size) / 4));
 
     &:checked::before {
       content: '';
@@ -186,13 +187,13 @@
   }
 
   .tg-radio {
-    border-radius: 50%;
+    @include corners.apply(50%);
 
     &:checked::before {
       content: '';
       inline-size: calc(var(--choice-size) * .42);
       block-size: calc(var(--choice-size) * .42);
-      border-radius: inherit;
+      @include corners.apply(inherit);
       background: var(--button-text-color);
     }
   }
@@ -232,7 +233,7 @@
     flex: 0 0 var(--w);
     padding: 0 .125rem;
     border: 0;
-    border-radius: var(--radius-pill);
+    @include corners.apply(var(--radius-pill));
     background: transparent;
     cursor: pointer;
     isolation: isolate;
@@ -244,7 +245,7 @@
       block-size: var(--h);
       z-index: -1;
       border: 1px solid var(--switch-border-color);
-      border-radius: inherit;
+      @include corners.apply(inherit);
       background: var(--switch-track-color);
       transition: background-color var(--duration) var(--ease), border-color var(--duration) var(--ease);
     }
@@ -261,7 +262,7 @@
       transform: translate(var(--switch-shift), -50%);
       inline-size: calc(var(--h) - .25rem);
       block-size: calc(var(--h) - .25rem);
-      border-radius: 50%;
+      @include corners.apply(50%);
       background: var(--switch-knob-color);
       transition: transform var(--duration) var(--ease);
     }
@@ -366,8 +367,8 @@
       block-size: auto;
       min-block-size: 0;
       border: 0;
-      border-radius: 0 calc(var(--radius-control) - 1px) calc(var(--radius-control) - 1px) 0;
-      &:dir(rtl) { border-radius: calc(var(--radius-control) - 1px) 0 0 calc(var(--radius-control) - 1px); }
+      @include corners.apply(0 calc(var(--radius-control) - 1px) calc(var(--radius-control) - 1px) 0);
+      &:dir(rtl) { @include corners.apply(calc(var(--radius-control) - 1px) 0 0 calc(var(--radius-control) - 1px)); }
       &:focus-visible { outline-offset: -3px; }
     }
   }
@@ -423,7 +424,7 @@
       padding: var(--space-2);
       padding-inline-start: var(--space-3);
       > .tg-copy__value { flex-basis: 100%; }
-      > .tg-copy__action { inline-size: 100%; margin: 0; border-radius: var(--radius-inset); }
+      > .tg-copy__action { inline-size: 100%; margin: 0; @include corners.apply(var(--radius-inset)); }
     }
   }
 
@@ -449,7 +450,7 @@
         block-size: 1rem;
         margin-block-start: calc((1lh - 1rem) / 2);
         border: 2px solid var(--control-border-color);
-        border-radius: 50%;
+        @include corners.apply(50%);
       }
 
       &[data-met='true'] {

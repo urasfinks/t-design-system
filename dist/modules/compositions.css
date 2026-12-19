@@ -41,7 +41,15 @@
     padding: var(--space-1);
     border: var(--floating-border);
     border-radius: var(--radius-control);
-    background: var(--floating-bg);
+    corner-shape: var(--corner-shape);
+    background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media (forced-colors: active) {
+    .tg-toolbar--floating {
+      background: Canvas padding-box;
+    }
+  }
+  .tg-toolbar--floating {
     --ring-bg: var(--floating-bg);
     color: var(--floating-color);
     box-shadow: var(--floating-shadow);
@@ -176,6 +184,7 @@
   .tg-message__body code {
     padding: 0.1em 0.35em;
     border-radius: var(--radius-xs);
+    corner-shape: var(--corner-shape);
     background: var(--background-muted);
     font-family: var(--font-family-mono);
   }
@@ -183,6 +192,7 @@
     overflow-x: auto;
     padding: var(--space-3) var(--space-4);
     border-radius: var(--radius-control);
+    corner-shape: var(--corner-shape);
     background: var(--background-muted);
     font-family: var(--font-family-mono);
     line-height: 1.5;
@@ -199,7 +209,9 @@
   .tg-message--user > .tg-message__body {
     padding: var(--space-2) var(--space-4);
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     border-end-end-radius: var(--radius-xs);
+    corner-shape: var(--corner-shape);
     background: var(--background-muted);
   }
   .tg-message__meta {
@@ -219,6 +231,7 @@
     margin-inline-start: 0.125em;
     vertical-align: text-bottom;
     border-radius: 1px;
+    corner-shape: var(--corner-shape);
     background: currentColor;
     animation: tg-caret 1s steps(2, jump-none) infinite;
   }
@@ -302,6 +315,7 @@
     z-index: -1;
     background: var(--background-panel);
     border-radius: var(--radius);
+    corner-shape: var(--corner-shape);
   }
   .tg-comment--focus-menu:has(.tg-menu:popover-open) .tg-menu:popover-open {
     pointer-events: auto;
@@ -512,6 +526,7 @@
     outline: 2px solid var(--text-link);
     outline-offset: 2px;
     border-radius: var(--radius-xs);
+    corner-shape: var(--corner-shape);
   }
   .tg-agent-step__detail > ul, .tg-agent-step__detail > ol {
     display: grid;
@@ -533,6 +548,7 @@
     padding: var(--space-4);
     border: var(--border);
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
   }

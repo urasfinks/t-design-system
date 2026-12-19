@@ -1,3 +1,4 @@
+@use '../base/corners';
 @use '../base/focus';
 @use '../base';
 // Intrinsic content may shrink; component minimum touch targets take precedence.
@@ -58,7 +59,7 @@
   .tg-text-center { text-align: center; }
   .tg-card-shadow { box-shadow: var(--shadow-soft); }
   .tg-card-shadow-none { box-shadow: none; }
-  .tg-card-border-radius { border: var(--border); border-radius: var(--radius-lg); }
+  .tg-card-border-radius { border: var(--border); @include corners.apply(var(--radius-lg)); }
   .tg-no-radius-top { border-start-start-radius: 0; border-start-end-radius: 0; border-block-start-color: transparent; }
   .tg-no-radius-bottom { border-end-start-radius: 0; border-end-end-radius: 0; border-block-end-color: transparent; }
   .tg-no-border { border: 0; }

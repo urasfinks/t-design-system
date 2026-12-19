@@ -122,6 +122,7 @@
     block-size: var(--timeline-marker);
     border: 2px solid var(--border-color);
     border-radius: 50%;
+    corner-shape: round;
     background: var(--surface-bg);
     color: var(--text-secondary);
     font-variant-numeric: tabular-nums;
@@ -233,6 +234,7 @@
     min-inline-size: var(--space-4);
     block-size: 2px;
     border-radius: 1px;
+    corner-shape: var(--corner-shape);
     background: var(--border-color);
   }
   .tg-stepper__step[data-state=done]:not(:last-child)::after {
@@ -254,6 +256,7 @@
     block-size: var(--stepper-marker);
     border: 2px solid var(--border-color);
     border-radius: 50%;
+    corner-shape: round;
     background: var(--surface-bg);
     color: var(--text-secondary);
     font-variant-numeric: tabular-nums;
@@ -332,6 +335,7 @@
     flex: none;
     min-inline-size: 0;
     border-radius: 1px;
+    corner-shape: var(--corner-shape);
   }
   .tg-schedule {
     --schedule-row: 1.25rem;
@@ -341,6 +345,7 @@
     min-inline-size: 0;
     border: var(--border);
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     background: var(--surface-bg);
     --ring-bg: var(--surface-bg);
     overflow: clip;
@@ -387,6 +392,7 @@
     padding: var(--space-1) var(--space-2);
     border-inline-start: 3px solid var(--accent-main);
     border-radius: var(--radius-xs);
+    corner-shape: var(--corner-shape);
     background: var(--accent-soft);
     color: var(--text-color);
     line-height: 1.35;
@@ -430,6 +436,7 @@
     inline-size: 8px;
     block-size: 8px;
     border-radius: 50%;
+    corner-shape: round;
     background: inherit;
   }
   @media (max-width: 36rem) {

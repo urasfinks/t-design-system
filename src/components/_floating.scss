@@ -1,3 +1,4 @@
+@use '../base/corners';
 // Floating layer engine: menus, tooltips, hover cards, listboxes, panels that open from
 // a trigger. Owners include the parts they need; nothing here emits CSS on its own.
 //
@@ -5,11 +6,22 @@
 //   --tg-anchor-block, --tg-anchor-inline — viewport coordinates of the layer;
 //   the origin variable passed to `popover()` — the corner the layer grows from.
 
+// Outer shadows stop at the border box. Keep the transparent border clear
+// of the surface fill so the underlying page remains visible up to the shadow.
+@mixin edge {
+  // Chromium extends the shadow one pixel inward for opaque background-color.
+  // A solid image keeps the border clear without changing the color or opacity.
+  background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  @media (forced-colors: active) {
+    background: Canvas padding-box;
+  }
+}
+
 // The raised surface every floating layer shares.
 @mixin surface($radius: var(--radius-control)) {
   border: var(--floating-border);
-  border-radius: $radius;
-  background: var(--floating-bg);
+  @include corners.apply($radius);
+  @include edge;
   --ring-bg: var(--floating-bg);
   color: var(--floating-color);
   box-shadow: var(--floating-shadow);
@@ -81,7 +93,7 @@
       max-inline-size: none;
       margin: var(--space-2);
       margin-block-end: calc(var(--space-2) + var(--safe-area-bottom));
-      border-radius: var(--radius-lg);
+      @include corners.apply(var(--radius-lg));
     }
   }
 }

@@ -3,9 +3,17 @@ export function initCatalogNavigation({ root = document } = {}) {
   const sectionSelect = root.querySelector('#section-select');
   const sections = [...root.querySelectorAll('main [data-catalog-title]')];
 
+  let restoring = false;
+  let saveTimer;
+  function cancelSave() {
+    clearTimeout(saveTimer);
+    saveTimer = undefined;
+  }
+
   function navigate(id, { focus = false } = {}) {
     const section = root.getElementById(id);
     if (!section) return;
+    cancelSave();
     location.hash = id;
     section.scrollIntoView({ behavior: 'instant', block: 'start' });
     sectionSelect.value = id;
@@ -48,24 +56,45 @@ export function initCatalogNavigation({ root = document } = {}) {
   function holdInitialHash() {
     const section = location.hash.length > 1 && root.getElementById(location.hash.slice(1));
     if (!section || !('ResizeObserver' in window)) return;
-    const align = () => section.scrollIntoView({ behavior: 'instant', block: 'start' });
+    const saved = history.state?.catalogPosition;
+    const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+    const restoreOffset = reload && saved?.id === section.id && Number.isFinite(saved.top);
+    restoring = true;
+    const align = () => {
+      if (restoreOffset) {
+        scrollBy({ top: section.getBoundingClientRect().top - saved.top, behavior: 'instant' });
+      } else {
+        section.scrollIntoView({ behavior: 'instant', block: 'start' });
+      }
+    };
     const observer = new ResizeObserver(align);
     const release = () => {
+      restoring = false;
       observer.disconnect();
+      removeEventListener('pageshow', align);
       for (const type of releaseEvents) removeEventListener(type, release, { capture: true });
     };
     const releaseEvents = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange'];
     for (const type of releaseEvents) addEventListener(type, release, { capture: true, passive: true });
+    addEventListener('pageshow', align, { once: true });
     observer.observe(root.body);
     setTimeout(release, 4000);
   }
 
   sync();
   holdInitialHash();
-  addEventListener('hashchange', sync);
-  // Observer batches describe intersection changes, not the current viewport order.
-  // A full-page capture or resize can leave an old section active at scrollY=0.
-  // Derive the active section from current geometry on scroll and resize instead.
+  addEventListener('hashchange', () => { cancelSave(); sync(); });
+
+  // Scrolling edits the current entry. Only explicit navigation adds a history step.
+  function remember(section) {
+    const top = section.getBoundingClientRect().top;
+    const previous = history.state?.catalogPosition;
+    if (location.hash === '#' + section.id && previous?.id === section.id && previous.top === top) return;
+    const catalogPosition = { id: section.id, top };
+    history.replaceState({ ...history.state, catalogPosition }, '', '#' + section.id);
+  }
+
+  let scrolled = false;
   let frame = 0;
   function updateVisibleSection() {
     frame = 0;
@@ -75,9 +104,21 @@ export function initCatalogNavigation({ root = document } = {}) {
       return section.getBoundingClientRect().top <= padding + margin + 1;
     }) || sections[0];
     if (section) setActive(section.id);
+    if (section && scrolled && !restoring) {
+      // Save the first movement immediately, then the final offset after a burst.
+      // Avoid writing browser history on every animation frame.
+      if (!saveTimer || location.hash !== '#' + section.id) remember(section);
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        saveTimer = undefined;
+        if (location.hash === '#' + section.id) remember(section);
+      }, 120);
+    }
+    scrolled = false;
   }
 
-  function scheduleVisibleSection() {
+  function scheduleVisibleSection(event) {
+    if (event?.type === 'scroll' && !restoring) scrolled = true;
     if (!frame) frame = requestAnimationFrame(updateVisibleSection);
   }
   addEventListener('scroll', scheduleVisibleSection, { passive: true });

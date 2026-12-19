@@ -5,7 +5,7 @@
       "name": "core",
       "file": "modules/core.css",
       "dependencies": [],
-      "bytes": 21665
+      "bytes": 22119
     },
     {
       "name": "icons",
@@ -21,7 +21,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 5971
+      "bytes": 6181
     },
     {
       "name": "menu",
@@ -29,7 +29,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 6083
+      "bytes": 6391
     },
     {
       "name": "forms",
@@ -37,7 +37,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 15504
+      "bytes": 15972
     },
     {
       "name": "upload",
@@ -45,7 +45,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 2846
+      "bytes": 3002
     },
     {
       "name": "surfaces",
@@ -53,7 +53,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 7484
+      "bytes": 7655
     },
     {
       "name": "navigation",
@@ -62,7 +62,7 @@
         "core",
         "buttons"
       ],
-      "bytes": 9059
+      "bytes": 9448
     },
     {
       "name": "avatar",
@@ -70,7 +70,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 5788
+      "bytes": 5942
     },
     {
       "name": "feedback",
@@ -78,7 +78,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 12306
+      "bytes": 13036
     },
     {
       "name": "effects",
@@ -86,7 +86,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 9318
+      "bytes": 9591
     },
     {
       "name": "utilities",
@@ -94,7 +94,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 5114
+      "bytes": 5153
     },
     {
       "name": "compositions",
@@ -102,7 +102,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 15118
+      "bytes": 15659
     },
     {
       "name": "bottom-panel",
@@ -110,7 +110,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 3287
+      "bytes": 3826
     },
     {
       "name": "patterns",
@@ -118,7 +118,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 19951
+      "bytes": 20701
     },
     {
       "name": "button-feedback",
@@ -127,7 +127,7 @@
         "core",
         "effects"
       ],
-      "bytes": 2421
+      "bytes": 2448
     },
     {
       "name": "overlays",
@@ -135,7 +135,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 13838
+      "bytes": 14301
     },
     {
       "name": "content",
@@ -143,7 +143,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 5863
+      "bytes": 6058
     },
     {
       "name": "progress",
@@ -151,7 +151,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 12815
+      "bytes": 13046
     },
     {
       "name": "pickers",
@@ -159,7 +159,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 30312
+      "bytes": 31810
     },
     {
       "name": "carousel",
@@ -167,7 +167,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 19024
+      "bytes": 19301
     },
     {
       "name": "app-nav",
@@ -175,7 +175,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 10881
+      "bytes": 11340
     },
     {
       "name": "calendar",
@@ -183,7 +183,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 7977
+      "bytes": 8197
     },
     {
       "name": "charts",
@@ -191,7 +191,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 7486
+      "bytes": 7890
     },
     {
       "name": "editor",
@@ -199,7 +199,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 5129
+      "bytes": 5514
     },
     {
       "name": "actions",
@@ -207,7 +207,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 5626
+      "bytes": 5978
     },
     {
       "name": "media",
@@ -215,7 +215,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 7374
+      "bytes": 7711
     }
   ]
 }

@@ -1,3 +1,4 @@
+@use '../base/corners';
 @use '../base';
 @use 'effects';
 
@@ -10,7 +11,7 @@
     inset: 0;
     z-index: -1;
     overflow: clip;
-    border-radius: inherit;
+    @include corners.apply(inherit);
     pointer-events: none;
     opacity: .25;
 

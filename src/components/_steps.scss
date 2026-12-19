@@ -1,3 +1,4 @@
+@use '../base/corners';
 // Steps engine: a marker per step and a line that joins them. Used by the timeline,
 // the stepper, agent progress and password requirements. State comes from
 // data-state="done|current|upcoming|error" (or aria-current="step" for current).
@@ -16,7 +17,7 @@ $error: "[data-state='error']";
   inline-size: $size;
   block-size: $size;
   border: 2px solid var(--border-color);
-  border-radius: 50%; // a step marker is a point on a line, not a control
+  @include corners.apply(50%); // a step marker is a point on a line, not a control
   background: var(--surface-bg);
   color: var(--text-secondary);
   font-variant-numeric: tabular-nums;

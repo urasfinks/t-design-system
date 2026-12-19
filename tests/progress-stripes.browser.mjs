@@ -36,6 +36,10 @@ try {
     });
     const heights=await page.locator('.tg-progress').evaluateAll(nodes=>nodes.map(e=>e.getBoundingClientRect().height));
     assert.ok(heights.every(h=>h===14),`${theme}: native, plain and animated bars share the same whole-pixel height`);
+    const filters = await page.locator('.tg-progress--striped .tg-progress__bar').evaluateAll(
+      bars => bars.map(bar => getComputedStyle(bar, '::after').filter)
+    );
+    assert.ok(filters.every(filter => filter === 'none' || filter === 'blur(0px)'), 'stripes have sharp edges');
     await phase(0);const small=await sample('#p25'),large=await sample('#p75');
     assert.ok(Math.max(...small)-Math.min(...small)>=20,`${theme}: moving stripes have visible contrast (${Math.max(...small)-Math.min(...small)})`);
     const mismatch=small.reduce((sum,v,i)=>sum+Math.abs(v-large[i]),0)/small.length;

@@ -6,7 +6,15 @@
     padding: var(--space-1) var(--space-2);
     border: var(--floating-border);
     border-radius: var(--radius-sm);
-    background: var(--floating-bg);
+    corner-shape: var(--corner-shape);
+    background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media (forced-colors: active) {
+    .tg-tooltip {
+      background: Canvas padding-box;
+    }
+  }
+  .tg-tooltip {
     --ring-bg: var(--floating-bg);
     color: var(--floating-color);
     box-shadow: var(--floating-shadow);
@@ -259,7 +267,15 @@
     padding: var(--space-4);
     border: var(--floating-border);
     border-radius: var(--radius-lg);
-    background: var(--floating-bg);
+    corner-shape: var(--corner-shape);
+    background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media (forced-colors: active) {
+    .tg-hover-card {
+      background: Canvas padding-box;
+    }
+  }
+  .tg-hover-card {
     --ring-bg: var(--floating-bg);
     color: var(--floating-color);
     box-shadow: var(--floating-shadow);
@@ -402,6 +418,7 @@
     padding: var(--space-2) var(--space-3);
     border: 0;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: var(--control-idle-bg, transparent);
     color: inherit;
     font: inherit;

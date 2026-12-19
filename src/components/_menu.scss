@@ -1,3 +1,4 @@
+@use '../base/corners';
 @use '../base/focus';
 @use '../base';
 @use 'floating';
@@ -57,7 +58,7 @@
       inset-inline-start: calc(var(--space-3) + .3125rem);
       inline-size: .375rem;
       block-size: .375rem;
-      border-radius: 50%;
+      @include corners.apply(50%);
       mask: none;
     }
 

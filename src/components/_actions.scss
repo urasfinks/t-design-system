@@ -1,5 +1,7 @@
+@use '../base/corners';
 @use '../base/focus';
 @use '../base';
+@use 'floating';
 
 // Gesture-backed actions and the floating action button. Every gesture has a plain
 // button or keyboard path; motion is transform/opacity only.
@@ -34,7 +36,7 @@
     inline-size: min(100%, 22rem);
     min-block-size: calc(var(--control-h) + var(--space-2));
     padding: var(--space-1);
-    border-radius: var(--radius-pill);
+    @include corners.apply(var(--radius-pill));
     background: var(--background-muted);
     isolation: isolate;
     &[data-state='confirmed'] { background: var(--accent-soft); }
@@ -43,7 +45,7 @@
     position: absolute;
     inset: var(--space-1);
     z-index: -1;
-    border-radius: inherit;
+    @include corners.apply(inherit);
     background: var(--accent-soft);
     // The fill ends at the thumb and keeps the pill's rounded ends: a clip, not a scale,
     // which would flatten the radius and poke past the track's rounded end.
@@ -73,12 +75,12 @@
       appearance: none;
       inline-size: var(--control-h);
       block-size: var(--control-h);
-      border-radius: 50%;
+      @include corners.apply(50%);
       // The chevron sits on the action fill in the text colour of that fill.
       background: var(--icon-chevron-right-on-action) center / 1.25rem no-repeat, var(--action-bg);
     }
     &::-moz-range-track { block-size: var(--control-h); background: transparent; }
-    &::-moz-range-thumb { inline-size: var(--control-h); block-size: var(--control-h); border: 0; border-radius: 50%; background: var(--icon-chevron-right-on-action) center / 1.25rem no-repeat, var(--action-bg); }
+    &::-moz-range-thumb { inline-size: var(--control-h); block-size: var(--control-h); border: 0; @include corners.apply(50%); background: var(--icon-chevron-right-on-action) center / 1.25rem no-repeat, var(--action-bg); }
     &:focus-visible { outline: none; }
     &#{focus.$visible}::-webkit-slider-thumb { outline: 2px solid var(--text-link); outline-offset: 3px; }
     &#{focus.$visible}::-moz-range-thumb { outline: 2px solid var(--text-link); outline-offset: 3px; }
@@ -94,7 +96,7 @@
     z-index: var(--z-sticky);
     inline-size: var(--control-h);
     block-size: var(--control-h);
-    border-radius: var(--radius-pill);
+    @include corners.apply(var(--radius-pill));
     box-shadow: var(--shadow-overlay);
     &--extended { inline-size: auto; padding-inline: var(--space-4) var(--space-5); gap: var(--space-2); }
     > .tg-icon { transition: transform var(--duration) var(--ease); }
@@ -120,12 +122,7 @@
     gap: var(--space-3);
     min-block-size: var(--control-h);
     padding-inline: var(--space-4) var(--space-2);
-    border: var(--border);
-    border-radius: var(--radius-pill);
-    background: var(--surface-bg);
-    --ring-bg: var(--surface-bg);
-    color: var(--text-color);
-    box-shadow: var(--shadow-overlay);
+    @include floating.surface(var(--radius-pill));
     font: inherit;
     cursor: pointer;
     > .tg-icon { color: var(--text-link); }

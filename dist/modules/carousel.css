@@ -49,6 +49,7 @@
     min-inline-size: 0;
     margin: 0;
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     background: var(--background-muted);
     clip-path: var(--carousel-slide-clip, border-box);
     mask-image: var(--carousel-slide-mask, linear-gradient(var(--mask-opaque), var(--mask-opaque)));
@@ -71,6 +72,7 @@
     margin: var(--space-3);
     padding: var(--space-1) var(--space-2);
     border-radius: var(--radius-sm);
+    corner-shape: var(--corner-shape);
     background: var(--overlay-bg);
     color: var(--overlay-text);
   }
@@ -141,6 +143,7 @@
     padding: 0;
     border: 2px solid transparent;
     border-radius: var(--radius-inset);
+    corner-shape: var(--corner-shape);
     background: var(--background-muted);
     clip-path: var(--media-clip, border-box);
     mask-image: var(--media-mask, linear-gradient(var(--mask-opaque), var(--mask-opaque)));
@@ -266,6 +269,7 @@
     flex: 1 1 0;
     min-inline-size: var(--control-h);
     border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
     clip-path: var(--media-clip, border-box);
     mask-image: var(--media-mask, linear-gradient(var(--mask-opaque), var(--mask-opaque)));
     background: var(--background-muted);
@@ -309,6 +313,7 @@
   .tg-image-accordion__trigger > span {
     padding: var(--space-1) var(--space-2);
     border-radius: var(--radius-sm);
+    corner-shape: var(--corner-shape);
     background: var(--overlay-bg);
     color: var(--overlay-text);
     overflow: hidden;
@@ -327,6 +332,7 @@
     margin: 0;
     padding: var(--space-1) var(--space-2);
     border-radius: var(--radius-sm);
+    corner-shape: var(--corner-shape);
     background: var(--overlay-bg);
     color: var(--overlay-text);
     pointer-events: none;
@@ -520,6 +526,7 @@
       }
       .tg-carousel:is(.tg-carousel--coverflow, .tg-carousel--fan, .tg-carousel--ring) > .tg-carousel__viewport > .tg-carousel__slide > img, .tg-carousel:is(.tg-carousel--coverflow, .tg-carousel--fan, .tg-carousel--ring) > .tg-carousel__viewport > .tg-carousel__slide > picture, .tg-carousel:is(.tg-carousel--coverflow, .tg-carousel--fan, .tg-carousel--ring) > .tg-carousel__viewport > .tg-carousel__slide > video, .tg-carousel:is(.tg-carousel--coverflow, .tg-carousel--fan, .tg-carousel--ring) > .tg-carousel__viewport > .tg-carousel__slide > figure > img {
         border-radius: var(--radius-lg);
+        corner-shape: var(--corner-shape);
         clip-path: var(--media-clip, border-box);
         mask-image: var(--media-mask, linear-gradient(var(--mask-opaque), var(--mask-opaque)));
         animation: tg-carousel-coverflow linear both;
