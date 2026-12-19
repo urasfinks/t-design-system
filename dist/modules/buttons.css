@@ -106,7 +106,14 @@
     flex-direction: row-reverse;
   }
   .tg-chip {
-    padding-inline: var(--space-3);
+    padding-inline: var(--space-4);
+  }
+  @media (max-width: 36rem) {
+    .tg-chip {
+      padding-inline: var(--space-3);
+    }
+  }
+  .tg-chip {
     border-radius: var(--radius-pill);
     corner-shape: round;
   }

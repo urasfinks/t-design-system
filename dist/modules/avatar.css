@@ -110,7 +110,7 @@
   .tg-avatar-group > .tg-avatar.tg-avatar-group__more {
     inline-size: max-content;
     min-inline-size: var(--icon-avatar);
-    padding-inline: var(--space-2);
+    padding-inline: clamp(var(--space-1), var(--icon-avatar) / 2 - 1ch, var(--space-4));
     border-radius: var(--icon-avatar);
     corner-shape: round;
   }

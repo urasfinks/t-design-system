@@ -21,7 +21,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 6281
+      "bytes": 6391
     },
     {
       "name": "menu",
@@ -62,7 +62,7 @@
         "core",
         "buttons"
       ],
-      "bytes": 9448
+      "bytes": 9728
     },
     {
       "name": "avatar",
@@ -70,7 +70,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 5966
+      "bytes": 6019
     },
     {
       "name": "feedback",

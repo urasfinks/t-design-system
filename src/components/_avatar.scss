@@ -121,7 +121,9 @@
       &.tg-avatar-group__more {
         inline-size: max-content;
         min-inline-size: var(--icon-avatar);
-        padding-inline: var(--space-2);
+        // Reserve two tabular characters for +N inside the original circle.
+        // Longer counts grow into a pill with the same optical inset.
+        padding-inline: clamp(var(--space-1), calc(var(--icon-avatar) / 2 - 1ch), var(--space-4));
         @include corners.apply(var(--icon-avatar));
       }
     }

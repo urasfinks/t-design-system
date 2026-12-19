@@ -530,7 +530,14 @@
     flex-direction: row-reverse;
   }
   .tg-chip {
-    padding-inline: var(--space-3);
+    padding-inline: var(--space-4);
+  }
+  @media (max-width: 36rem) {
+    .tg-chip {
+      padding-inline: var(--space-3);
+    }
+  }
+  .tg-chip {
     border-radius: var(--radius-pill);
     corner-shape: round;
   }
@@ -1803,7 +1810,8 @@
     gap: var(--space-2);
     flex: 1 0 auto;
     min-block-size: var(--control-h);
-    padding: var(--space-2) var(--space-4);
+    padding-block: var(--space-2);
+    padding-inline: var(--space-4);
     border: 0;
     border-radius: var(--radius-inset);
     corner-shape: var(--corner-shape);
@@ -1857,14 +1865,21 @@
     justify-content: center;
     gap: var(--space-2);
     min-block-size: var(--control-h);
-    padding: var(--space-2) var(--space-4);
+    padding-block: var(--space-2);
+    padding-inline: var(--space-4);
+  }
+  @media (max-width: 36rem) {
+    .tg-segmented__item {
+      padding-inline: var(--space-3);
+    }
+  }
+  .tg-segmented__item {
     border: 0;
     border-radius: var(--radius-inset);
     corner-shape: var(--corner-shape);
     background: var(--control-idle-bg);
     color: var(--text-secondary);
     cursor: pointer;
-    padding-inline: var(--space-3);
     white-space: nowrap;
   }
   .tg-segmented__item > .tg-icon {
@@ -1997,7 +2012,14 @@
     display: inline-flex;
     align-items: center;
     min-block-size: var(--control-h);
-    padding-inline: var(--space-3);
+    padding-inline: var(--space-4);
+  }
+  @media (max-width: 36rem) {
+    .tg-site-nav__link {
+      padding-inline: var(--space-3);
+    }
+  }
+  .tg-site-nav__link {
     border-radius: var(--radius-control);
     corner-shape: var(--corner-shape);
     background: var(--control-idle-bg, transparent);
@@ -2237,7 +2259,7 @@
   .tg-avatar-group > .tg-avatar.tg-avatar-group__more {
     inline-size: max-content;
     min-inline-size: var(--icon-avatar);
-    padding-inline: var(--space-2);
+    padding-inline: clamp(var(--space-1), var(--icon-avatar) / 2 - 1ch, var(--space-4));
     border-radius: var(--icon-avatar);
     corner-shape: round;
   }

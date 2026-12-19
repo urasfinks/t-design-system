@@ -1,8 +1,8 @@
 {
-  "sourceCommit": "721241b+floating-gap+fab",
-  "description": "Reviewed TDS styles after the 2026-12-19 audit. Includes continuous corners, panel edges with backdrop blur, symmetric FAB menu insets, sharp progress stripes, compact labels and responsive fields and wrapping button labels, continuous thumbnail borders and optically balanced vertical captions. The original catalog HTML is retained for stable comparisons.",
+  "sourceCommit": "ab73781+choice-insets",
+  "description": "Reviewed TDS styles with adaptive chip, segment and site navigation insets and balanced avatar counters. The original catalog HTML is retained for stable comparisons.",
   "files": {
-    "t-design-system.css": "b9a8a27ae81837aaf317571e8ed7d9810164f7605f8c8bc7aa3d69620a71bfd9",
+    "t-design-system.css": "e18640aa801fa54666864e43b07eb1062b312417bedba745daff95a03bbf2b27",
     "catalog.css": "56e3194b19d746d3d6dd514afdfc4a8079ba37bc49387870fc0818c124f95c8a",
     "index.html": "48b48910dc72de13dc24e1574dc96403027acd439a018b168563b5ddae99a3fa"
   }

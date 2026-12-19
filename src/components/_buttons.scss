@@ -80,7 +80,7 @@
   // The icon follows the label; row-reverse keeps the order logical in RTL.
   .tg-btn--icon-end { flex-direction: row-reverse; }
   .tg-chip {
-    padding-inline: var(--space-3);
+    @include selected.choice-inset($compact: true);
     @include corners.apply(var(--radius-pill));
     // A filter toggles with aria-pressed; a choice in a group may use role=checkbox.
     &:is([aria-pressed='true'], [aria-checked='true']) { @include selected.filled; }
