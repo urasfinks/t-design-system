@@ -16,7 +16,7 @@ try {
   const css = process.argv.includes('--baseline')
     ? await readFile('tests/fixtures/cascade-baseline/t-design-system.css', 'utf8')
     : await readFile('dist/t-design-system.css', 'utf8');
-  await page.setContent(`<style>${css}</style><div class="tg-card">
+  await page.setContent(`<style>${css}</style><div class="tg-menu"><span id="floating-text">Меню</span></div><div class="tg-card">
     <p class="tg-text-muted">Вторичная информация</p>
     <p class="tg-help tg-help--error">Проверьте адрес</p>
     <a class="tg-link" href="#test">Открыть настройки</a>
@@ -77,14 +77,16 @@ try {
       check(`${theme}: ${selector} contrast ≥ 4.5`, value.ratio >= 4.5, value);
     }
     // Coloured text is the accent under the shared chroma ceiling (docs/color-system.md, CALM);
-    // error text is the danger source itself. The role is asserted; the measured contrast
-    // of the shipped themes is recorded in the contract and floors at 3:1.
+    // Small error labels use the already contrast-tested destructive badge foreground.
+    const menu = await page.evaluate(measureContrast, { selector: '#floating-text' });
+    const panel = await page.evaluate(measureContrast, { selector: '.tg-card' });
+    check(`${theme}: floating gradient resolves to the same fill as the panel`, menu.bg.every((v, i) => v === panel.bg[i]), {menu, panel});
     const calm = await page.evaluate(() => {
       const resolve = value => { const probe = document.createElement('span'); probe.style.color = value; document.body.append(probe); const color = getComputedStyle(probe).color; probe.remove(); return color; };
       return { role: resolve('var(--text-link)'), formula: resolve('oklch(from var(--accent-main) l min(c, .14) h)') };
     });
     check(`${theme}: coloured text is CALM(A, .14)`, calm.role === calm.formula, calm);
-    for (const [selector, role] of [['.tg-link', '--text-link'], ['.tg-help--error', '--danger-main']]) {
+    for (const [selector, role, floor] of [['.tg-link', '--text-link', 3], ['.tg-help--error', '--danger-readable', 4.5]]) {
       const colors = await page.evaluate(([selector, role]) => {
         const probe = document.createElement('span'); probe.style.color = `var(${role})`; document.body.append(probe);
         const expected = getComputedStyle(probe).color; probe.remove();
@@ -92,7 +94,7 @@ try {
       }, [selector, role]);
       check(`${theme}: ${selector} is the ${role} role`, colors.actual === colors.expected, colors);
       const value = await page.evaluate(measureContrast, { selector });
-      check(`${theme}: ${selector} contrast ≥ 3`, value.ratio >= 3, value);
+      check(`${theme}: ${selector} contrast ≥ ${floor}`, value.ratio >= floor, value);
     }
     const placeholder = await page.evaluate(measureContrast, { selector: '.tg-input', pseudo: '::placeholder' });
     check(`${theme}: placeholder contrast ≥ 4.5`, placeholder.ratio >= 4.5, placeholder);

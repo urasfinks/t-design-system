@@ -244,7 +244,7 @@
     color: var(--text-color);
   }
   .tg-stepper__step[data-state=error] {
-    color: var(--text-danger);
+    color: var(--danger-readable);
   }
   .tg-stepper__marker {
     position: relative;

@@ -1,3 +1,4 @@
+@use 'inline-content';
 @use '../base/corners';
 @use '../base';
 @use 'floating';
@@ -8,6 +9,7 @@
 @layer tds.components {
   .tg-editor {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto minmax(0, 1fr) auto;
     min-inline-size: 0;
     border: var(--border);
@@ -39,6 +41,7 @@
     > * { flex: 0 0 auto; }
     @media (max-width: 36rem) {
       position: sticky;
+      background: var(--surface-bg);
       inset-block-end: var(--tg-keyboard-inset, 0px);
       order: 9;
       border-block: 1px solid var(--border-subtle-color) 0;
@@ -49,6 +52,8 @@
     display: grid;
     gap: var(--space-3);
     align-content: start;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
     max-inline-size: calc(var(--layout-reading-width) + var(--space-8) * 2);
     min-block-size: 12rem;
     padding: var(--space-6) var(--space-8);
@@ -64,9 +69,8 @@
     h3 { line-height: 1.3; }
     :is(ul, ol) { padding-inline-start: var(--space-6); }
     li + li { margin-block-start: var(--space-1); }
-    code { padding: .1em .3em; @include corners.apply(var(--radius-xs)); background: var(--background-muted); font-family: var(--font-family-mono); }
+    @include inline-content.code;
     pre { padding: var(--space-3) var(--space-4); @include corners.apply(var(--radius)); background: var(--background-muted); overflow-x: auto; }
-    pre code { padding: 0; background: none; }
     blockquote { padding-inline-start: var(--space-4); border-inline-start: 3px solid var(--border-color); color: var(--text-secondary); }
     a { color: var(--text-link); text-underline-offset: .2em; }
     ::selection { background: var(--accent-soft); }
@@ -83,7 +87,7 @@
   }
   .tg-editor__status {
     @include panel-parts.meta-footer;
-    > [data-state='error'] { color: var(--text-danger); }
+    > [data-state='error'] { color: var(--danger-readable); }
   }
 
   // Selection toolbar: floats over the selected text. The host places it through

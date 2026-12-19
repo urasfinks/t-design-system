@@ -1,9 +1,9 @@
 {
-  "sourceCommit": "a767356+catalog-workspace-components",
-  "description": "Reviewed visual reference after adding the cascade-built workspace components to the catalog, 2026-10-27. Before the update, the previous catalog markup rendered pixel-identically with the new CSS (27 comparisons). Since the full component implementation, the reference also stores the catalog markup of that moment: tests render this saved markup, so new catalog examples do not require a new reference. 2026-10-28: the reference CSS was refreshed once for a fix — closed popover menus kept display:grid with opacity 0 and occupied layout (page overflow at 200% text); only the closed menus of the saved catalog changed computed style, no pixels.",
+  "sourceCommit": "bb37f07+2026-12-19-audit",
+  "description": "Reviewed TDS styles after the 2026-12-19 audit. Includes continuous corners, panel edges, sharp progress stripes, compact labels and responsive fields and wrapping button labels. The original catalog HTML is retained for stable comparisons.",
   "files": {
-    "t-design-system.css": "95d6e50f577857dcdb07fecbf4cc5ac2d8998963598ec9ea63057948c79002c5",
-    "catalog.css": "f81d4971616c630eb6fbe5eb9bfee8115566fdd29553954e271ef08c61b1b2aa",
+    "t-design-system.css": "69eb0fe9f2bcd91e9e7315c5dec69ce14242667f84626e00c4d5ff42c4abaec7",
+    "catalog.css": "56e3194b19d746d3d6dd514afdfc4a8079ba37bc49387870fc0818c124f95c8a",
     "index.html": "48b48910dc72de13dc24e1574dc96403027acd439a018b168563b5ddae99a3fa"
   }
 }

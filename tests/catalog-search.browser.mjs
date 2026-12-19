@@ -3,15 +3,16 @@ import { readFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { chromium, webkit } from 'playwright';
 
-const server = spawn(process.execPath, ['scripts/serve.mjs'], { env: { ...process.env, PORT: '4186' }, stdio: ['ignore', 'pipe', 'inherit'] });
-await new Promise((resolve, reject) => { server.stdout.once('data', resolve); server.once('error', reject); server.once('exit', code => reject(new Error(`Server exited: ${code}`))); });
+const server = spawn(process.execPath, ['scripts/serve.mjs'], { env: { ...process.env, PORT: '0' }, stdio: ['ignore', 'pipe', 'inherit'] });
+const address = await new Promise((resolve, reject) => { server.stdout.once('data', resolve); server.once('error', reject); server.once('exit', code => reject(new Error(`Server exited: ${code}`))); });
+const catalog = address.toString().trim().split(' ').at(-1);
 let browser;
 try {
   browser = await (process.argv.includes('--webkit') ? webkit : chromium).launch();
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.goto('http://127.0.0.1:4186/docs/');
+  await page.goto(catalog);
   const SECTIONS = await page.locator('main [data-catalog-title]').count();
   assert.ok(SECTIONS > 100, 'families and subsections are independently reachable');
   assert.equal(await page.locator('.sidebar .nav-link').count(), SECTIONS);
@@ -98,7 +99,7 @@ try {
   assert.doesNotMatch(source, /\.innerHTML\s*=|insertAdjacentHTML/);
   assert.deepEqual(errors, []);
   const staticPage = await browser.newPage({ javaScriptEnabled: false });
-  await staticPage.goto('http://127.0.0.1:4186/docs/');
+  await staticPage.goto(catalog);
   assert.equal(await staticPage.locator('.sidebar .nav-link').count(), SECTIONS);
   await staticPage.locator('.catalog-nav-family > details').evaluateAll(nodes => nodes.forEach(node => { node.open = true; }));
   assert.equal(await staticPage.locator('.sidebar .nav-link:visible').count(), SECTIONS);
@@ -110,7 +111,7 @@ try {
   // Deep links must land on their section even though the icon gallery grows the page after load.
   for (const id of ['forms', 'data', 'effects']) {
     const deep = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-    await deep.goto(`http://127.0.0.1:4186/docs/#${id}`);
+    await deep.goto(`${catalog}#${id}`);
     await deep.waitForFunction(() => document.querySelectorAll('.icon-grid > *').length > 0);
     await deep.waitForTimeout(1200);
     const offset = await deep.evaluate(id => {

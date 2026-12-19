@@ -115,7 +115,8 @@
     --badge-primary-bg: light-dark(var(--accent-soft), var(--accent-strong));
     --badge-primary-text: light-dark(var(--accent-strong), var(--text-main));
     --badge-danger-bg: light-dark(var(--danger-soft), var(--danger-strong));
-    --badge-danger-text: light-dark(var(--danger-strong), var(--text-main));
+    --danger-readable: light-dark(var(--danger-strong), var(--text-main));
+    --badge-danger-text: var(--danger-readable);
     --ripple-on-dark: rgb(from var(--color-white) r g b / 0.25);
     --ripple-on-light: rgb(from var(--color-black) r g b / 0.25);
     --border-active: 1px solid var(--accent-main);

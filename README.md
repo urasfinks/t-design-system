@@ -992,7 +992,7 @@ and page scroll padding.
 | Массовые действия | `.tg-bulk-bar` | Счётчик в `role=status`; на телефоне прилипает к низу |
 | Аккордеон | `.tg-accordion`, `--separate`, `__controls`, `.tg-disclosure__meta` | Нативные `details`; один открытый раздел — атрибут `name` |
 | Сообщение: действия | `.tg-notice__actions`, `__dismiss` | Закрытие и его запоминание — приложение |
-| Диалог | `.tg-modal__body`, `dialog.tg-modal--side` | Тело прокручивается, шапка и действия на месте; боковая панель у inline-end |
+| Диалог | `.tg-modal__body`, `dialog.tg-modal--side` | Тело прокручивается, шапка и действия на месте; боковая панель с прямыми углами у inline-end. Атрибут `closedby="any"` разрешает закрытие по фону, `ui.js` поддерживает браузеры без этого атрибута |
 | Аватары | `.tg-avatar-group`, `__more` (+ `--avatar-group-ring`) | Имя группы — `aria-label` |
 | Точка статуса | `.tg-badge__dot` | Повторяет цвет текста бейджа |
 | Навигация | `.tg-tabs--underline`, `.tg-site-nav`, `__link[aria-current]`, `.tg-page-header--sticky`, `.tg-pager`, `__link`, `__ellipsis`, `__info` | Сегментные табы остаются видом по умолчанию; `.tg-pagination` — для каруселей |

@@ -271,7 +271,7 @@
     transition: box-shadow var(--duration) var(--ease), border-color var(--duration) var(--ease);
   }
   .tg-tag-input[data-limit] .tg-tag-input__field::placeholder {
-    color: var(--text-danger);
+    color: var(--danger-readable);
   }
   .tg-tag-input__tag {
     display: inline-flex;
@@ -291,7 +291,7 @@
   }
   .tg-tag-input__tag[data-invalid] {
     background: var(--danger-soft);
-    color: var(--text-danger);
+    color: var(--danger-readable);
   }
   .tg-tag-input__tag:has(:focus-visible:not(:where([data-tg-suppress-focus-ring] *))) {
     outline: 2px solid var(--text-link);
@@ -357,9 +357,13 @@
     padding: 0 var(--space-1);
   }
   .tg-number {
+    --number-input-width: calc(3ch + var(--space-6));
+    container: tg-number/inline-size;
+    min-inline-size: 0;
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: stretch;
-    inline-size: auto;
+    inline-size: calc(2 * var(--control-h) + var(--number-input-width) + 2px);
     max-inline-size: 100%;
     min-block-size: var(--control-h);
     border: var(--border-field);
@@ -415,8 +419,8 @@
     opacity: 1;
   }
   .tg-number__input {
-    inline-size: calc(3ch + var(--space-6));
-    min-inline-size: calc(3ch + var(--space-6));
+    flex: 1 1 0;
+    inline-size: var(--number-input-width);
     field-sizing: content;
     padding-inline: var(--space-2);
     text-align: center;
@@ -436,8 +440,18 @@
     border-radius: calc(var(--radius-control) - 1px);
     corner-shape: var(--corner-shape);
   }
+  @container tg-number (width < 8rem) {
+    .tg-number__step, .tg-number__input {
+      flex-basis: 100%;
+      min-block-size: var(--control-h);
+    }
+  }
   .tg-otp {
     --otp-cell: 2.75rem;
+    container: tg-otp/inline-size;
+    min-inline-size: 0;
+    inline-size: calc(6 * var(--otp-cell) + 7 * var(--space-2));
+    flex-wrap: wrap;
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -466,7 +480,7 @@
   }
   .tg-otp__group {
     display: inline-flex;
-    flex: 0 1 auto;
+    flex: 1 1 0;
     gap: var(--space-2);
     min-inline-size: 0;
   }
@@ -475,7 +489,7 @@
     display: grid;
     flex: 0 1 var(--otp-cell);
     place-items: center;
-    min-inline-size: 2rem;
+    min-inline-size: 0;
     block-size: calc(var(--otp-cell) + var(--space-2));
     border: var(--border-field);
     border-radius: var(--radius-control);
@@ -532,9 +546,17 @@
   .tg-otp:has(.tg-otp__input:disabled) {
     opacity: var(--disabled-opacity);
   }
-  @media (max-width: 22.5rem) {
-    .tg-otp, .tg-otp__group {
+  @container tg-otp (width < 16rem) {
+    .tg-otp__group {
       gap: var(--space-1);
+    }
+  }
+  @container tg-otp (width < 12rem) {
+    .tg-otp__group {
+      flex-basis: 100%;
+    }
+    .tg-otp__separator {
+      display: none;
     }
   }
   .tg-choice-card {

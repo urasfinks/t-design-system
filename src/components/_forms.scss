@@ -4,6 +4,7 @@
 @use 'button-surface';
 @layer tds.components {
   .tg-field {
+    grid-template-columns: minmax(0, 1fr);
     display: grid;
     // Neighbouring fields may have different amounts of help text. Free space
     // stays below the content instead of stretching labels and native controls.
@@ -24,7 +25,7 @@
     color: var(--text-secondary);
 
     &--error {
-      color: var(--text-danger);
+      color: var(--danger-readable);
     }
   }
 
@@ -466,7 +467,7 @@
     }
 
     // After a failed submit the unmet rules become the error.
-    &--invalid &__item:not([data-met='true']) { color: var(--text-danger); }
+    &--invalid &__item:not([data-met='true']) { color: var(--danger-readable); }
   }
 
   @media (forced-colors: active) {

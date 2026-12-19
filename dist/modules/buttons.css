@@ -39,6 +39,10 @@
     padding-inline: var(--space-4);
     border-radius: var(--radius-control);
     corner-shape: var(--corner-shape);
+    flex-wrap: wrap;
+  }
+  .tg-btn > :is(svg, .tg-icon, .tg-btn__icon) {
+    max-inline-size: 100%;
   }
   .tg-btn--ghost {
     --control-color: var(--text-link);

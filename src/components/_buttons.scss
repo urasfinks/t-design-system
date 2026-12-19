@@ -25,6 +25,10 @@
   // grow, so no text is ever cut or pushed out of the button.
   .tg-btn {
     @include button-surface.label;
+    // In narrow columns the icon and label can occupy separate lines.
+    // Keep both inside the padded content box even below one icon width.
+    flex-wrap: wrap;
+    > :is(svg, .tg-icon, .tg-btn__icon) { max-inline-size: 100%; }
 
     &--ghost { --control-color: var(--text-link); }
     &--destructive {

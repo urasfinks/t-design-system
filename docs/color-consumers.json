@@ -1,7 +1,7 @@
 {
-  "componentFiles": 40,
+  "componentFiles": 41,
   "foundationFiles": 4,
-  "declarations": 709,
+  "declarations": 707,
   "consumers": [
     {
       "file": "base/_index.scss",
@@ -1623,14 +1623,6 @@
     },
     {
       "file": "components/_compositions.scss",
-      "property": "background",
-      "roles": [
-        "--background-muted"
-      ],
-      "value": "var(--background-muted)"
-    },
-    {
-      "file": "components/_compositions.scss",
       "property": "border-end-end-radius",
       "roles": [
         "--radius-xs"
@@ -1705,9 +1697,9 @@
       "file": "components/_compositions.scss",
       "property": "color",
       "roles": [
-        "--text-danger"
+        "--danger-readable"
       ],
-      "value": "var(--text-danger)"
+      "value": "var(--danger-readable)"
     },
     {
       "file": "components/_compositions.scss",
@@ -2123,6 +2115,14 @@
     },
     {
       "file": "components/_editor.scss",
+      "property": "background",
+      "roles": [
+        "--surface-bg"
+      ],
+      "value": "var(--surface-bg)"
+    },
+    {
+      "file": "components/_editor.scss",
       "property": "border-block",
       "roles": [
         "--border-subtle-color"
@@ -2136,14 +2136,6 @@
         "--text-color"
       ],
       "value": "var(--text-color)"
-    },
-    {
-      "file": "components/_editor.scss",
-      "property": "background",
-      "roles": [
-        "--background-muted"
-      ],
-      "value": "var(--background-muted)"
     },
     {
       "file": "components/_editor.scss",
@@ -2205,9 +2197,9 @@
       "file": "components/_editor.scss",
       "property": "color",
       "roles": [
-        "--text-danger"
+        "--danger-readable"
       ],
-      "value": "var(--text-danger)"
+      "value": "var(--danger-readable)"
     },
     {
       "file": "components/_effects.scss",
@@ -2599,22 +2591,6 @@
       "value": "2px solid var(--text-link)"
     },
     {
-      "file": "components/_feedback.scss",
-      "property": "border-start-start-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
-    },
-    {
-      "file": "components/_feedback.scss",
-      "property": "border-end-start-radius",
-      "roles": [
-        "--radius-lg"
-      ],
-      "value": "var(--radius-lg)"
-    },
-    {
       "file": "components/_field-surface.scss",
       "property": "border",
       "roles": [
@@ -2762,9 +2738,9 @@
       "file": "components/_forms.scss",
       "property": "color",
       "roles": [
-        "--text-danger"
+        "--danger-readable"
       ],
-      "value": "var(--text-danger)"
+      "value": "var(--danger-readable)"
     },
     {
       "file": "components/_forms.scss",
@@ -3123,9 +3099,17 @@
       "file": "components/_forms.scss",
       "property": "color",
       "roles": [
-        "--text-danger"
+        "--danger-readable"
       ],
-      "value": "var(--text-danger)"
+      "value": "var(--danger-readable)"
+    },
+    {
+      "file": "components/_inline-content.scss",
+      "property": "background",
+      "roles": [
+        "--background-muted"
+      ],
+      "value": "var(--background-muted)"
     },
     {
       "file": "components/_media-surface.scss",
@@ -4372,9 +4356,9 @@
       "file": "components/_pickers.scss",
       "property": "color",
       "roles": [
-        "--text-danger"
+        "--danger-readable"
       ],
-      "value": "var(--text-danger)"
+      "value": "var(--danger-readable)"
     },
     {
       "file": "components/_pickers.scss",
@@ -4420,9 +4404,9 @@
       "file": "components/_pickers.scss",
       "property": "color",
       "roles": [
-        "--text-danger"
+        "--danger-readable"
       ],
-      "value": "var(--text-danger)"
+      "value": "var(--danger-readable)"
     },
     {
       "file": "components/_pickers.scss",
@@ -4963,9 +4947,9 @@
       "file": "components/_progress.scss",
       "property": "color",
       "roles": [
-        "--text-danger"
+        "--danger-readable"
       ],
-      "value": "var(--text-danger)"
+      "value": "var(--danger-readable)"
     },
     {
       "file": "components/_progress.scss",
@@ -5653,9 +5637,9 @@
       "file": "components/_upload.scss",
       "property": "color",
       "roles": [
-        "--text-danger"
+        "--danger-readable"
       ],
-      "value": "var(--text-danger)"
+      "value": "var(--danger-readable)"
     },
     {
       "file": "utilities/_index.scss",

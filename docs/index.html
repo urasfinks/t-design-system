@@ -200,7 +200,7 @@
 <div class="site-layout">
 <aside class="sidebar">
   <div class="sidebar-label">Библиотека</div>
-  <button class="tg-btn tg-btn--secondary tg-w-full catalog-search-open tg-fw-medium" type="button" data-catalog-search-open aria-label="Поиск по каталогу" hidden><svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/search.svg#search"></use></svg>Поиск</button>
+  <button class="tg-btn tg-btn--secondary tg-w-full tg-justify-start tg-text-start tg-p-3 tg-text-sm tg-fw-regular tg-text-muted catalog-search-open" type="button" data-catalog-search-open aria-label="Поиск по каталогу" hidden><svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/search.svg#search"></use></svg>Поиск</button>
   <!-- catalog-sidebar:start -->
 <nav aria-label="Разделы компонентов">
   <div class="nav-group" role="group" aria-labelledby="nav-group-1"><span class="nav-group-label" id="nav-group-1">Основы</span>
@@ -1574,7 +1574,7 @@
 <h3 id="overlay-sheet" class="catalog-subheading" data-catalog-title="Боковая панель" data-catalog-parent="overlays" data-catalog-group="Состояния и обратная связь">Боковая панель</h3>
 <div data-catalog-example="overlays:1" class="example-panel"><div class="example-body tg-row" data-ui data-example data-spec="M13">
 <button class="tg-btn tg-btn--secondary tg-fw-medium" type="button" id="open-side-dialog">Открыть боковую панель</button>
-<dialog class="tg-modal tg-modal--side" id="demo-side-dialog" aria-labelledby="demo-side-title">
+<dialog class="tg-modal tg-modal--side" closedby="any" id="demo-side-dialog" aria-labelledby="demo-side-title">
   <div class="tg-modal__sheet">
     <header class="tg-modal__header"><h2 class="tg-header__title tg-text-lg tg-fw-semibold" id="demo-side-title">Фильтры отчёта</h2><button class="tg-icon-btn tg-icon-btn--ghost tg-fw-medium" type="button" aria-label="Закрыть" data-close-side><svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/x.svg#x"></use></svg></button></header>
     <div class="tg-modal__body tg-col" tabindex="0" aria-label="Параметры фильтра">
@@ -1585,7 +1585,7 @@
   </div>
 </dialog>
   </div>
-  <p class="example-rule">Боковая панель — тот же нативный <code translate="no">dialog</code>, прижатый к концу строки на всю высоту. Длинное содержимое прокручивается внутри <code translate="no">.tg-modal__body</code>, а заголовок и действия остаются на месте.</p></div>
+  <p class="example-rule">Боковая панель — тот же нативный <code translate="no">dialog</code>, прижатый к концу строки на всю высоту. Длинное содержимое прокручивается внутри <code translate="no">.tg-modal__body</code>, а заголовок и действия остаются на месте. Атрибут <code translate="no">closedby="any"</code> позволяет закрыть панель нажатием на фон.</p></div>
 <h3 id="overlay-toasts" class="catalog-subheading" data-catalog-title="Стопка уведомлений" data-catalog-parent="overlays" data-catalog-group="Состояния и обратная связь">Стопка уведомлений</h3>
 <div data-catalog-example="overlays:2" class="example-panel"><div class="example-body tg-col" data-ui data-example data-spec="M3 B17">
 <div class="tg-row">

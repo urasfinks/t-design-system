@@ -381,8 +381,6 @@
     border-block: 0;
     border-inline-end: 0;
     border-radius: 0;
-    border-start-start-radius: var(--radius-lg);
-    border-end-start-radius: var(--radius-lg); @include corners.smooth;
     &[open] { animation: tg-slide-in var(--duration) var(--ease); }
     &:dir(rtl)[open] { --tg-slide-from: -1rem; }
     > .tg-modal__sheet { block-size: 100%; }

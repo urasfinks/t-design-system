@@ -135,6 +135,9 @@
   .tg-fw-bold {
     font-weight: var(--fw-bold);
   }
+  .tg-text-start {
+    text-align: start;
+  }
   .tg-text-center {
     text-align: center;
   }

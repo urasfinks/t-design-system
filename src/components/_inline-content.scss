@@ -1,0 +1,23 @@
+@use '../base/corners';
+
+// A badge and a code fragment share insets. Only the badge needs a minimum
+// height: inline code must wrap with its paragraph without raising the line.
+@mixin insets {
+  padding: calc(var(--space-1) / 2) var(--space-2);
+}
+
+@mixin code {
+  code {
+    font-family: var(--font-family-mono);
+  }
+
+  // Preformatted blocks own their own padding, background and scrolling.
+  code:not(pre code) {
+    @include insets;
+    @include corners.apply(var(--radius-xs));
+    background: var(--background-muted);
+    overflow-wrap: anywhere;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+}

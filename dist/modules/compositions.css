@@ -182,11 +182,16 @@
     padding-inline-start: var(--space-6);
   }
   .tg-message__body code {
-    padding: 0.1em 0.35em;
+    font-family: var(--font-family-mono);
+  }
+  .tg-message__body code:not(pre code) {
+    padding: calc(var(--space-1) / 2) var(--space-2);
     border-radius: var(--radius-xs);
     corner-shape: var(--corner-shape);
     background: var(--background-muted);
-    font-family: var(--font-family-mono);
+    overflow-wrap: anywhere;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
   .tg-message__body pre {
     overflow-x: auto;
@@ -196,10 +201,6 @@
     background: var(--background-muted);
     font-family: var(--font-family-mono);
     line-height: 1.5;
-  }
-  .tg-message__body pre > code {
-    padding: 0;
-    background: none;
   }
   .tg-message--user {
     align-self: flex-end;
@@ -414,6 +415,9 @@
   .tg-ms-auto {
     margin-inline-start: auto;
   }
+  .tg-justify-start {
+    justify-content: flex-start;
+  }
   .tg-justify-center {
     justify-content: center;
   }
@@ -450,7 +454,7 @@
     color: var(--text-link);
   }
   .tg-agent-step[data-state=error] {
-    color: var(--text-danger);
+    color: var(--danger-readable);
   }
   .tg-agent-step[data-state=error] .tg-agent-step__icon {
     color: var(--text-danger);

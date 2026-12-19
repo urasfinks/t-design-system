@@ -10,7 +10,9 @@ try {
     await page.evaluate(({theme,size}) => { document.documentElement.dataset.theme=theme;document.documentElement.style.fontSize=`${size}px`; },{theme,size});
     const measure = () => page.locator('input').evaluateAll(els => els.map(el=>({top:el.getBoundingClientRect().top,height:el.getBoundingClientRect().height})));
     const before = await measure();
-    assert.ok(Math.abs(before[0].top-before[1].top)<.5,`${theme}/${size}: controls align at their top ${JSON.stringify(before)}`);
+    const labels = await page.locator('label').evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().bottom));
+    // A longer label can wrap independently. Only its extra lines may shift the input.
+    assert.ok(Math.abs((before[0].top - labels[0]) - (before[1].top - labels[1])) < .5,`${theme}/${size}: label-to-input gaps match ${JSON.stringify(before)}`);
     assert.ok(Math.abs(before[0].height-before[1].height)<.5,`${theme}/${size}: help does not stretch controls ${JSON.stringify(before)}`);
     await page.locator('.tg-help--error').evaluate(el=>el.textContent+=' Ещё одна длинная подсказка, которая переносится на несколько строк.');
     const after = await measure();

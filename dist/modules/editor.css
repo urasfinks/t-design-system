@@ -2,6 +2,7 @@
 @layer tds.components {
   .tg-editor {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto minmax(0, 1fr) auto;
     min-inline-size: 0;
     border: var(--border);
@@ -44,6 +45,7 @@
   @media (max-width: 36rem) {
     .tg-editor__toolbar {
       position: sticky;
+      background: var(--surface-bg);
       inset-block-end: var(--tg-keyboard-inset, 0px);
       order: 9;
       border-block: 1px solid var(--border-subtle-color) 0;
@@ -53,6 +55,8 @@
     display: grid;
     gap: var(--space-3);
     align-content: start;
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
     max-inline-size: calc(var(--layout-reading-width) + var(--space-8) * 2);
     min-block-size: 12rem;
     padding: var(--space-6) var(--space-8);
@@ -84,11 +88,16 @@
     margin-block-start: var(--space-1);
   }
   .tg-editor__content code {
-    padding: 0.1em 0.3em;
+    font-family: var(--font-family-mono);
+  }
+  .tg-editor__content code:not(pre code) {
+    padding: calc(var(--space-1) / 2) var(--space-2);
     border-radius: var(--radius-xs);
     corner-shape: var(--corner-shape);
     background: var(--background-muted);
-    font-family: var(--font-family-mono);
+    overflow-wrap: anywhere;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
   .tg-editor__content pre {
     padding: var(--space-3) var(--space-4);
@@ -96,10 +105,6 @@
     corner-shape: var(--corner-shape);
     background: var(--background-muted);
     overflow-x: auto;
-  }
-  .tg-editor__content pre code {
-    padding: 0;
-    background: none;
   }
   .tg-editor__content blockquote {
     padding-inline-start: var(--space-4);
@@ -141,7 +146,7 @@
     color: var(--text-secondary);
   }
   .tg-editor__status > [data-state=error] {
-    color: var(--text-danger);
+    color: var(--danger-readable);
   }
   .tg-selection-toolbar {
     position: absolute;

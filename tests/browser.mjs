@@ -158,17 +158,23 @@ try {
   check('file control shows local filename and preview', await page.locator('#demo-upload-preview').isVisible() && (await page.locator('#demo-upload-status').textContent()).includes('preview.png'));
   await page.locator('#demo-file').setInputFiles([]);
   check('clearing file resets the preview', !await page.locator('#demo-upload-preview').isVisible());
-  await page.getByRole('switch', { name: 'Уведомления', exact: true }).click();
-  check('catalog switch changes state', await page.getByRole('switch', { name: 'Уведомления', exact: true }).getAttribute('aria-checked') === 'true');
-  await page.getByRole('tab', { name: 'Настройки' }).click();
+  const notifications = page.getByRole('switch', { name: 'Уведомления', exact: true });
+  assert.equal(await notifications.count(), 2);
+  for (const control of await notifications.all()) {
+    assert.equal(await control.getAttribute('aria-checked'), 'false');
+    await control.click();
+    check('catalog switch changes state', await control.getAttribute('aria-checked') === 'true');
+  }
+  const tabs = page.getByRole('tablist', { name: 'Пример разделов', exact: true });
+  await tabs.getByRole('tab', { name: 'Настройки' }).click();
   check('tab reveals matching panel', await page.getByRole('tabpanel', { name: 'Настройки' }).isVisible());
   await page.keyboard.press('Home');
-  check('tabs support keyboard navigation', await page.getByRole('tab', { name: 'Обзор' }).getAttribute('aria-selected') === 'true');
+  check('tabs support keyboard navigation', await tabs.getByRole('tab', { name: 'Обзор' }).getAttribute('aria-selected') === 'true');
   await page.evaluate(() => document.documentElement.dir = 'rtl');
   await page.keyboard.press('ArrowRight');
-  check('tab arrows respect RTL visual order', await page.getByRole('tab', { name: 'Настройки' }).getAttribute('aria-selected') === 'true');
+  check('tab arrows respect RTL visual order', await tabs.getByRole('tab', { name: 'Настройки' }).getAttribute('aria-selected') === 'true');
   await page.evaluate(() => document.documentElement.removeAttribute('dir'));
-  await page.getByRole('tab', { name: 'Обзор' }).click();
+  await tabs.getByRole('tab', { name: 'Обзор' }).click();
   await page.getByRole('button', { name: 'Страница 2' }).click();
   check('pagination exposes current page', await page.getByRole('button', { name: 'Страница 2' }).getAttribute('aria-current') === 'page');
   await page.getByRole('button', { name: 'Страница 1' }).click();
@@ -186,7 +192,7 @@ try {
   await page.locator('#demo-toast').waitFor({ state: 'hidden' });
   await page.locator('#demo-snackbar').waitFor({ state: 'hidden' });
   await Promise.all([page.waitForEvent('load'), page.getByRole('button', { name: 'Обновить примеры' }).click()]);
-  check('refresh examples recreates the initial control state', await page.getByRole('switch', { name: 'Уведомления', exact: true }).getAttribute('aria-checked') === 'false');
+  check('refresh examples recreates the initial control state', await notifications.evaluateAll(items => items.length === 2 && items.every(el => el.getAttribute('aria-checked') === 'false')));
   for (const width of [320, 360, 768, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     check(`catalog has no horizontal overflow at ${width}px`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

@@ -109,7 +109,7 @@
     font-variant-numeric: tabular-nums;
   }
   .tg-upload__item[data-state=error] .tg-upload__name > :not(:first-child) {
-    color: var(--text-danger);
+    color: var(--danger-readable);
   }
   @media (pointer: coarse) {
     .tg-upload__drag-hint {

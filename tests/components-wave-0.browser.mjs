@@ -72,17 +72,30 @@ try {
   check('B8 segments keep the control height', Math.round((await box(item)).height) >= Math.round(await length('var(--control-h)')));
   check('B8 segment radius is the inset radius', await css(item, 'border-top-left-radius') === `${await length('var(--radius-inset)')}px`);
   check('B8 trough matches the tabs trough', await css(seg, 'background-color') === await css('.tg-tabs:not(.tg-tabs--underline)', 'background-color') && await css(seg, 'border-top-left-radius') === await css('.tg-tabs:not(.tg-tabs--underline)', 'border-top-left-radius'));
-  check('B8 checked segment rises like a selected tab', await css(`${item}:has(input:checked)`, 'box-shadow') === await css('.tg-tabs:not(.tg-tabs--underline) .tg-tab[aria-selected="true"]', 'box-shadow'));
+  check('B8 checked segment shares the selected tab shadow rule', await css(`${item}:has(input:checked)`, 'box-shadow') === await css('.tg-tabs:not(.tg-tabs--underline) .tg-tab[aria-selected="true"]', 'box-shadow'));
   const radios = page.locator(`${seg} input`);
   await radios.first().focus();
   await page.keyboard.press('ArrowRight');
   check('B8 arrow keys move the native radio choice', await radios.nth(1).isChecked());
+  check('B8 focus follows the arrow key', await radios.nth(1).evaluate(el => el === document.activeElement));
+  // WebKit exposes :focus-visible on keyboard activation of a native radio.
+  await page.keyboard.press('Space');
   check('B8 the focused segment shows a ring', (await css(`${item}:has(input:focus-visible)`, 'outline-style')) === 'solid');
   check('B8 the moved choice remains a flat selected segment', (await css(`${item}:has(input:checked)`, 'box-shadow')) === 'none' && await page.locator(`${item}:has(input:checked)`).textContent() === 'Доска');
   const pressed = page.locator('.example-body[data-spec~="B8"] [role="group"] .tg-segmented__item').nth(1);
   await pressed.click();
   check('B8 a toggle segment flips aria-pressed', await pressed.getAttribute('aria-pressed') === 'true');
-  check('B8 pressed toggles share the risen look', await pressed.evaluate(el => getComputedStyle(el).boxShadow) !== 'none');
+  const selectedStyle = el => {
+    const { boxShadow, backgroundColor, color } = getComputedStyle(el);
+    return { boxShadow, backgroundColor, color };
+  };
+  // Compare both selected states without the pointer hover overlay.
+  await page.mouse.move(0, 0);
+  await pressed.evaluate(el => Promise.all(el.getAnimations().filter(a => a instanceof CSSTransition).map(a => a.finished)));
+  const toggle = await pressed.evaluate(selectedStyle);
+  const radio = await page.locator(`${item}:has(input:checked)`).evaluate(selectedStyle);
+  check('B8 pressed toggles share the flat radio selection', toggle.boxShadow === 'none' &&
+    toggle.backgroundColor === radio.backgroundColor && toggle.color === radio.color, JSON.stringify({toggle,radio}));
   check('B8 toggle group has a name', await page.locator('.example-body[data-spec~="B8"] [role="group"]').getAttribute('aria-label') === 'Начертание');
   const vertical = '.example-body[data-spec~="B8"] .tg-segmented--vertical';
   check('B8 --vertical stacks segments', await css(vertical, 'flex-direction') === 'column');

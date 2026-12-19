@@ -18,6 +18,7 @@ export function initUI(root = globalThis.document) {
   const stopFocusMode = root === doc ? trackFocusMode(doc) : () => {};
   const stopLegacy = initRipple(root);
   const stopScrollRegions = initScrollRegions(root);
+  const stopBackdrop = initDialogBackdrop(root, view);
   const stopActionMenus = initActionMenus(root, doc, view);
   const ranges = 'input[type="range"].tg-range';
   const updateRange = el => {
@@ -107,6 +108,7 @@ export function initUI(root = globalThis.document) {
     stopFocusMode();
     stopLegacy();
     stopScrollRegions();
+    stopBackdrop();
     stopActionMenus();
     for (const node of active.keys()) remove(node);
     registrations.delete(root);
@@ -315,5 +317,32 @@ function initActionMenus(root, doc, view) {
       stop(menu);
     }
     observer.disconnect();
+  };
+}
+
+// Older engines retarget backdrop events to the dialog. Both ends of the
+// gesture must be outside its box so a drag from the panel never dismisses it.
+function initDialogBackdrop(root, view) {
+  if (!view.HTMLDialogElement || 'closedBy' in view.HTMLDialogElement.prototype) return () => {};
+  let pressed;
+  const backdrop = event => {
+    const el = event.target;
+    if (!el.matches?.('dialog.tg-modal--side[closedby="any"]:modal')) return;
+    const { left, right, top, bottom } = el.getBoundingClientRect();
+    if (event.clientX < left || event.clientX >= right || event.clientY < top || event.clientY >= bottom) return el;
+  };
+  const start = event => { pressed = backdrop(event); };
+  const dismiss = event => {
+    const dialog = pressed;
+    pressed = null;
+    if (!dialog || event.defaultPrevented || backdrop(event) !== dialog) return;
+    if (dialog.requestClose) dialog.requestClose();
+    else dialog.close();
+  };
+  root.addEventListener('pointerdown', start, true);
+  root.addEventListener('click', dismiss);
+  return () => {
+    root.removeEventListener('pointerdown', start, true);
+    root.removeEventListener('click', dismiss);
   };
 }

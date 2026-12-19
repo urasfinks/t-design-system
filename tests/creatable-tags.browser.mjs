@@ -9,7 +9,8 @@ try {
   await teams.press('ArrowDown');
   await teams.press('Enter');
   assert.equal(await page.locator('.tg-tag-input__tag[data-value="Дизайн"]').count(), 0);
-  assert.match(await page.locator('#demo-teams-status').textContent(), /Удалено/, 'selected team announces removal');
+  // Announcements are posted on the next animation frame.
+  await page.waitForFunction(() => document.getElementById('demo-teams-status').textContent.includes('Удалено: Дизайн'));
   const field = page.locator('#demo-tags-suggest');
   const host = page.locator('#demo-tags-suggest-box');
   const list = page.locator('#demo-tags-suggest-list');

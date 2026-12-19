@@ -132,7 +132,7 @@
     justify-content: center;
     min-inline-size: 1.5rem;
     min-block-size: var(--switch-h);
-    padding: 0.125rem 0.5rem;
+    padding: calc(var(--space-1) / 2) var(--space-2);
     border: 0;
     border-radius: var(--radius-pill);
     corner-shape: round;

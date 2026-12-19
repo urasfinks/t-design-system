@@ -164,7 +164,7 @@
     }
     &[data-state='done']:not(:last-child)::after { background: var(--accent-main); }
     &:is([aria-current='step'], [data-state='current'], [data-state='done']) { color: var(--text-color); }
-    &[data-state='error'] { color: var(--text-danger); }
+    &[data-state='error'] { color: var(--danger-readable); }
   }
   .tg-stepper__marker { @include steps.marker(var(--stepper-marker)); }
   @include steps.marker-states('.tg-stepper__step', '.tg-stepper__marker');

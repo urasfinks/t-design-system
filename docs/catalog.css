@@ -131,8 +131,8 @@ h1 > span { color: var(--text-link); }
 .spacing-scale > span { display: flex; justify-content: center; align-items: end; width: 1.5rem; height: calc(var(--size) * 2px + 1rem); padding-bottom: .125rem; border-radius: var(--radius-xs); background: var(--accent-soft); color: var(--text-link); font-size: var(--catalog-caption); font-variant-numeric: tabular-nums; }
 .spacing-scale > span, .radius-scale > span:not(:last-child) { corner-shape: var(--corner-shape); }
 .radius-scale > span { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border: var(--border-control); color: var(--text-secondary); font-size: var(--catalog-caption); }
-.example-panel { background: var(--background-panel); border: var(--border); corner-shape: var(--corner-shape); border-radius: var(--radius-lg); overflow: clip; margin-top: var(--space-4); }
-.example-body { padding: var(--space-6); background: var(--background-main); }
+.example-panel { --example-inset: var(--space-6); background: var(--background-panel); border: var(--border); corner-shape: var(--corner-shape); border-radius: var(--radius-lg); overflow: clip; margin-top: var(--space-4); }
+.example-body { padding: var(--example-inset); background: var(--background-main); }
 /* Each example states the rule it demonstrates: when to use it and why it looks this way. */
 /* Overview tables arrange live example stages without adding another panel. */
 .catalog-overview td > .example-body { padding: 0; background: transparent; }
@@ -149,9 +149,11 @@ h1 > span { color: var(--text-link); }
 .class-tag > span { display: inline-block; max-inline-size: 100%; overflow-wrap: anywhere; vertical-align: top; }
 .catalog-overview td > p { max-inline-size: 65ch; font-size: var(--catalog-text); line-height: 1.6; }
 .catalog-overview td > .example-code { margin-block-start: var(--space-4); }
-.example-rule { margin: 0; padding: var(--space-4) var(--space-6); border-top: var(--border); color: var(--text-secondary); font-size: var(--catalog-text); line-height: 1.6; text-wrap: pretty; padding-inline-end: max(var(--space-6), calc(100% - 72ch - var(--space-6))); }
+.example-rule { margin: 0; padding: var(--space-4) var(--example-inset); border-top: var(--border); color: var(--text-secondary); font-size: var(--catalog-text); line-height: 1.6; text-wrap: pretty; padding-inline-end: max(var(--example-inset), calc(100% - 72ch - var(--example-inset))); }
 .example-rule code { font: .9em/1 ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--text-color); overflow-wrap: anywhere; }
 pre { max-width: 100%; margin: 0; }
+/* Table cells already own their inset. Only the panel footer follows the rule above it. */
+.example-panel > .example-code { --disclosure-trigger-padding: var(--space-2) var(--example-inset); }
 .example-code pre { max-height: 24rem; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
 .form-wide { grid-column: 1/-1; }
@@ -206,7 +208,8 @@ pre { max-width: 100%; margin: 0; }
   h1 { font-size: clamp(2rem, 5vw, 3rem); }
 }
 @media (max-width: 700px) {
-  :root { --catalog-header: 4rem; --catalog-gutter: 1.25rem; }
+  /* Cap nested gutters at the 320px layout proportion when text is enlarged. */
+  :root { --catalog-header: 4rem; --catalog-gutter: min(var(--space-5), 6.25vw); }
   html { scroll-padding-top: 5rem; }
   .site-header { padding: var(--space-2) var(--catalog-gutter); gap: var(--space-2); flex-wrap: wrap; position: relative; }
   .mobile-navigation { top: 0; }
@@ -230,8 +233,8 @@ pre { max-width: 100%; margin: 0; }
   .accent-control select { min-width: 0; width: auto; max-width: 100%; }
   .token-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .form-grid, .surface-grid, .install-grid { grid-template-columns: 1fr; }
-  .example-body { padding: var(--space-5); }
-  .example-rule { padding-inline: var(--space-5); }
+  .example-panel { --example-inset: var(--catalog-gutter); }
+  .example-rule { padding-inline-end: var(--example-inset); }
   .glass-demo-stage { padding: var(--space-5); }
   .tg-tabs { gap: var(--space-1); }
   .tg-tab { padding-inline: var(--space-3); }

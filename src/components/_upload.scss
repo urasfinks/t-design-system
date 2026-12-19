@@ -96,7 +96,7 @@
     > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     > :not(:first-child) { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
   }
-  .tg-upload__item[data-state='error'] .tg-upload__name > :not(:first-child) { color: var(--text-danger); }
+  .tg-upload__item[data-state='error'] .tg-upload__name > :not(:first-child) { color: var(--danger-readable); }
   @media (pointer: coarse) {
     .tg-upload__drag-hint { display: none; }
   }

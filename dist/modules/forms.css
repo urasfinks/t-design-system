@@ -1,6 +1,7 @@
 
 @layer tds.components {
   .tg-field {
+    grid-template-columns: minmax(0, 1fr);
     display: grid;
     align-content: start;
     gap: var(--space-2);
@@ -18,7 +19,7 @@
     color: var(--text-secondary);
   }
   .tg-help--error {
-    color: var(--text-danger);
+    color: var(--danger-readable);
   }
   :is(.tg-input, .tg-select, .tg-textarea) {
     inline-size: 100%;
@@ -525,7 +526,7 @@
     mask: var(--icon-mask-check) center/contain no-repeat;
   }
   .tg-requirements--invalid .tg-requirements__item:not([data-met=true]) {
-    color: var(--text-danger);
+    color: var(--danger-readable);
   }
   @media (forced-colors: active) {
     .tg-input-group:focus-within {

@@ -135,7 +135,7 @@
     @include field-surface.surface('.tg-tag-input__field');
     cursor: text;
     transition: box-shadow var(--duration) var(--ease), border-color var(--duration) var(--ease);
-    &[data-limit] .tg-tag-input__field::placeholder { color: var(--text-danger); }
+    &[data-limit] .tg-tag-input__field::placeholder { color: var(--danger-readable); }
   }
   .tg-tag-input__tag {
     display: inline-flex;
@@ -153,7 +153,7 @@
     --ring-bg: var(--surface-bg);
     color: var(--text-color);
     overflow-wrap: anywhere;
-    &[data-invalid] { background: var(--danger-soft); color: var(--text-danger); }
+    &[data-invalid] { background: var(--danger-soft); color: var(--danger-readable); }
     &:has(#{focus.$visible}) { outline: 2px solid var(--text-link); outline-offset: 1px; }
   }
   // The visible mark and transparent border occupy 40px. The shared pseudo-element
@@ -187,9 +187,13 @@
   // Number stepper: − field + in the input-group frame; the native spinner is hidden
   // but arrow keys keep working.
   .tg-number {
+    --number-input-width: calc(3ch + var(--space-6));
+    container: tg-number / inline-size;
+    min-inline-size: 0;
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: stretch;
-    inline-size: auto;
+    inline-size: calc(2 * var(--control-h) + var(--number-input-width) + 2px);
     max-inline-size: 100%;
     min-block-size: var(--control-h);
     @include field-surface.surface('.tg-number__input');
@@ -199,8 +203,8 @@
   }
   .tg-number__input {
     @include field-surface.bare-control;
-    inline-size: calc(3ch + var(--space-6));
-    min-inline-size: calc(3ch + var(--space-6));
+    flex: 1 1 0;
+    inline-size: var(--number-input-width);
     field-sizing: content;
     padding-inline: var(--space-2);
     text-align: center;
@@ -217,10 +221,23 @@
     @include corners.apply(calc(var(--radius-control) - 1px));
   }
 
+  // Keep the native tab order and full-size buttons when the three controls
+  // cannot share one line at large text sizes.
+  @container tg-number (width < 8rem) {
+    .tg-number__step, .tg-number__input {
+      flex-basis: 100%;
+      min-block-size: var(--control-h);
+    }
+  }
+
   // One-time code: one real field under decorative cells. The field keeps paste,
   // autofill (one-time-code) and a single Tab stop; the cells only show it.
   .tg-otp {
     --otp-cell: 2.75rem;
+    container: tg-otp / inline-size;
+    min-inline-size: 0;
+    inline-size: calc(6 * var(--otp-cell) + 7 * var(--space-2));
+    flex-wrap: wrap;
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -245,13 +262,13 @@
     cursor: text;
     &::selection { background: transparent; }
   }
-  .tg-otp__group { display: inline-flex; flex: 0 1 auto; gap: var(--space-2); min-inline-size: 0; }
+  .tg-otp__group { display: inline-flex; flex: 1 1 0; gap: var(--space-2); min-inline-size: 0; }
   .tg-otp__slot {
     position: relative;
     display: grid;
     flex: 0 1 var(--otp-cell);
     place-items: center;
-    min-inline-size: 2rem;
+    min-inline-size: 0;
     block-size: calc(var(--otp-cell) + var(--space-2));
     @include field-surface.frame;
     color: var(--text-color);
@@ -284,8 +301,13 @@
   .tg-otp[data-state='success'] .tg-otp__slot { border-color: var(--accent-main); background: var(--accent-soft); }
   .tg-otp[aria-busy='true'] .tg-otp__slot { opacity: .6; }
   .tg-otp:has(.tg-otp__input:disabled) { opacity: var(--disabled-opacity); }
-  @media (max-width: 22.5rem) {
-    .tg-otp, .tg-otp__group { gap: var(--space-1); }
+  @container tg-otp (width < 16rem) {
+    .tg-otp__group { gap: var(--space-1); }
+  }
+  // Wrap whole groups, keeping the six digits in one native field.
+  @container tg-otp (width < 12rem) {
+    .tg-otp__group { flex-basis: 100%; }
+    .tg-otp__separator { display: none; }
   }
 
   // Choice cards: a label with a native radio/checkbox; checked draws the accent ring.

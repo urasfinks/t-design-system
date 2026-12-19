@@ -22,10 +22,14 @@ try {
     assert.equal(new URL(page.url()).hash, '#picker-emoji');
     assert.ok(Math.abs(before - after) <= 1, 'reload preserves the offset within the section');
     assert.equal(await page.evaluate(() => history.length), length);
-    await page.mouse.wheel(0, 60);
-    await page.waitForFunction(top => Math.abs(history.state?.catalogPosition?.top - top) <= 1, before - 60);
+    // Reload during the debounce window. Wait for the viewport, never for history.
+    for (const delta of [30, 60]) {
+      await page.mouse.wheel(0, 30);
+      await page.waitForFunction(top => Math.abs(document.getElementById('picker-emoji').getBoundingClientRect().top - top) <= 1, before - delta);
+    }
     await page.reload({ waitUntil: 'networkidle' });
-    assert.ok(Math.abs(before - 60 - await position()) <= 1, 'second scroll in the same section');
+    const restored = await position();
+    assert.ok(Math.abs(before - 60 - restored) <= 1, `second scroll in the same section: expected ${before - 60}, got ${restored}`);
     if (width === 1440) {
       await page.locator('.nav-link[href="#picker-color"]').click();
       await page.waitForURL('**#picker-color');

@@ -48,7 +48,9 @@ try {
       await page.evaluate(([dir, size]) => { document.documentElement.dir = dir; document.documentElement.style.setProperty('--control-h', `${size}px`); }, [dir, size]);
       const actions = page.locator('#badges button.tg-badge, #badges a.tg-badge');
       for (let i = 0; i < await actions.count(); i++) {
-        const action = actions.nth(i); await action.scrollIntoViewIfNeeded();
+        const action = actions.nth(i);
+        // The visible badge can fit while its extended hit area is below the viewport.
+        await action.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
         await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
         const hits = await action.evaluate((el, size) => {
           const r = el.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2;

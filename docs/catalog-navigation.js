@@ -3,6 +3,7 @@ export function initCatalogNavigation({ root = document } = {}) {
   const sectionSelect = root.querySelector('#section-select');
   const sections = [...root.querySelectorAll('main [data-catalog-title]')];
 
+  const checkpoint = 'tds:catalog:reload';
   let restoring = false;
   let saveTimer;
   function cancelSave() {
@@ -56,9 +57,19 @@ export function initCatalogNavigation({ root = document } = {}) {
   function holdInitialHash() {
     const section = location.hash.length > 1 && root.getElementById(location.hash.slice(1));
     if (!section || !('ResizeObserver' in window)) return;
-    const saved = history.state?.catalogPosition;
+    let saved = history.state?.catalogPosition;
     const reload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+    // Chromium can snapshot history before pagehide. Consume the last offset
+    // only on a reload of this exact URL, never on a new deep link.
+    try {
+      const last = JSON.parse(sessionStorage.getItem(checkpoint));
+      sessionStorage.removeItem(checkpoint);
+      if (reload && last?.url === location.href) saved = last;
+    } catch { /* Storage may be disabled. Fall back to the history entry. */ }
     const restoreOffset = reload && saved?.id === section.id && Number.isFinite(saved.top);
+    if (restoreOffset && saved !== history.state?.catalogPosition) {
+      history.replaceState({ ...history.state, catalogPosition: { id: section.id, top: saved.top } }, '');
+    }
     restoring = true;
     const align = () => {
       if (restoreOffset) {
@@ -83,7 +94,17 @@ export function initCatalogNavigation({ root = document } = {}) {
 
   sync();
   holdInitialHash();
-  addEventListener('hashchange', () => { cancelSave(); sync(); });
+  addEventListener('hashchange', () => {
+    cancelSave();
+    sync();
+    // After a reload Chromium may restore the anchor instead of its saved
+    // offset when traversing history. Fresh hash entries have no position.
+    const saved = history.state?.catalogPosition;
+    if (saved?.id === location.hash.slice(1) && Number.isFinite(saved.top)) {
+      const section = root.getElementById(saved.id);
+      if (section) scrollBy({ top: section.getBoundingClientRect().top - saved.top, behavior: 'instant' });
+    }
+  });
 
   // Scrolling edits the current entry. Only explicit navigation adds a history step.
   function remember(section) {
@@ -121,6 +142,17 @@ export function initCatalogNavigation({ root = document } = {}) {
     if (event?.type === 'scroll' && !restoring) scrolled = true;
     if (!frame) frame = requestAnimationFrame(updateVisibleSection);
   }
+  // A reload can interrupt the trailing timer, especially in WebKit.
+  addEventListener('pagehide', () => {
+    if (restoring || !(saveTimer || scrolled)) return;
+    cancelSave();
+    const section = root.getElementById(location.hash.slice(1));
+    if (!section) return;
+    try {
+      const top = section.getBoundingClientRect().top;
+      sessionStorage.setItem(checkpoint, JSON.stringify({ url: location.href, id: section.id, top }));
+    } catch { /* Keep the last history entry when storage is disabled. */ }
+  });
   addEventListener('scroll', scheduleVisibleSection, { passive: true });
   addEventListener('resize', scheduleVisibleSection);
   scheduleVisibleSection();
