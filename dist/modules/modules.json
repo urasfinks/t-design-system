@@ -167,7 +167,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 19301
+      "bytes": 19556
     },
     {
       "name": "app-nav",
@@ -215,7 +215,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 7711
+      "bytes": 7738
     }
   ]
 }

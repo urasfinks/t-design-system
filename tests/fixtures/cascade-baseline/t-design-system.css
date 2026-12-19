@@ -7254,7 +7254,8 @@
     justify-self: start;
     max-inline-size: calc(100% - var(--space-6));
     margin: var(--space-3);
-    padding: var(--space-1) var(--space-2);
+    padding-block: var(--space-1);
+    padding-inline: var(--space-2);
     border-radius: var(--radius-sm);
     corner-shape: var(--corner-shape);
     background: var(--overlay-bg);
@@ -7325,12 +7326,19 @@
     inline-size: 3.5rem;
     block-size: 3.5rem;
     padding: 0;
-    border: 2px solid transparent;
+    border: solid transparent;
+    border-width: 2px;
     border-radius: var(--radius-inset);
     corner-shape: var(--corner-shape);
-    background: var(--background-muted);
     clip-path: var(--media-clip, border-box);
     mask-image: var(--media-mask, linear-gradient(var(--mask-opaque), var(--mask-opaque)));
+  }
+  .tg-carousel__thumbs > button > img {
+    border-radius: max(0px, var(--radius-inset) - 2px);
+    corner-shape: inherit;
+  }
+  .tg-carousel__thumbs > button {
+    background: var(--background-muted);
     opacity: 0.72;
     cursor: pointer;
     transition: opacity var(--duration) var(--ease), border-color var(--duration) var(--ease);
@@ -7495,7 +7503,8 @@
     outline-offset: -3px;
   }
   .tg-image-accordion__trigger > span {
-    padding: var(--space-1) var(--space-2);
+    padding-block: var(--space-1);
+    padding-inline: var(--space-2);
     border-radius: var(--radius-sm);
     corner-shape: var(--corner-shape);
     background: var(--overlay-bg);
@@ -7504,9 +7513,13 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .tg-image-accordion__trigger[aria-expanded=false] > span {
-    writing-mode: vertical-rl;
-    rotate: 180deg;
+  @media (width > 36rem) {
+    .tg-image-accordion__trigger[aria-expanded=false] > span {
+      writing-mode: vertical-rl;
+      rotate: 180deg;
+      padding-block: var(--space-2);
+      padding-inline: var(--space-3);
+    }
   }
   .tg-image-accordion__panel {
     position: absolute;
@@ -7514,7 +7527,8 @@
     inset-block-end: calc(var(--space-3) + 2.25rem);
     max-inline-size: calc(100% - var(--space-6));
     margin: 0;
-    padding: var(--space-1) var(--space-2);
+    padding-block: var(--space-1);
+    padding-inline: var(--space-2);
     border-radius: var(--radius-sm);
     corner-shape: var(--corner-shape);
     background: var(--overlay-bg);
@@ -7538,10 +7552,6 @@
     }
     .tg-image-accordion__item:has(> [aria-expanded=true]) {
       block-size: 14rem;
-    }
-    .tg-image-accordion__trigger[aria-expanded=false] > span {
-      writing-mode: horizontal-tb;
-      rotate: none;
     }
   }
   .tg-marquee {
@@ -9299,7 +9309,8 @@
   .tg-compare__label {
     position: absolute;
     inset-block-start: var(--space-3);
-    padding: var(--space-1) var(--space-2);
+    padding-block: var(--space-1);
+    padding-inline: var(--space-2);
     border-radius: var(--radius-sm);
     corner-shape: var(--corner-shape);
     background: var(--overlay-bg);

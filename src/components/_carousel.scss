@@ -93,10 +93,9 @@
       inline-size: 3.5rem;
       block-size: 3.5rem;
       padding: 0;
-      border: 2px solid transparent;
-      @include corners.apply(var(--radius-inset));
+      border: solid transparent;
+      @include media-surface.framed-image(var(--radius-inset), 2px);
       background: var(--background-muted);
-      @include media-surface.clip;
       opacity: .72;
       cursor: pointer;
       transition: opacity var(--duration) var(--ease), border-color var(--duration) var(--ease);
@@ -190,7 +189,15 @@
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    &[aria-expanded='false'] > span { writing-mode: vertical-rl; rotate: 180deg; }
+    @media (width > 36rem) {
+      &[aria-expanded='false'] > span {
+        writing-mode: vertical-rl;
+        rotate: 180deg;
+        // The line box already adds space beside the glyphs. Balance the ends.
+        padding-block: var(--space-2);
+        padding-inline: var(--space-3);
+      }
+    }
   }
   // The description sits on the overlay role like a carousel caption, so its contrast does
   // not depend on the picture.
@@ -208,7 +215,6 @@
   @media (max-width: 36rem) {
     .tg-image-accordion { flex-direction: column; block-size: auto; }
     .tg-image-accordion__item { flex: none; block-size: 4rem; &:has(> [aria-expanded='true']) { block-size: 14rem; } }
-    .tg-image-accordion__trigger[aria-expanded='false'] > span { writing-mode: horizontal-tb; rotate: none; }
   }
 
   // Marquee: a track of items and its copy move by transform; hover, focus and the pause

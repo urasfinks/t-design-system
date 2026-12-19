@@ -25,6 +25,18 @@ try {
       for (const width of [390, 1440]) {
         await page.setViewportSize({ width, height: 900 });
         const labels = page.locator('.tg-image-accordion__trigger > span');
+        const insets = await labels.evaluateAll(nodes => nodes.map(el => {
+          const s = getComputedStyle(el);
+          return { closed: el.parentElement.matches('[aria-expanded=false]'), mode: s.writingMode,
+            padding: [s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft].map(parseFloat) };
+        }));
+        for (const { closed, mode, padding } of insets) {
+          const vertical = width === 1440 && closed;
+          const [top, right, bottom, left] = padding;
+          assert.equal(mode, vertical ? 'vertical-rl' : 'horizontal-tb');
+          assert.ok(top === bottom && left === right && Math.min(...padding) > 0);
+          assert.ok(vertical ? top > left : top < left, `${theme}/${width}: ${padding}`);
+        }
         for (let i = 0; i < await labels.count(); i++) {
           const result = await labels.nth(i).evaluate(el => {
             // The worst-case input photograph is opaque white. An authored label
@@ -40,6 +52,39 @@ try {
           assert.ok(contrast.ratio >= 4.5, `${theme}/${width}/${i}: ${contrast.ratio}`);
         }
       }
+    }
+  });
+  await test('vertical captions balance visible glyph margins', async () => {
+    await page.selectOption('#theme', 'dark');
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const captions = page.locator('.tg-image-accordion__trigger[aria-expanded=false] > span');
+    assert.ok(await captions.count() >= 3);
+    for (const label of await captions.all()) {
+      const shot = await label.screenshot({ animations: 'disabled' });
+      const { text, along, across } = await label.evaluate(async (el, data) => {
+        const image = new Image();
+        image.src = 'data:image/png;base64,' + data;
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        const w = canvas.width = image.width;
+        const h = canvas.height = image.height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(image, 0, 0);
+        const pixels = ctx.getImageData(0, 0, w, h).data;
+        let left = w, right = w, top = h, bottom = h;
+        // White glyphs on the dark caption. Exclude antialiasing and the photo.
+        for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+          const i = (y * w + x) * 4;
+          if (Math.min(pixels[i], pixels[i + 1], pixels[i + 2]) <= 180) continue;
+          left = Math.min(left, x);
+          right = Math.min(right, w - x - 1);
+          top = Math.min(top, y);
+          bottom = Math.min(bottom, h - y - 1);
+        }
+        if (left === w) throw new Error('No visible caption glyphs');
+        return { text: el.textContent, along: (top + bottom) / 2, across: (left + right) / 2 };
+      }, shot.toString('base64'));
+      assert.ok(Math.abs(along - across) <= 3, `${text}: end margins ${along}px, side margins ${across}px`);
     }
   });
   await test('compact action slots retain the whole target when rows wrap and tokens change', async () => {

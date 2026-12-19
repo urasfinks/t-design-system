@@ -9,10 +9,23 @@
   mask-image: var(--#{$scope}-mask, linear-gradient(var(--mask-opaque), var(--mask-opaque)));
 }
 
+// A frame has two edges. Keep the image inside the inner curve while the
+// shared mask clips the outer edge of the complete control.
+@mixin framed-image($radius, $width) {
+  border-width: $width;
+  @include corners.apply($radius);
+  @include clip;
+  > img {
+    border-radius: max(0px, calc(#{$radius} - #{$width}));
+    corner-shape: inherit;
+  }
+}
+
 // A text-sized surface protects a media label even over an opaque white image.
 // Position, margin and font size remain with the component's geometry owner.
 @mixin caption {
-  padding: var(--space-1) var(--space-2);
+  padding-block: var(--space-1);
+  padding-inline: var(--space-2);
   @include corners.apply(var(--radius-sm));
   background: var(--overlay-bg);
   color: var(--overlay-text);

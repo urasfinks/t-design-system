@@ -55,6 +55,37 @@ try {
       },{base64:shot.toString('base64'),scale,bounds});
       assert.equal(result,0,`${name}, width ${width}, DPR ${scale}: bright corner fringe`);
     }
+    // A square image clipped only to the outer button erases the curved border.
+    // Follow every diagonal from the page into the white image through the accent.
+    for (const theme of ['light', 'dark', 'ios-dark']) {
+      await page.setContent(`<!doctype html><html data-theme="${theme}"><style>${css}</style>
+        <div class="tg-carousel__thumbs"><button aria-current="true"><img src="data:image/svg+xml,${encodeURIComponent(svg)}"></button></div>`);
+      const thumb = page.locator('button');
+      await thumb.locator('img').evaluate(img => img.decode());
+      const base64 = (await thumb.screenshot()).toString('base64');
+      const coverage = await page.evaluate(async data => {
+        const image = new Image();
+        image.src = 'data:image/png;base64,' + data;
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        const n = canvas.width = canvas.height = image.width;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(image, 0, 0);
+        const pixel = (x, y) => ctx.getImageData(x, y, 1, 1).data;
+        const accent = pixel(Math.floor(n / 2), 0);
+        return [0, 1, 2, 3].map(corner => {
+          let matches = 0;
+          // Sample adjacent diagonals too, since antialiasing can split
+          // the stroke between neighboring pixels at DPR 1.
+          for (let y = 1; y < n / 2; y++) for (let x = y - 1; x <= y + 1; x++) {
+            const rgb = pixel(corner & 1 ? n - 1 - x : x, corner & 2 ? n - 1 - y : y);
+            if (rgb.every((v, i) => Math.abs(v - accent[i]) < 45)) matches++;
+          }
+          return matches;
+        });
+      }, base64);
+      assert.ok(coverage.every(count => count >= 2 * scale), `${theme} DPR ${scale}: broken thumbnail corners ${coverage}`);
+    }
     await page.close();
   }
   const focusPage = await browser.newPage({viewport:{width:800,height:300}, reducedMotion:'reduce'});

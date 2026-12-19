@@ -59,6 +59,13 @@ The signature is the system itself: live components, clear examples, readable co
   text, without a red outline. Descriptions retain a clear recovery step.
   The material demo has a flat neutral backdrop; no decorative blue gradient.
 
+## Optical spacing for short labels
+
+Judge compact captions by the space between the visible letters and the surface.
+Line height adds space across the line. Allow more padding along the text when
+needed, especially for vertical labels. Use the family's spacing tokens and
+verify both orientations against the [component standard](docs/component-standard.md#оптическое-выравнивание-подписей).
+
 ## Outline semantics for small elements
 
 On small elements an outline means “you can act on this”. Panels — cards,

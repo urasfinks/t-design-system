@@ -1,8 +1,8 @@
 {
-  "sourceCommit": "bb37f07+2026-12-19-audit",
-  "description": "Reviewed TDS styles after the 2026-12-19 audit. Includes continuous corners, panel edges, sharp progress stripes, compact labels and responsive fields and wrapping button labels. The original catalog HTML is retained for stable comparisons.",
+  "sourceCommit": "ee09658+gallery",
+  "description": "Reviewed TDS styles after the 2026-12-19 audit. Includes continuous corners, panel edges, sharp progress stripes, compact labels and responsive fields and wrapping button labels, continuous thumbnail borders and optically balanced vertical captions. The original catalog HTML is retained for stable comparisons.",
   "files": {
-    "t-design-system.css": "69eb0fe9f2bcd91e9e7315c5dec69ce14242667f84626e00c4d5ff42c4abaec7",
+    "t-design-system.css": "5c4f421cffd4b325a34bedba54104dd405b763975b1d53901e7cc4916a847dd9",
     "catalog.css": "56e3194b19d746d3d6dd514afdfc4a8079ba37bc49387870fc0818c124f95c8a",
     "index.html": "48b48910dc72de13dc24e1574dc96403027acd439a018b168563b5ddae99a3fa"
   }
