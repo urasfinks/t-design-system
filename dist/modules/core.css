@@ -171,7 +171,8 @@
     --surface-bg: var(--section-color);
     --floating-bg: var(--section-color);
     --floating-color: var(--text-color);
-    --floating-border: 2px solid transparent;
+    --floating-gap: 2px;
+    --floating-border: var(--floating-gap) solid transparent;
     --floating-shadow: inset 0 0 0 var(--border-width) var(--border-color),
       var(--shadow-control), 0 .25rem .75rem var(--overlay-shadow-color);
     --ring-bg: var(--background-main);

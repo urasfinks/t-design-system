@@ -156,11 +156,17 @@
     align-items: center;
     gap: var(--space-3);
     min-block-size: var(--control-h);
-    padding-inline: var(--space-4) var(--space-2);
+    padding-inline: var(--space-4);
     border: var(--floating-border);
     border-radius: var(--radius-pill);
     corner-shape: round;
     background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media not (forced-colors: active) {
+    .tg-fab-menu__item {
+      -webkit-backdrop-filter: blur(var(--floating-gap));
+      backdrop-filter: blur(var(--floating-gap));
+    }
   }
   @media (forced-colors: active) {
     .tg-fab-menu__item {

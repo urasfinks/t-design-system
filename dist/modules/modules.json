@@ -5,7 +5,7 @@
       "name": "core",
       "file": "modules/core.css",
       "dependencies": [],
-      "bytes": 22166
+      "bytes": 22207
     },
     {
       "name": "icons",
@@ -29,7 +29,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 6391
+      "bytes": 6563
     },
     {
       "name": "forms",
@@ -78,7 +78,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 12901
+      "bytes": 13253
     },
     {
       "name": "effects",
@@ -102,7 +102,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 15822
+      "bytes": 16007
     },
     {
       "name": "bottom-panel",
@@ -110,7 +110,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 3826
+      "bytes": 4265
     },
     {
       "name": "patterns",
@@ -135,7 +135,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 14301
+      "bytes": 14654
     },
     {
       "name": "content",
@@ -159,7 +159,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 32415
+      "bytes": 32779
     },
     {
       "name": "carousel",
@@ -175,7 +175,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 11340
+      "bytes": 11523
     },
     {
       "name": "calendar",
@@ -191,7 +191,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 7890
+      "bytes": 8072
     },
     {
       "name": "editor",
@@ -199,7 +199,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 5773
+      "bytes": 5958
     },
     {
       "name": "actions",
@@ -207,7 +207,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 5978
+      "bytes": 6145
     },
     {
       "name": "media",

@@ -45,6 +45,18 @@ try {
   await fab.click();
   check('B12 the menu opens with labelled items and focus moves in', await fab.getAttribute('aria-expanded') === 'true' && await page.evaluate(() => document.activeElement.classList.contains('tg-fab-menu__item')));
   for (const item of await page.locator('.tg-fab-menu__item').all()) check(`B12 item "${(await item.textContent()).trim()}" is a full-height target`, (await item.boundingBox()).height >= controlH - .5);
+  const inset = await length('var(--space-4)');
+  const margins = await page.locator('.tg-fab-menu__item').evaluateAll(items => items.map(item => {
+    const label = document.createRange();
+    label.selectNodeContents(item.firstChild);
+    const box = item.getBoundingClientRect();
+    const icon = item.querySelector('.tg-icon').getBoundingClientRect();
+    const style = getComputedStyle(item);
+    return [label.getBoundingClientRect().left - box.left - parseFloat(style.borderLeftWidth),
+      box.right - icon.right - parseFloat(style.borderRightWidth)];
+  }));
+  check('B12 text and trailing icons keep equal edge insets', margins.length > 0 &&
+    margins.flat().every(value => Math.abs(value - inset) <= 1), JSON.stringify(margins));
   await page.keyboard.press('Escape');
   check('B12 Escape closes and returns focus', await fab.getAttribute('aria-expanded') === 'false' && await page.evaluate(() => document.activeElement.id === 'demo-fab'));
 

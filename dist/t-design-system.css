@@ -172,7 +172,8 @@
     --surface-bg: var(--section-color);
     --floating-bg: var(--section-color);
     --floating-color: var(--text-color);
-    --floating-border: 2px solid transparent;
+    --floating-gap: 2px;
+    --floating-border: var(--floating-gap) solid transparent;
     --floating-shadow: inset 0 0 0 var(--border-width) var(--border-color),
       var(--shadow-control), 0 .25rem .75rem var(--overlay-shadow-color);
     --ring-bg: var(--background-main);
@@ -643,6 +644,12 @@
     border-radius: var(--radius-control);
     corner-shape: var(--corner-shape);
     background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media not (forced-colors: active) {
+    .tg-menu {
+      -webkit-backdrop-filter: blur(var(--floating-gap));
+      backdrop-filter: blur(var(--floating-gap));
+    }
   }
   @media (forced-colors: active) {
     .tg-menu {
@@ -2528,6 +2535,12 @@
     corner-shape: var(--corner-shape);
     background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
   }
+  @media not (forced-colors: active) {
+    .tg-toast {
+      -webkit-backdrop-filter: blur(var(--floating-gap));
+      backdrop-filter: blur(var(--floating-gap));
+    }
+  }
   @media (forced-colors: active) {
     .tg-toast {
       background: Canvas padding-box;
@@ -2581,6 +2594,12 @@
     border-radius: var(--radius-lg);
     corner-shape: var(--corner-shape);
     background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media not (forced-colors: active) {
+    dialog.tg-modal {
+      -webkit-backdrop-filter: blur(var(--floating-gap));
+      backdrop-filter: blur(var(--floating-gap));
+    }
   }
   @media (forced-colors: active) {
     dialog.tg-modal {
@@ -3428,6 +3447,12 @@
     corner-shape: var(--corner-shape);
     background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
   }
+  @media not (forced-colors: active) {
+    .tg-toolbar--floating {
+      -webkit-backdrop-filter: blur(var(--floating-gap));
+      backdrop-filter: blur(var(--floating-gap));
+    }
+  }
   @media (forced-colors: active) {
     .tg-toolbar--floating {
       background: Canvas padding-box;
@@ -4005,6 +4030,12 @@
     corner-shape: var(--corner-shape);
     background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
   }
+  @media not (forced-colors: active) {
+    .tg-bottom-panel {
+      -webkit-backdrop-filter: blur(var(--floating-gap));
+      backdrop-filter: blur(var(--floating-gap));
+    }
+  }
   @media (forced-colors: active) {
     .tg-bottom-panel {
       background: Canvas padding-box;
@@ -4030,6 +4061,12 @@
   .tg-bottom-panel--list > .tg-list {
     background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
   }
+  @media not (forced-colors: active) {
+    .tg-bottom-panel--list > .tg-list {
+      -webkit-backdrop-filter: blur(var(--floating-gap));
+      backdrop-filter: blur(var(--floating-gap));
+    }
+  }
   @media (forced-colors: active) {
     .tg-bottom-panel--list > .tg-list {
       background: Canvas padding-box;
@@ -4042,6 +4079,8 @@
     border: 0;
     border-radius: 0;
     background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     box-shadow: none;
   }
   .tg-bottom-panel__trigger, .tg-bottom-panel__header {
@@ -4948,6 +4987,12 @@
     corner-shape: var(--corner-shape);
     background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
   }
+  @media not (forced-colors: active) {
+    .tg-tooltip {
+      -webkit-backdrop-filter: blur(var(--floating-gap));
+      backdrop-filter: blur(var(--floating-gap));
+    }
+  }
   @media (forced-colors: active) {
     .tg-tooltip {
       background: Canvas padding-box;
@@ -5208,6 +5253,12 @@
     border-radius: var(--radius-lg);
     corner-shape: var(--corner-shape);
     background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media not (forced-colors: active) {
+    .tg-hover-card {
+      -webkit-backdrop-filter: blur(var(--floating-gap));
+      backdrop-filter: blur(var(--floating-gap));
+    }
   }
   @media (forced-colors: active) {
     .tg-hover-card {
@@ -6179,6 +6230,12 @@
     corner-shape: var(--corner-shape);
     background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
   }
+  @media not (forced-colors: active) {
+    .tg-listbox {
+      -webkit-backdrop-filter: blur(var(--floating-gap));
+      backdrop-filter: blur(var(--floating-gap));
+    }
+  }
   @media (forced-colors: active) {
     .tg-listbox {
       background: Canvas padding-box;
@@ -6997,6 +7054,12 @@
     border-radius: var(--radius-lg);
     corner-shape: var(--corner-shape);
     background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media not (forced-colors: active) {
+    .tg-color-picker[popover] {
+      -webkit-backdrop-filter: blur(var(--floating-gap));
+      backdrop-filter: blur(var(--floating-gap));
+    }
   }
   @media (forced-colors: active) {
     .tg-color-picker[popover] {
@@ -8025,6 +8088,12 @@
     corner-shape: var(--corner-shape);
     background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
   }
+  @media not (forced-colors: active) {
+    .tg-nav-menu__panel {
+      -webkit-backdrop-filter: blur(var(--floating-gap));
+      backdrop-filter: blur(var(--floating-gap));
+    }
+  }
   @media (forced-colors: active) {
     .tg-nav-menu__panel {
       background: Canvas padding-box;
@@ -8674,6 +8743,12 @@
     corner-shape: var(--corner-shape);
     background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
   }
+  @media not (forced-colors: active) {
+    .tg-chart__tooltip {
+      -webkit-backdrop-filter: blur(var(--floating-gap));
+      backdrop-filter: blur(var(--floating-gap));
+    }
+  }
   @media (forced-colors: active) {
     .tg-chart__tooltip {
       background: Canvas padding-box;
@@ -8974,6 +9049,12 @@
     corner-shape: var(--corner-shape);
     background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
   }
+  @media not (forced-colors: active) {
+    .tg-selection-toolbar {
+      -webkit-backdrop-filter: blur(var(--floating-gap));
+      backdrop-filter: blur(var(--floating-gap));
+    }
+  }
   @media (forced-colors: active) {
     .tg-selection-toolbar {
       background: Canvas padding-box;
@@ -9167,11 +9248,17 @@
     align-items: center;
     gap: var(--space-3);
     min-block-size: var(--control-h);
-    padding-inline: var(--space-4) var(--space-2);
+    padding-inline: var(--space-4);
     border: var(--floating-border);
     border-radius: var(--radius-pill);
     corner-shape: round;
     background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media not (forced-colors: active) {
+    .tg-fab-menu__item {
+      -webkit-backdrop-filter: blur(var(--floating-gap));
+      backdrop-filter: blur(var(--floating-gap));
+    }
   }
   @media (forced-colors: active) {
     .tg-fab-menu__item {

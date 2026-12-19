@@ -162,6 +162,12 @@
     corner-shape: var(--corner-shape);
     background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
   }
+  @media not (forced-colors: active) {
+    .tg-selection-toolbar {
+      -webkit-backdrop-filter: blur(var(--floating-gap));
+      backdrop-filter: blur(var(--floating-gap));
+    }
+  }
   @media (forced-colors: active) {
     .tg-selection-toolbar {
       background: Canvas padding-box;

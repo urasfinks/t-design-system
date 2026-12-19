@@ -197,7 +197,8 @@
     // Canonical paint for every floating surface; never redefine in a component.
     --floating-bg: var(--section-color);
     --floating-color: var(--text-color);
-    --floating-border: 2px solid transparent;
+    --floating-gap: 2px;
+    --floating-border: var(--floating-gap) solid transparent;
     // Trace the same edge as an inline panel inside the transparent gutter.
     --floating-shadow: inset 0 0 0 var(--border-width) var(--border-color),
       var(--shadow-control), 0 .25rem .75rem var(--overlay-shadow-color);

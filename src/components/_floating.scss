@@ -12,6 +12,12 @@
   // Chromium extends the shadow one pixel inward for opaque background-color.
   // A solid image keeps the border clear without changing the color or opacity.
   background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  // Only the transparent gap reveals the filtered backdrop. The opaque
+  // padding-box, inner outline and foreground content stay sharp.
+  @media not (forced-colors: active) {
+    -webkit-backdrop-filter: blur(var(--floating-gap));
+    backdrop-filter: blur(var(--floating-gap));
+  }
   @media (forced-colors: active) {
     background: Canvas padding-box;
   }

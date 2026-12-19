@@ -16,6 +16,12 @@
     corner-shape: var(--corner-shape);
     background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
   }
+  @media not (forced-colors: active) {
+    .tg-bottom-panel {
+      -webkit-backdrop-filter: blur(var(--floating-gap));
+      backdrop-filter: blur(var(--floating-gap));
+    }
+  }
   @media (forced-colors: active) {
     .tg-bottom-panel {
       background: Canvas padding-box;
@@ -41,6 +47,12 @@
   .tg-bottom-panel--list > .tg-list {
     background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
   }
+  @media not (forced-colors: active) {
+    .tg-bottom-panel--list > .tg-list {
+      -webkit-backdrop-filter: blur(var(--floating-gap));
+      backdrop-filter: blur(var(--floating-gap));
+    }
+  }
   @media (forced-colors: active) {
     .tg-bottom-panel--list > .tg-list {
       background: Canvas padding-box;
@@ -53,6 +65,8 @@
     border: 0;
     border-radius: 0;
     background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     box-shadow: none;
   }
   .tg-bottom-panel__trigger, .tg-bottom-panel__header {

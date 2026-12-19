@@ -19,9 +19,9 @@ try {
       const selector = name.includes('>') ? '.' + name : '.' + name.split(' ').join('.');
       const edge = await page.locator(selector).first().evaluate(el => {
         const s = getComputedStyle(el);
-        return [s.borderTopWidth, s.borderTopColor, s.backgroundClip, s.boxShadow !== 'none'];
+        return [s.borderTopWidth, s.borderTopColor, s.backgroundClip, s.boxShadow !== 'none', s.backdropFilter];
       });
-      assert.deepEqual(edge, ['2px', 'rgba(0, 0, 0, 0)', 'padding-box', true], theme + ' ' + name);
+      assert.deepEqual(edge, ['2px', 'rgba(0, 0, 0, 0)', 'padding-box', true, 'blur(2px)'], theme + ' ' + name);
     }
     await page.evaluate(theme => {
       document.documentElement.dataset.theme = theme;
@@ -37,6 +37,7 @@ try {
     const fill = 'rgb(12, 34, 56)';
     const image = `linear-gradient(${fill}, ${fill})`;
     assert.deepEqual(listStyles, [image, 'rgb(240, 241, 242)', '3px', 'none'], `${theme}: visible list panel paint`);
+    assert.equal(await page.locator('.tg-bottom-panel--list').evaluate(el => getComputedStyle(el).backdropFilter), 'none');
     const triggerFill = await page.locator('.tg-bottom-panel--list .tg-bottom-panel__trigger').evaluate(el => getComputedStyle(el).backgroundColor);
     assert.equal(triggerFill, fill, `${theme}: trigger matches visible list surface`);
     for (const name of classes) {
@@ -55,14 +56,15 @@ try {
     .tg-color-picker { top: 240px; }
   </style><div class="tg-menu"></div><div class="tg-color-picker"></div>`);
   const sample = async (x, y, width) => {
-    const strip = await page.screenshot({clip: {x, y, width, height: 1}});
+    // Give the backdrop kernel neighboring rows before reading the center line.
+    const strip = await page.screenshot({clip: {x: x-20, y: y-20, width: width+40, height: 41}});
     return page.evaluate(async data => {
       const img = new Image();
       img.src = 'data:image/png;base64,' + data;
       await img.decode();
       const ctx = document.createElement('canvas').getContext('2d');
       ctx.drawImage(img, 0, 0);
-      return Array.from(ctx.getImageData(0, 0, img.width, 1).data);
+      return Array.from(ctx.getImageData(20, 20, img.width - 40, 1).data);
     }, strip.toString('base64'));
   };
   for (const theme of ['light', 'dark', 'ios-dark']) {
@@ -76,5 +78,27 @@ try {
     assert.ok(reference.every((v, i) => Math.abs(v - pixels[12 + i]) <= 1),
       `${theme}: inline and floating edges match: ${reference} / ${pixels.slice(12)}`);
   }
+  // Thin lines behind the gap should soften without changing the solid outline.
+  await page.evaluate(() => {
+    // A standalone reference distinguishes missing backdrop compositing in
+    // headless screenshots from a regression in the component.
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;left:380px;top:80px;width:100px;height:100px;backdrop-filter:blur(2px)';
+    document.body.append(probe);
+    document.body.style.background = 'repeating-linear-gradient(black 0 1px, white 1px 2px)';
+  });
+  const referenceContrast = Math.abs((await sample(430, 130, 1))[0] - (await sample(430, 131, 1))[0]);
+  const a = await sample(75, 130, 10);
+  const b = await sample(75, 131, 10);
+  const contrast = x => Math.abs(a[x * 4] - b[x * 4]);
+  assert.ok(contrast(0) > 180, 'page stays sharp outside the popup');
+  if (referenceContrast >= 80) {
+    assert.equal(browser.browserType().name(), 'webkit', 'Chromium must composite the reference blur');
+    console.warn('WebKit screenshot did not composite the standalone backdrop filter. Pixel blur unverified.');
+  }
+  for (const x of [5, 6]) assert.ok(Math.abs(contrast(x) - referenceContrast) < 20,
+    `gap pixel ${x - 5} differs from standalone backdrop: ${contrast(x)} vs ${referenceContrast}`);
+  assert.ok(contrast(7) <= 1, 'inner outline allows only gradient dithering');
+  assert.ok(contrast(8) <= 1, 'opaque fill allows only gradient dithering');
   console.log('Floating surface inheritance passes across three themes.');
 } finally { await browser.close(); }

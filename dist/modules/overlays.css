@@ -9,6 +9,12 @@
     corner-shape: var(--corner-shape);
     background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
   }
+  @media not (forced-colors: active) {
+    .tg-tooltip {
+      -webkit-backdrop-filter: blur(var(--floating-gap));
+      backdrop-filter: blur(var(--floating-gap));
+    }
+  }
   @media (forced-colors: active) {
     .tg-tooltip {
       background: Canvas padding-box;
@@ -269,6 +275,12 @@
     border-radius: var(--radius-lg);
     corner-shape: var(--corner-shape);
     background: linear-gradient(var(--floating-bg), var(--floating-bg)) padding-box;
+  }
+  @media not (forced-colors: active) {
+    .tg-hover-card {
+      -webkit-backdrop-filter: blur(var(--floating-gap));
+      backdrop-filter: blur(var(--floating-gap));
+    }
   }
   @media (forced-colors: active) {
     .tg-hover-card {
