@@ -25,6 +25,24 @@
   .tg-brand { display: inline-flex; align-items: center; gap: var(--space-3); text-decoration: none; white-space: nowrap; }
   .tg-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
   .tg-toolbar--compact { gap: var(--space-1); }
+  // Narrow toolbars reduce the track inset equally on all four sides.
+  .tg-toolbar--grouped {
+    container: tg-toolbar / inline-size;
+    gap: var(--option-gap);
+  }
+  @container tg-toolbar (width < 21rem) {
+    :where(.tg-toolbar--grouped > .tg-segmented) > .tg-segmented__item {
+      padding-inline: var(--space-2);
+    }
+  }
+  @container tg-toolbar (width < 18rem) {
+    :where(.tg-toolbar--grouped) > :is(.tg-tabs, .tg-segmented):where(:not(.tg-tabs--underline)) {
+      padding: calc(var(--space-1) / 2);
+    }
+    :where(.tg-toolbar--grouped > .tg-segmented) > .tg-segmented__item {
+      padding-inline: var(--space-1);
+    }
+  }
   // A toolbar that floats over a canvas or content: the floating-layer surface, snug padding.
   .tg-toolbar--floating {
     display: inline-flex;

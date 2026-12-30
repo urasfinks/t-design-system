@@ -222,7 +222,9 @@ macOS и гостевые страницы, которые сервер отда
 не выбирают собственный размер или жирность.
 
 Другой размер и начертание задаются явно утилитами в HTML. Класс на контейнере
-распространяется на вложенные компоненты; класс на конкретном тексте меняет его роль.
+распространяется на вложенные компоненты. Класс на конкретном тексте меняет его роль.
+У бейджей размер текста всегда наследуется от родителя. Оставляйте `.tg-badge`
+и его подпись без классов размера текста и явного `font-size`.
 
 | Размер | Токен | Диапазон при базовом размере браузера 16 px |
 | --- | --- | --- |
@@ -632,7 +634,17 @@ button-feedback требует effects. При подключении `ui.js` в
 
 - `.tg-container`: центрированный контейнер до 72rem с внутренним отступом.
 - `.tg-grid`: адаптивные колонки минимум 18rem, одна колонка на узком экране.
-- `.tg-row`, `.tg-col`, `.tg-grow`, `.tg-w-full`, `.tg-h-full`.
+- `.tg-row`, `.tg-col`, `.tg-grow`, `.tg-w-full`.
+- У `.tg-row`, `.tg-col` и `.tg-grid` [общий зазор](docs/component-standard.md#расстояния-между-колонками)
+  по обеим осям — `--layout-gap`. По умолчанию он равен `--space-3` (12 px).
+  Его можно изменить для всего экрана или одной группы вместе с её вложенными
+  контейнерами. Для прежнего зазора сетки в 16 px есть утилита `.tg-gap-4`.
+- `.tg-p-layout` задаёт поля по краям контейнера, `.tg-mt-layout` — отступ сверху
+  у отдельного блока. Обе утилиты используют `--layout-gap`. Внутри строки
+  или колонки достаточно штатного зазора между элементами.
+- `.tg-h-full` задаёт колонке минимальную высоту окна. Колонка растёт вместе с содержимым.
+- `.tg-h-viewport` задаёт высоту видимой области окна с учётом панелей браузера.
+- `.tg-h-fill` занимает 100% высоты родителя с заданной высотой. Внутри `.tg-col` блок может сжаться, оставляя место для заголовка и других элементов.
 - `.tg-gap-0` … `.tg-gap-6`, `.tg-p-0` … `.tg-p-6`, `.tg-mt-0` … `.tg-mt-6`, `.tg-mb-0` … `.tg-mb-6`.
 - `.tg-text-muted`, `.tg-text-accent`, `.tg-text-destructive`, `.tg-text-sm`, `.tg-text-center`.
 - `.tg-card-shadow`, `.tg-card-shadow-none`, `.tg-card-border-radius`, `.tg-no-border`.
@@ -642,6 +654,30 @@ button-feedback требует effects. При подключении `ui.js` в
 
 Отступы и выравнивание используют логические CSS-свойства. Переключатель учитывает
 `dir="rtl"` на предке.
+
+### Свободное место в строке и колонке
+
+Класс `.tg-grow` на среднем блоке отдаёт ему всё место, которое осталось после
+размещения соседей и отступов. В строке это ширина, в колонке — высота.
+Если таких блоков несколько, они делят свободное место поровну.
+
+```html
+<div class="tg-row tg-nowrap">
+  <aside>Меню</aside>
+  <main class="tg-grow">Содержимое</main>
+  <aside>Свойства</aside>
+</div>
+
+<div class="tg-col tg-h-viewport">
+  <header>Команды</header>
+  <div class="tg-grow tg-overflow-auto tg-scroll-region" role="region" aria-label="Список" tabindex="0">Список</div>
+  <footer>Фильтры</footer>
+</div>
+```
+
+Для прокрутки внутри среднего блока добавьте `.tg-overflow-auto`. Задайте
+колонке высоту окна через `.tg-h-viewport` или высоту родителя через `.tg-h-fill`.
+В строке `.tg-nowrap` удерживает соседние блоки на одной линии.
 
 ## Совместимость классов
 
@@ -811,7 +847,12 @@ existing palette, typography and geometry tokens; consumers do not need CSS.
 - Add `tg-comment--focus-menu` when a comment contains a native `tg-menu` popover.
   While that menu is open, the comment stays above the shared blurred page backdrop.
 - `tg-toolbar` is a wrapping row with spaced ends; `tg-toolbar--responsive` stretches
-  items on mobile. `tg-toolbar--compact` uses the smallest spacing.
+  items on mobile. `tg-toolbar--compact` uses a compact gap.
+- `tg-toolbar tg-toolbar--grouped` places command groups and a segmented control
+  on the same row. Narrow toolbars reduce padding inside the segment buttons.
+  The filled tracks of `tg-tabs` and `tg-segmented` have equal padding on all four
+  sides, using `--space-1` by default and half that below a toolbar width of 18rem.
+  Keep the default gap between segments.
   `tg-tabs--responsive` makes tabs full-width on mobile; use on `tg-tabs`.
 - `tg-source-link` composes a list link with leading/trailing icons.
 - `tg-media` wraps an image and caption; direct images fit within

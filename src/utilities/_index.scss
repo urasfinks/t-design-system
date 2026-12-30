@@ -7,8 +7,11 @@
 }
 @layer tds.utilities {
   .tg-container { inline-size: 100%; max-inline-size: 72rem; margin-inline: auto; padding-inline: var(--space-4); padding-block: var(--tg-container-padding-start, var(--space-4)) var(--tg-container-padding-end, var(--space-4)); }
-  .tg-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
-  .tg-col { display: flex; flex-direction: column; gap: var(--space-3); }
+  .tg-row, .tg-col, .tg-grid { gap: var(--layout-gap); }
+  .tg-p-layout { padding: var(--layout-gap); }
+  .tg-mt-layout { margin-block-start: var(--layout-gap); }
+  .tg-row { display: flex; flex-wrap: wrap; align-items: center; }
+  .tg-col { display: flex; flex-direction: column; }
   // Reserve layout space for a compact action's extended hit target, including
   // wrapped rows. The action keeps its own visible geometry and focus outline.
   .tg-action-slot {
@@ -19,7 +22,7 @@
   }
   .tg-scroll-region#{focus.$visible} { outline: 2px solid var(--text-link); outline-offset: -2px; }
   .tg-row-valign-top { align-items: flex-start; }
-  .tg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-4); }
+  .tg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
   // Bento: 1 column on phones, 2 from 36rem, 4 from 64rem. Tiles read --span and
   // --row-span; DOM order is the visual order (no dense packing).
   .tg-grid--bento {
@@ -41,8 +44,11 @@
   .tg-no-select :is(img, svg) { -webkit-user-drag: none; }
   .tg-no-events { pointer-events: none; }
   .tg-grow { flex: 1 1 0%; }
+  .tg-overflow-auto { overflow: auto; }
   .tg-w-full { inline-size: 100%; }
   .tg-h-full { min-block-size: 100vh; min-block-size: 100dvh; display: flex; flex-direction: column; }
+  .tg-h-viewport { block-size: 100vh; block-size: 100dvh; }
+  .tg-h-fill { block-size: 100%; min-block-size: 0; }
   .tg-text-muted { color: var(--text-secondary); }
   .tg-text { color: var(--text-color); }
   .tg-text-accent { color: var(--text-link); }

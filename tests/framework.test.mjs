@@ -15,6 +15,19 @@ test('main stylesheet declares a predictable cascade without specificity escapes
   assert.match(text, /@layer tds\.reset, tds\.tokens, tds\.themes, tds\.base, tds\.components, tds\.utilities/);
   assert.doesNotMatch(text, /!important|:host|\.cdk-|#btn-/);
 });
+test('layout containers and matching edge spacing use one layout token', async () => {
+  const text = await css();
+  assert.match(text, /--layout-gap:\s*var\(--space-3\)/);
+  assert.match(text, /\.tg-row,\s*\.tg-col,\s*\.tg-grid\s*\{\s*gap:\s*var\(--layout-gap\)/);
+  assert.match(text, /\.tg-p-layout\s*\{\s*padding:\s*var\(--layout-gap\)/);
+  assert.match(text, /\.tg-mt-layout\s*\{\s*margin-block-start:\s*var\(--layout-gap\)/);
+});
+test('height utilities distinguish minimum, viewport and parent height', async () => {
+  const text = await css();
+  assert.match(text, /\.tg-h-full\s*\{\s*min-block-size: 100vh;\s*min-block-size: 100dvh;/);
+  assert.match(text, /\.tg-h-viewport\s*\{\s*block-size: 100vh;\s*block-size: 100dvh;/);
+  assert.match(text, /\.tg-h-fill\s*\{\s*block-size: 100%;\s*min-block-size: 0;/);
+});
 test('card links render without underlines', async () => {
   assert.match(await css(), /a\.tg-card\s*\{\s*text-decoration:\s*none;/);
 });

@@ -33,6 +33,23 @@
   .tg-toolbar--compact {
     gap: var(--space-1);
   }
+  .tg-toolbar--grouped {
+    container: tg-toolbar/inline-size;
+    gap: var(--option-gap);
+  }
+  @container tg-toolbar (width < 21rem) {
+    :where(.tg-toolbar--grouped > .tg-segmented) > .tg-segmented__item {
+      padding-inline: var(--space-2);
+    }
+  }
+  @container tg-toolbar (width < 18rem) {
+    :where(.tg-toolbar--grouped) > :is(.tg-tabs, .tg-segmented):where(:not(.tg-tabs--underline)) {
+      padding: calc(var(--space-1) / 2);
+    }
+    :where(.tg-toolbar--grouped > .tg-segmented) > .tg-segmented__item {
+      padding-inline: var(--space-1);
+    }
+  }
   .tg-toolbar--floating {
     display: inline-flex;
     flex-wrap: nowrap;

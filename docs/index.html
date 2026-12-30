@@ -460,10 +460,26 @@
   <p>Размерные модификаторы компонентов удалены: кнопки, иконки и индикаторы используют базовую геометрию. Все классы размеров текста tg-text-* и начертаний tg-fw-* сохранены. В приложении используйте компоненты и утилиты TDS без собственных CSS-правил типографики и переопределений токенов. Отличия в примерах каталога заданы явно в HTML.</p>
 </section>
 
-<section id="layout" class="catalog-section" data-search-keywords="компоновка сетка строки колонки утилиты .tg-grid .tg-row .tg-col .tg-container" data-catalog-title="Компоновка" data-catalog-group="Основы">
-  <div class="section-heading"><div><h2>Сетка и компоновка</h2><p>Раскладку задают явно: сетка, строка или колонка.</p></div><code translate="no" class="class-tag">.tg-grid · .tg-row · .tg-col</code></div>
+<section id="layout" class="catalog-section" data-search-keywords="компоновка сетка строки колонки утилиты .tg-grid .tg-row .tg-col .tg-container .tg-grow .tg-h-fill .tg-h-viewport .tg-overflow-auto flex" data-catalog-title="Компоновка" data-catalog-group="Основы">
+  <div class="section-heading"><div><h2>Сетка и компоновка</h2><p>Сетка, строка и колонка используют один зазор между блоками. Его задаёт переменная <code translate="no">--layout-gap</code>.</p></div><code translate="no" class="class-tag">.tg-grid · .tg-row · .tg-col</code></div>
   <div data-catalog-example="layout:0" class="example-panel"><div class="example-body" data-ui data-example><div class="tg-grid"><div class="layout-cell">Блок 01</div><div class="layout-cell">Блок 02</div><div class="layout-cell">Блок 03</div></div></div>
   <p class="example-rule">Сетка подходит равноправным блокам, <code translate="no">.tg-row</code> переносимому ряду, <code translate="no">.tg-col</code> вертикальному потоку. Карточка не угадывает раскладку своих детей: поток выбирают классом.</p></div>
+  <div data-catalog-example="layout:1" class="example-panel"><div class="example-body" data-ui data-example>
+<div class="tg-row tg-nowrap">
+  <span class="tg-badge">Слева</span>
+  <div class="tg-card tg-grow tg-text-center">Вся свободная ширина</div>
+  <span class="tg-badge">Справа</span>
+</div>
+  </div>
+  <p class="example-rule">В строке <code translate="no" class="class-tag">.tg-row</code> средний блок с <code translate="no" class="class-tag">.tg-grow</code> занимает оставшуюся ширину. <code translate="no" class="class-tag">.tg-nowrap</code> удерживает три блока в одном ряду.</p></div>
+  <div data-catalog-example="layout:2" class="example-panel"><div class="example-body layout-column-demo" data-ui data-example>
+<div class="tg-col tg-h-fill">
+  <header>Команды</header>
+  <div class="tg-card tg-grow tg-overflow-auto tg-scroll-region" role="region" aria-label="Содержимое колонки" tabindex="0">Вся свободная высота</div>
+  <footer>Фильтры</footer>
+</div>
+  </div>
+  <p class="example-rule">Колонка <code translate="no" class="class-tag">.tg-col</code> с <code translate="no" class="class-tag">.tg-h-fill</code> занимает высоту родителя. Для высоты окна используйте <code translate="no" class="class-tag">.tg-h-viewport</code>. Средний блок с <code translate="no" class="class-tag">.tg-grow</code> заполняет место между командами и фильтрами. При переполнении <code translate="no" class="class-tag">.tg-overflow-auto</code> включает прокрутку внутри блока.</p></div>
 </section>
 </div>
 

@@ -14,7 +14,9 @@ The signature is the system itself: live components, clear examples, readable co
   tracking no tighter than −0.03 em. Components inherit font size and weight.
   Catalog examples choose typography explicitly in their markup with
   `tg-text-*` and `tg-fw-*` utilities.
-- Spacing follows the existing 4 px scale. Related controls share a 12 px gap;
+- Spacing follows the existing 4 px scale. Rows, columns and grids share one
+  gap (`--layout-gap`, normally 12 px) across both axes and nested layouts.
+  Related controls share a 12 px gap;
   panels use 24 px padding; sections get 64 px separation on desktop.
 - Cards use 16 px corners. Buttons and fields share 12 px corners; inset controls
   use 8 px. Pills are reserved for chips, badges and switches.

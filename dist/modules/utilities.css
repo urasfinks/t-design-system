@@ -12,16 +12,23 @@
     padding-inline: var(--space-4);
     padding-block: var(--tg-container-padding-start, var(--space-4)) var(--tg-container-padding-end, var(--space-4));
   }
+  .tg-row, .tg-col, .tg-grid {
+    gap: var(--layout-gap);
+  }
+  .tg-p-layout {
+    padding: var(--layout-gap);
+  }
+  .tg-mt-layout {
+    margin-block-start: var(--layout-gap);
+  }
   .tg-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-3);
   }
   .tg-col {
     display: flex;
     flex-direction: column;
-    gap: var(--space-3);
   }
   .tg-action-slot {
     display: inline-grid;
@@ -39,7 +46,6 @@
   .tg-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-    gap: var(--space-4);
   }
   .tg-grid--bento {
     grid-template-columns: minmax(0, 1fr);
@@ -87,6 +93,9 @@
   .tg-grow {
     flex: 1 1 0%;
   }
+  .tg-overflow-auto {
+    overflow: auto;
+  }
   .tg-w-full {
     inline-size: 100%;
   }
@@ -95,6 +104,14 @@
     min-block-size: 100dvh;
     display: flex;
     flex-direction: column;
+  }
+  .tg-h-viewport {
+    block-size: 100vh;
+    block-size: 100dvh;
+  }
+  .tg-h-fill {
+    block-size: 100%;
+    min-block-size: 0;
   }
   .tg-text-muted {
     color: var(--text-secondary);

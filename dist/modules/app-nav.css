@@ -1,5 +1,8 @@
 
 @layer tds.components {
+  :where(.tg-sidebar) {
+    padding: var(--space-3);
+  }
   .tg-sidebar {
     --sidebar-width: 17rem;
     position: relative;
@@ -9,7 +12,6 @@
     inline-size: var(--sidebar-width);
     max-inline-size: 100%;
     min-block-size: 0;
-    padding: var(--space-3);
     border-inline-end: 1px solid var(--border-subtle-color);
     background: var(--background-panel);
     --ring-bg: var(--background-panel);

@@ -3,6 +3,7 @@
 @layer tds.tokens {
   :root {
     --layout-reading-width: 48rem;
+    --layout-gap: var(--space-3);
     --composer-reserved-size: 10rem;
     --composer-input-max-size: calc(var(--space-16) * 2);
     --media-max-size: 55dvh;
