@@ -13,19 +13,20 @@
 
 // Text choices share the label inset. Keep tightly packed navigation rows
 // compact on phones so that an extra choice does not force scrolling.
-@mixin choice-inset($compact: false) {
+$compact-width: 36rem;
+@mixin choice-inset($compact: false, $compact-at: $compact-width) {
   padding-inline: var(--space-4);
   @if $compact {
-    @media (max-width: 36rem) { padding-inline: var(--space-3); }
+    @media (max-width: $compact-at) { padding-inline: var(--space-3); }
   }
 }
 
 // A segment at rest: quiet text on the trough.
-@mixin segment($compact: false) {
+@mixin segment($compact: false, $compact-at: $compact-width) {
   min-inline-size: var(--control-h);
   min-block-size: var(--control-h);
   padding-block: var(--space-2);
-  @include choice-inset($compact);
+  @include choice-inset($compact, $compact-at);
   border: 0;
   @include corners.apply(var(--radius-inset));
   background: var(--control-idle-bg);

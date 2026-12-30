@@ -331,7 +331,7 @@
       &:where(:not(:has(input:disabled))):hover { border-color: var(--panel-hover-border-color); }
     }
     &:has(input:checked) { @include selected.ring; }
-    &:has(input#{focus.$visible}) { outline: 2px solid var(--text-link); outline-offset: 3px; }
+    &#{focus.$choice-within} { outline: 2px solid var(--text-link); outline-offset: 3px; }
     &:has(input:disabled) { opacity: var(--disabled-opacity); cursor: not-allowed; }
     > :not(.tg-choice-card__indicator) { grid-column: 1; }
   }

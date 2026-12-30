@@ -3,7 +3,7 @@
   .tg-tabs {
     display: flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: var(--space-1);
     max-inline-size: 100%;
     padding: var(--space-1);
     border: var(--border);
@@ -12,6 +12,11 @@
     background: var(--secondary-bg-color);
     overflow-x: auto;
     scrollbar-width: thin;
+  }
+  @media (width > 700px) {
+    .tg-tabs {
+      gap: var(--space-2);
+    }
   }
   .tg-tab {
     display: inline-flex;
@@ -23,6 +28,13 @@
     min-block-size: var(--control-h);
     padding-block: var(--space-2);
     padding-inline: var(--space-4);
+  }
+  @media (max-width: 700px) {
+    .tg-tab {
+      padding-inline: var(--space-3);
+    }
+  }
+  .tg-tab {
     border: 0;
     border-radius: var(--radius-inset);
     corner-shape: var(--corner-shape);
@@ -117,7 +129,7 @@
       color: var(--text-color);
     }
   }
-  .tg-segmented__item:focus-visible:not(:where([data-tg-suppress-focus-ring] *)), .tg-segmented__item:has(> input:focus-visible:not(:where([data-tg-suppress-focus-ring] *))) {
+  .tg-segmented__item:focus-visible:not(:where([data-tg-suppress-focus-ring] *)), .tg-segmented__item:focus-within:where(:has(input[type=radio], input:focus-visible)):not(:where([data-tg-suppress-focus-ring] *)) {
     outline: 2px solid var(--text-link);
     outline-offset: -3px;
   }
@@ -193,18 +205,24 @@
     }
   }
   .tg-tabs--underline {
-    gap: var(--space-5);
     padding: 0;
     border: 0;
     border-block-end: var(--border);
     border-radius: 0;
     background: transparent;
   }
+  @media (width > 700px) {
+    .tg-tabs--underline {
+      gap: var(--space-5);
+    }
+    .tg-tabs--underline > .tg-tab {
+      padding-inline: 0;
+    }
+  }
   .tg-tabs--underline > .tg-tab {
     --control-hover-bg: transparent;
     --control-hover-filter: none;
     flex: 0 0 auto;
-    padding-inline: 0;
     border-radius: 0;
     box-shadow: inset 0 -2px 0 transparent;
   }

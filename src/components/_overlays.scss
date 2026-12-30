@@ -146,6 +146,7 @@
     background: var(--background-muted);
     color: var(--text-color);
 
+    &--bordered { border-block: var(--border); }
     &--accent { background: var(--accent-soft); }
     &--sticky { position: sticky; inset-block-start: 0; z-index: calc(var(--z-sticky) + 1); }
   }

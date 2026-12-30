@@ -18,9 +18,10 @@ test('main stylesheet declares a predictable cascade without specificity escapes
 test('layout containers and matching edge spacing use one layout token', async () => {
   const text = await css();
   assert.match(text, /--layout-gap:\s*var\(--space-3\)/);
-  assert.match(text, /\.tg-row,\s*\.tg-col,\s*\.tg-grid\s*\{\s*gap:\s*var\(--layout-gap\)/);
+  assert.match(text, /\.tg-row,\s*\.tg-col,\s*\.tg-grid,\s*\.tg-gap-layout\s*\{\s*gap:\s*var\(--layout-gap\)/);
   assert.match(text, /\.tg-p-layout\s*\{\s*padding:\s*var\(--layout-gap\)/);
   assert.match(text, /\.tg-mt-layout\s*\{\s*margin-block-start:\s*var\(--layout-gap\)/);
+  assert.match(text, /\.tg-mb-layout\s*\{\s*margin-block-end:\s*var\(--layout-gap\)/);
 });
 test('catalog layouts do not pin the default gap with a spacing utility', async () => {
   const violations = [];
@@ -28,8 +29,9 @@ test('catalog layouts do not pin the default gap with a spacing utility', async 
     const html = await readFile('docs/' + file, 'utf8');
     for (const match of html.matchAll(/\bclass\s*=\s*(["'])(.*?)\1/gs)) {
       const classes = match[2].split(/\s+/);
-      if (classes.some(name => ['tg-row', 'tg-col', 'tg-grid'].includes(name)) &&
-          classes.some(name => ['tg-gap-3', 'tg-gap-space-3'].includes(name))) {
+      if ((classes.some(name => ['tg-row', 'tg-col', 'tg-grid'].includes(name)) &&
+          classes.some(name => ['tg-gap-3', 'tg-gap-space-3'].includes(name))) ||
+          (classes.includes('tg-gap-layout') && classes.some(name => /^tg-gap-(?:space-)?\d+$/.test(name)))) {
         violations.push(`${file}:${html.slice(0, match.index).split('\n').length} ${match[2]}`);
       }
     }

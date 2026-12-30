@@ -230,6 +230,9 @@
     background: var(--background-muted);
     color: var(--text-color);
   }
+  .tg-banner--bordered {
+    border-block: var(--border);
+  }
   .tg-banner--accent {
     background: var(--accent-soft);
   }

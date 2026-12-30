@@ -591,7 +591,7 @@
     border-color: var(--accent-main);
     box-shadow: 0 0 0 1px var(--accent-main);
   }
-  .tg-choice-card:has(input:focus-visible:not(:where([data-tg-suppress-focus-ring] *))) {
+  .tg-choice-card:focus-within:where(:has(input[type=radio], input:focus-visible)):not(:where([data-tg-suppress-focus-ring] *)) {
     outline: 2px solid var(--text-link);
     outline-offset: 3px;
   }

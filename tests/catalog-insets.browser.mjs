@@ -39,27 +39,48 @@ try {
       const step = await length('var(--layout-gap)');
       const result = await page.evaluate(step => {
         const root = document.documentElement;
-        const layouts = [...document.querySelectorAll('.tg-row, .tg-col, .tg-grid')];
-        // Other steps are intentional, e.g. compact options and widely spaced demos.
-        const standard = layouts.filter(el => {
-          const { rowGap, columnGap } = getComputedStyle(el);
-          return rowGap === step + 'px' || columnGap === step + 'px';
-        });
-        const next = (step + 5) + 'px';
-        root.style.setProperty('--layout-gap', next);
+        const layouts = [...document.querySelectorAll('.tg-row, .tg-col, .tg-grid, .tg-gap-layout')];
+        const edges = document.querySelectorAll('.tg-p-layout, .tg-mt-layout, .tg-mb-layout');
         const errors = [];
-        for (const el of standard) {
-          const { rowGap, columnGap } = getComputedStyle(el);
-          if (rowGap !== next || columnGap !== next) {
-            const owner = el.closest('[data-catalog-example], [id]');
-            errors.push({ owner: owner?.dataset.catalogExample || owner?.id, classes: el.className, rowGap, columnGap, next });
+        // Choose the expected role from the markup, never from the observed gap.
+        // An explicit spacing step must follow its own token when the scale changes.
+        const probe = document.createElement('div');
+        document.body.append(probe);
+        for (const gap of [step, step + 7]) {
+          if (gap !== step) {
+            root.style.setProperty('--layout-gap', gap + 'px');
+            for (let i = 1; i <= 6; i++) root.style.setProperty('--space-' + i, (i * 4 + 1) + 'px');
+          }
+          const steps = ['0px'];
+          for (let i = 1; i <= 6; i++) {
+            probe.style.gap = 'var(--space-' + i + ')';
+            steps.push(getComputedStyle(probe).rowGap);
+          }
+          for (const el of layouts) {
+            const explicit = el.className.match(/\btg-gap-(?:space-)?([0-6])\b/);
+            const expected = explicit ? steps[explicit[1]] : gap + 'px';
+            const { rowGap, columnGap } = getComputedStyle(el);
+            if (rowGap !== expected || columnGap !== expected) {
+              const owner = el.closest('[data-catalog-example], [id]');
+              errors.push({ owner: owner?.dataset.catalogExample || owner?.id, classes: el.className, rowGap, columnGap, expected });
+            }
+          }
+          for (const el of edges) {
+            const css = getComputedStyle(el);
+            for (const [name, property] of [['tg-p-layout', 'padding'], ['tg-mt-layout', 'marginBlockStart'], ['tg-mb-layout', 'marginBlockEnd']]) {
+              if (el.classList.contains(name) && css[property] !== gap + 'px') {
+                errors.push({ classes: el.className, property, actual: css[property], expected: gap + 'px' });
+              }
+            }
           }
         }
+        probe.remove();
         root.style.removeProperty('--layout-gap');
-        return { count: standard.length, errors };
+        for (let i = 1; i <= 6; i++) root.style.removeProperty('--space-' + i);
+        return { count: layouts.length, edges: edges.length, errors };
       }, step);
       assert.ok(result.count > 0, file);
-      console.log(file, width, result.count, 'layouts checked,', result.errors.length, 'incorrect gaps');
+      console.log(file, width, result.count, 'layouts,', result.edges, 'edge utilities,', result.errors.length, 'errors');
       violations.push(...result.errors.map(error => ({ file, width, ...error })));
     }
   }

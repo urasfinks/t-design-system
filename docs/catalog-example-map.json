@@ -15,6 +15,16 @@
     "destination": "layout"
   },
   {
+    "source": "layout",
+    "index": 1,
+    "destination": "layout"
+  },
+  {
+    "source": "layout",
+    "index": 2,
+    "destination": "layout"
+  },
+  {
     "source": "buttons",
     "index": 16,
     "destination": "text-links"

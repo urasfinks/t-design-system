@@ -1,9 +1,9 @@
 {
-  "sourceCommit": "f9b48a5+badge-text-sm",
-  "description": "Reviewed TDS styles with small badge text, shared layout spacing and minimum targets for tabs and segments. The original catalog HTML is retained for stable comparisons.",
+  "sourceCommit": "d61a53f+tds-spacing",
+  "description": "Reviewed shared TDS spacing, responsive tabs, minimum button targets and native radio focus. The original catalog HTML is retained for stable comparisons.",
   "files": {
-    "t-design-system.css": "c00e404706bdbc2a10e5d7697ec4dfd41f2939f0b608d488d26d04c2c2abbe35",
-    "catalog.css": "3831f576a5739493c2d6b784734e16d44ebeaed93c45da7a40bbc1ea2a375e0d",
+    "t-design-system.css": "d244494a5275dd513f42ec323692c68d71a44b94fedde0667db820011f585084",
+    "catalog.css": "606074248f4a03b8cca535fbb1fdc4dc6b44cd9d84955ba28235a31f07c4a0af",
     "index.html": "48b48910dc72de13dc24e1574dc96403027acd439a018b168563b5ddae99a3fa"
   }
 }

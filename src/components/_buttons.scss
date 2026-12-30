@@ -106,7 +106,6 @@
       flex: 0 0 auto;
       &:focus-visible { z-index: 1; }
     }
-    > .tg-btn { white-space: nowrap; }
     > :is(.tg-select, .tg-input) { flex: 1 1 auto; inline-size: auto; min-inline-size: 0; }
     > :not(:first-child) { border-start-start-radius: 0; border-end-start-radius: 0; }
     > :not(:last-child) { border-start-end-radius: 0; border-end-end-radius: 0; }
@@ -130,11 +129,14 @@
       background: var(--on-fill-detail-color);
     }
   }
+  .tg-btn-group--attached > .tg-btn { white-space: nowrap; }
   .tg-split-btn {
-    > .tg-split-btn__main { min-inline-size: 0; }
+    max-inline-size: 100%;
+    // The label may wrap, but both actions keep the shared button minimum.
+    > .tg-split-btn__main { flex-shrink: 1; }
     > .tg-split-btn__menu {
+      block-size: auto;
       inline-size: auto;
-      min-inline-size: var(--control-h);
       padding-inline: var(--space-3);
     }
   }

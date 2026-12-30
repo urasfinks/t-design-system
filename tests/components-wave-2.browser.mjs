@@ -152,7 +152,8 @@ try {
   await team.focus();
   await page.keyboard.press('ArrowRight');
   check('F14 arrow keys move the radio choice', await page.locator(`${ex('F14')} input[value="company"]`).isChecked());
-  check('F14 keyboard focus outlines the whole card', await css(`${ex('F14')} .tg-choice-card:has(input:focus-visible)`, 'outline-style') === 'solid');
+  check('F14 keyboard focus outlines the whole card', await page.locator(`${ex('F14')} input[value="company"]`).evaluate(input =>
+    input === document.activeElement && getComputedStyle(input.closest('.tg-choice-card')).outlineStyle === 'solid'));
   check('F14 the description is linked to the input', await page.locator(`${ex('F14')} input[value="team"]`).getAttribute('aria-describedby') === 'demo-plan-team-d');
   await contrast(`${ex('F14')} #demo-plan-team-d`, 'F14 description');
   await page.setViewportSize({ width: 320, height: 800 });

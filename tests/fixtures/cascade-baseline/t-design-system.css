@@ -36,7 +36,7 @@
     --radius-pill: 9999px;
     --radius-control: var(--radius);
     --radius-inset: calc(var(--radius-control) - var(--space-1));
-    --control-h: clamp(2.75rem, 2.6rem + .8vw, 3rem);
+    --control-h: max(44px, clamp(2.75rem, 2.6rem + .8vw, 3rem));
     --choice-size: 1.5rem;
     --switch-h: calc(var(--choice-size) + .125rem);
     --chip-h: clamp(2rem, 1.9rem + .5vw, 2.25rem);
@@ -355,7 +355,8 @@
   :where(dialog, [tabindex="-1"]:not(:any-link, button, input, select, textarea, summary, iframe, audio, video, [role], [contenteditable])):focus {
     outline: none;
   }
-  :where(.tg-btn, .tg-icon-btn, .tg-tab, .tg-tabbar__item, .tg-switch, .tg-chip, .tg-avatar, .tg-check, .tg-radio, .tg-link, .tg-dot,
+  :where(.tg-radio):focus:not(:where([data-tg-suppress-focus-ring] *)),
+  :where(.tg-btn, .tg-icon-btn, .tg-tab, .tg-tabbar__item, .tg-switch, .tg-chip, .tg-avatar, .tg-check, .tg-link, .tg-dot,
   .tg-pager__link, .tg-site-nav__link, .tg-table__sort):focus-visible:not(:where([data-tg-suppress-focus-ring] *)) {
     outline: 2px solid var(--text-link);
     outline-offset: 3px;
@@ -567,9 +568,6 @@
   :is(.tg-btn-group--attached, .tg-split-btn) > :is(.tg-btn, .tg-icon-btn, .tg-select, .tg-input):focus-visible {
     z-index: 1;
   }
-  :is(.tg-btn-group--attached, .tg-split-btn) > .tg-btn {
-    white-space: nowrap;
-  }
   :is(.tg-btn-group--attached, .tg-split-btn) > :is(.tg-select, .tg-input) {
     flex: 1 1 auto;
     inline-size: auto;
@@ -597,12 +595,18 @@
     inline-size: 1px;
     background: var(--on-fill-detail-color);
   }
+  .tg-btn-group--attached > .tg-btn {
+    white-space: nowrap;
+  }
+  .tg-split-btn {
+    max-inline-size: 100%;
+  }
   .tg-split-btn > .tg-split-btn__main {
-    min-inline-size: 0;
+    flex-shrink: 1;
   }
   .tg-split-btn > .tg-split-btn__menu {
+    block-size: auto;
     inline-size: auto;
-    min-inline-size: var(--control-h);
     padding-inline: var(--space-3);
   }
   @media (max-width: 22.5rem) {
@@ -1302,6 +1306,7 @@
     font-family: var(--font-family-mono);
     text-overflow: ellipsis;
     white-space: nowrap;
+    -webkit-user-select: all;
     user-select: all;
     background: none;
   }
@@ -1794,7 +1799,7 @@
   .tg-tabs {
     display: flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: var(--space-1);
     max-inline-size: 100%;
     padding: var(--space-1);
     border: var(--border);
@@ -1803,6 +1808,11 @@
     background: var(--secondary-bg-color);
     overflow-x: auto;
     scrollbar-width: thin;
+  }
+  @media (width > 700px) {
+    .tg-tabs {
+      gap: var(--space-2);
+    }
   }
   .tg-tab {
     display: inline-flex;
@@ -1814,6 +1824,13 @@
     min-block-size: var(--control-h);
     padding-block: var(--space-2);
     padding-inline: var(--space-4);
+  }
+  @media (max-width: 700px) {
+    .tg-tab {
+      padding-inline: var(--space-3);
+    }
+  }
+  .tg-tab {
     border: 0;
     border-radius: var(--radius-inset);
     corner-shape: var(--corner-shape);
@@ -1908,7 +1925,7 @@
       color: var(--text-color);
     }
   }
-  .tg-segmented__item:focus-visible:not(:where([data-tg-suppress-focus-ring] *)), .tg-segmented__item:has(> input:focus-visible:not(:where([data-tg-suppress-focus-ring] *))) {
+  .tg-segmented__item:focus-visible:not(:where([data-tg-suppress-focus-ring] *)), .tg-segmented__item:focus-within:where(:has(input[type=radio], input:focus-visible)):not(:where([data-tg-suppress-focus-ring] *)) {
     outline: 2px solid var(--text-link);
     outline-offset: -3px;
   }
@@ -1984,18 +2001,24 @@
     }
   }
   .tg-tabs--underline {
-    gap: var(--space-5);
     padding: 0;
     border: 0;
     border-block-end: var(--border);
     border-radius: 0;
     background: transparent;
   }
+  @media (width > 700px) {
+    .tg-tabs--underline {
+      gap: var(--space-5);
+    }
+    .tg-tabs--underline > .tg-tab {
+      padding-inline: 0;
+    }
+  }
   .tg-tabs--underline > .tg-tab {
     --control-hover-bg: transparent;
     --control-hover-filter: none;
     flex: 0 0 auto;
-    padding-inline: 0;
     border-radius: 0;
     box-shadow: inset 0 -2px 0 transparent;
   }
@@ -3178,7 +3201,7 @@
     padding-inline: var(--space-4);
     padding-block: var(--tg-container-padding-start, var(--space-4)) var(--tg-container-padding-end, var(--space-4));
   }
-  .tg-row, .tg-col, .tg-grid {
+  .tg-row, .tg-col, .tg-grid, .tg-gap-layout {
     gap: var(--layout-gap);
   }
   .tg-p-layout {
@@ -3186,6 +3209,9 @@
   }
   .tg-mt-layout {
     margin-block-start: var(--layout-gap);
+  }
+  .tg-mb-layout {
+    margin-block-end: var(--layout-gap);
   }
   .tg-row {
     display: flex;
@@ -3208,6 +3234,12 @@
   }
   .tg-row-valign-top {
     align-items: flex-start;
+  }
+  .tg-row-valign-bottom {
+    align-items: flex-end;
+  }
+  .tg-self-start {
+    align-self: flex-start;
   }
   .tg-grid {
     display: grid;
@@ -5267,6 +5299,9 @@
     background: var(--background-muted);
     color: var(--text-color);
   }
+  .tg-banner--bordered {
+    border-block: var(--border);
+  }
   .tg-banner--accent {
     background: var(--accent-soft);
   }
@@ -6809,7 +6844,7 @@
     border-color: var(--accent-main);
     box-shadow: 0 0 0 1px var(--accent-main);
   }
-  .tg-choice-card:has(input:focus-visible:not(:where([data-tg-suppress-focus-ring] *))) {
+  .tg-choice-card:focus-within:where(:has(input[type=radio], input:focus-visible)):not(:where([data-tg-suppress-focus-ring] *)) {
     outline: 2px solid var(--text-link);
     outline-offset: 3px;
   }

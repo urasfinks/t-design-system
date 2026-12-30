@@ -57,7 +57,12 @@ try {
         </dialog>
         <dialog id="nested-child" class="tg-modal">
           <button class="tg-icon-btn" id="nested-close" onclick="document.querySelector('#nested-child').close()">Закрыть раздел</button>
-        </dialog>`);
+        </dialog>
+        <input class="tg-radio" name="plan" type="radio" id="a"><input class="tg-radio" name="plan" type="radio" id="b">
+        <div class="tg-segmented">
+          <label class="tg-segmented__item"><input type="radio" name="view" id="c">Список</label>
+          <label class="tg-segmented__item" id="tile"><input type="radio" name="view" id="d">Плитки</label>
+        </div>`);
       const ui = await readFile(new URL('../dist/ui.js', import.meta.url), 'utf8');
       const effects = await readFile(new URL('../dist/effects.js', import.meta.url), 'utf8');
       await page.evaluate(async ({ ui, effects }) => {
@@ -110,6 +115,14 @@ try {
         assert.equal(await outline('#nested-parent'), 'none', `${theme}: no ring on the restored parent`);
         assert.equal(await outline('#nested-open'), 'none', `${theme}: no ring on the pointer-focused opener`);
         await page.evaluate(() => document.querySelector('#nested-parent').close());
+        for (const [first, next, target] of [['#a', '#b', '#b'], ['#c', '#d', '#tile']]) {
+          await page.locator(first).focus();
+          await page.keyboard.press('ArrowRight');
+          assert.ok(await page.locator(next).evaluate(el => el.checked && el === document.activeElement));
+          assert.equal(await outline(target), 'solid', `${theme}: arrow navigation outlines ${target}`);
+          if (hasTouch) await page.locator(next).tap(); else await page.locator(next).click();
+          assert.equal(await outline(target), 'none', `${theme}: pointer activation clears the ring`);
+        }
       }
     } finally { await page.close(); }
   }

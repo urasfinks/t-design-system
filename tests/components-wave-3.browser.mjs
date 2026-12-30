@@ -5,7 +5,7 @@
 import { openCatalog } from './helpers/catalog-page.mjs';
 import { measureContrast } from './helpers/contrast.mjs';
 
-const { page, check, css, px, box, length, theme, rtl, close } = await openCatalog({ port: 4203 });
+const { page, engine, check, css, px, box, length, theme, rtl, close } = await openCatalog({ port: 4203 });
 const ex = id => `.example-body[data-spec~="${id}"]`;
 const contrast = async (selector, label) => {
   for (const name of ['light', 'dark', 'ios-dark']) {
@@ -97,8 +97,11 @@ try {
   await products.focus();
   await page.keyboard.press('Enter');
   check('N5 Enter opens the panel and marks the button expanded', await page.locator('#demo-nm-products').isVisible() && await products.getAttribute('aria-expanded') === 'true');
-  await page.keyboard.press('Tab');
-  check('N5 Tab walks into the panel links', (await focusedText()).startsWith('Счета'));
+  await contrast('#demo-nm-products .tg-nav-menu__description', 'N5 description');
+  // WebKit on macOS uses Option+Tab to include links in native focus navigation.
+  const linkTab = engine.name() === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
+  await page.keyboard.press(linkTab);
+  check(`N5 ${linkTab} walks into the panel links`, (await focusedText()).startsWith('Счета'));
   await page.keyboard.press('Escape');
   check('N5 Escape closes and returns focus to the button', await page.locator('#demo-nm-products').isHidden() && await products.evaluate(el => el === document.activeElement));
   await products.click();
@@ -106,7 +109,6 @@ try {
   check('N5 one panel open at a time', await page.locator('#demo-nm-products').isHidden() && await page.locator('#demo-nm-solutions').isVisible());
   await page.mouse.click(5, 450);
   check('N5 a click outside closes the panel', await page.locator('#demo-nm-solutions').isHidden());
-  await contrast('#demo-nm-products .tg-nav-menu__description', 'N5 description');
   await page.setViewportSize({ width: 390, height: 900 });
   await products.click();
   check('N5 phones open panels in the flow', await css('#demo-nm-products', 'position') === 'static');

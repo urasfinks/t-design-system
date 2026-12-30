@@ -35,7 +35,8 @@
     --radius-pill: 9999px;
     --radius-control: var(--radius);
     --radius-inset: calc(var(--radius-control) - var(--space-1));
-    --control-h: clamp(2.75rem, 2.6rem + .8vw, 3rem);
+    // Keep the touch target even when the user's root font is smaller than 16px.
+    --control-h: max(44px, clamp(2.75rem, 2.6rem + .8vw, 3rem));
     --choice-size: 1.5rem;
     --switch-h: calc(var(--choice-size) + .125rem);
     --chip-h: clamp(2rem, 1.9rem + .5vw, 2.25rem);

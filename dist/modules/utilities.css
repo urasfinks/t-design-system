@@ -12,7 +12,7 @@
     padding-inline: var(--space-4);
     padding-block: var(--tg-container-padding-start, var(--space-4)) var(--tg-container-padding-end, var(--space-4));
   }
-  .tg-row, .tg-col, .tg-grid {
+  .tg-row, .tg-col, .tg-grid, .tg-gap-layout {
     gap: var(--layout-gap);
   }
   .tg-p-layout {
@@ -20,6 +20,9 @@
   }
   .tg-mt-layout {
     margin-block-start: var(--layout-gap);
+  }
+  .tg-mb-layout {
+    margin-block-end: var(--layout-gap);
   }
   .tg-row {
     display: flex;
@@ -42,6 +45,12 @@
   }
   .tg-row-valign-top {
     align-items: flex-start;
+  }
+  .tg-row-valign-bottom {
+    align-items: flex-end;
+  }
+  .tg-self-start {
+    align-self: flex-start;
   }
   .tg-grid {
     display: grid;

@@ -1,7 +1,7 @@
 {
   "componentFiles": 41,
   "foundationFiles": 4,
-  "declarations": 707,
+  "declarations": 708,
   "consumers": [
     {
       "file": "base/_index.scss",
@@ -3686,6 +3686,14 @@
         "--text-color"
       ],
       "value": "var(--text-color)"
+    },
+    {
+      "file": "components/_overlays.scss",
+      "property": "border-block",
+      "roles": [
+        "--border"
+      ],
+      "value": "var(--border)"
     },
     {
       "file": "components/_overlays.scss",

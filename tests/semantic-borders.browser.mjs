@@ -15,8 +15,13 @@ try {
   await page.goto('http://127.0.0.1:4192/docs/');
   let checks = 0;
   for (const theme of ['light', 'dark', 'ios-dark']) {
-    await page.evaluate(theme => { document.documentElement.dataset.theme = theme; }, theme);
-    await page.waitForTimeout(400); // controls transition their colours on theme change
+    await page.evaluate(theme => {
+      document.documentElement.dataset.theme = theme;
+      // Sample the final theme colors, independently of frame timing and offscreen controls.
+      for (const animation of document.getAnimations()) {
+        if (animation instanceof CSSTransition) animation.finish();
+      }
+    }, theme);
     const report = await page.evaluate(() => {
       const visible = color => { const alpha = color.match(/[\d.]+(?=\)$)/); return !/rgba\(.*,\s*0\)$/.test(color) && !(color.startsWith('rgba') && alpha && Number(alpha[0]) === 0); };
       const outlined = el => {

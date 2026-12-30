@@ -35,7 +35,7 @@
     --radius-pill: 9999px;
     --radius-control: var(--radius);
     --radius-inset: calc(var(--radius-control) - var(--space-1));
-    --control-h: clamp(2.75rem, 2.6rem + .8vw, 3rem);
+    --control-h: max(44px, clamp(2.75rem, 2.6rem + .8vw, 3rem));
     --choice-size: 1.5rem;
     --switch-h: calc(var(--choice-size) + .125rem);
     --chip-h: clamp(2rem, 1.9rem + .5vw, 2.25rem);
@@ -354,7 +354,8 @@
   :where(dialog, [tabindex="-1"]:not(:any-link, button, input, select, textarea, summary, iframe, audio, video, [role], [contenteditable])):focus {
     outline: none;
   }
-  :where(.tg-btn, .tg-icon-btn, .tg-tab, .tg-tabbar__item, .tg-switch, .tg-chip, .tg-avatar, .tg-check, .tg-radio, .tg-link, .tg-dot,
+  :where(.tg-radio):focus:not(:where([data-tg-suppress-focus-ring] *)),
+  :where(.tg-btn, .tg-icon-btn, .tg-tab, .tg-tabbar__item, .tg-switch, .tg-chip, .tg-avatar, .tg-check, .tg-link, .tg-dot,
   .tg-pager__link, .tg-site-nav__link, .tg-table__sort):focus-visible:not(:where([data-tg-suppress-focus-ring] *)) {
     outline: 2px solid var(--text-link);
     outline-offset: 3px;

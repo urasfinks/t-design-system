@@ -1,3 +1,9 @@
 // WebKit can carry :focus-visible into a dialog opened by a pointer. Keep the
 // native heuristic for keyboard and assistive input, including when JS is absent.
-$visible: ':focus-visible:not(:where([data-tg-suppress-focus-ring] *))';
+$allowed: ':not(:where([data-tg-suppress-focus-ring] *))';
+$visible: ':focus-visible#{$allowed}';
+// WebKit moves native radio focus with the arrow keys without matching
+// :focus-visible. Use actual focus for radios, with the same pointer suppression.
+$radio-visible: ':focus#{$allowed}';
+// Track focus on the label itself so the outline clears on blur in WebKit.
+$choice-within: ':focus-within:where(:has(input[type="radio"], input:focus-visible))#{$allowed}';

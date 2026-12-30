@@ -24,7 +24,7 @@ export async function initIconBrowser(scope = document) {
     const fragment = document.createDocumentFragment();
     for (const icon of matches) {
       const button = document.createElement('button');
-      button.type = 'button'; button.className = 'tg-btn tg-btn--stacked icon-swatch';
+      button.type = 'button'; button.className = 'tg-btn tg-btn--stacked tg-gap-layout tg-p-4 icon-swatch';
       button.setAttribute('aria-label', icon.name);
       button.tabIndex = icon.name === activeName ? 0 : -1;
       button.setAttribute('aria-pressed', String(selected === icon.name));

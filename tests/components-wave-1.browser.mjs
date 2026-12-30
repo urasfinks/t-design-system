@@ -156,7 +156,9 @@ try {
   // B4 — copy
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => {});
   const copy = `${ex('B4')} #demo-copy-promo`;
-  check('B4 value is selectable text in a mono face', await css(`${copy} .tg-copy__value`, 'user-select') === 'all');
+  const promo = page.locator(`${copy} .tg-copy__value`);
+  await promo.click();
+  check('B4 a single click selects the whole value', await promo.evaluate(el => window.getSelection().toString() === el.textContent));
   check('B4 action joins the frame at its end, one control height', await css(`${copy} .tg-copy__action`, 'border-top-left-radius') === '0px' && Math.abs((await box(`${copy} .tg-copy__action`)).height - await length('var(--control-h)')) < .6);
   await page.locator(`${copy} .tg-copy__action`).click();
   await page.waitForTimeout(120);

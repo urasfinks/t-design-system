@@ -142,9 +142,6 @@
   :is(.tg-btn-group--attached, .tg-split-btn) > :is(.tg-btn, .tg-icon-btn, .tg-select, .tg-input):focus-visible {
     z-index: 1;
   }
-  :is(.tg-btn-group--attached, .tg-split-btn) > .tg-btn {
-    white-space: nowrap;
-  }
   :is(.tg-btn-group--attached, .tg-split-btn) > :is(.tg-select, .tg-input) {
     flex: 1 1 auto;
     inline-size: auto;
@@ -172,12 +169,18 @@
     inline-size: 1px;
     background: var(--on-fill-detail-color);
   }
+  .tg-btn-group--attached > .tg-btn {
+    white-space: nowrap;
+  }
+  .tg-split-btn {
+    max-inline-size: 100%;
+  }
   .tg-split-btn > .tg-split-btn__main {
-    min-inline-size: 0;
+    flex-shrink: 1;
   }
   .tg-split-btn > .tg-split-btn__menu {
+    block-size: auto;
     inline-size: auto;
-    min-inline-size: var(--control-h);
     padding-inline: var(--space-3);
   }
   @media (max-width: 22.5rem) {
