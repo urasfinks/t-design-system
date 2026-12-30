@@ -1,0 +1,6 @@
+interface:
+  display_name: "Product Design Audit"
+  short_description: "Audit or critique product UX and design from captured screenshots"
+  default_prompt: "$product-design-audit Проверь сценарий и покажи на скриншотах проблемы интерфейса и доступности."
+policy:
+  allow_implicit_invocation: true

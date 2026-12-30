@@ -1,0 +1,4 @@
+interface:
+  display_name: "TDS Design"
+  short_description: "Аудит и сборка экранов из готовых компонентов TDS"
+  default_prompt: "$tds-design Оцени сценарий по проекту или описанию, собери экран и проверь его в браузере."
