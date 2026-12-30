@@ -54,23 +54,29 @@ try {
       const source = document.createElement('template');
       source.innerHTML = html;
       const badges = [...source.content.querySelectorAll('.tg-badge')];
-      document.body.replaceChildren(...badges);
+      const small = document.createElement('span');
+      small.className = 'tg-text-sm';
+      document.body.replaceChildren(small, ...badges);
       const errors = [];
-      for (const size of ['13px', '18px']) {
-        document.body.style.fontSize = size;
+      for (const [parent, token] of [['18px', ''], ['12px', ''], ['18px', '15px']]) {
+        document.body.style.fontSize = parent;
+        document.documentElement.style.setProperty('--fs-sm', token);
+        const expected = getComputedStyle(small).fontSize;
         for (const badge of badges) {
           for (const node of [badge, ...badge.querySelectorAll('*')]) {
             if (node.closest('svg')) continue;
-            if (node.style.fontSize || getComputedStyle(node).fontSize !== size) {
-              errors.push({label: badge.textContent.trim(), size, actual: getComputedStyle(node).fontSize});
+            const actual = getComputedStyle(node).fontSize;
+            if (node.style.fontSize || actual !== expected) {
+              errors.push({label: badge.textContent.trim(), parent, expected, actual});
             }
           }
         }
       }
+      document.documentElement.style.removeProperty('--fs-sm');
       return {count: badges.length, errors};
     }, html);
     assert.ok(mismatches.count > 0, file);
     assert.deepEqual(mismatches.errors, [], file);
   }
-  console.log('Badge examples inherit text size. Icons, borders, height and contrast passed in three themes.');
+  console.log('Badges and labels follow tg-text-sm. Icons, borders, height and contrast passed in three themes.');
 } finally { await browser.close(); }

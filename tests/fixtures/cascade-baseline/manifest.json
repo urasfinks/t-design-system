@@ -1,9 +1,9 @@
 {
-  "sourceCommit": "647b934+segment-targets",
-  "description": "Reviewed TDS styles with shared layout spacing and minimum targets for tabs and segments. The original catalog HTML is retained for stable comparisons.",
+  "sourceCommit": "f9b48a5+badge-text-sm",
+  "description": "Reviewed TDS styles with small badge text, shared layout spacing and minimum targets for tabs and segments. The original catalog HTML is retained for stable comparisons.",
   "files": {
-    "t-design-system.css": "e98c46b628b9d2c7ba39e62af18327b9edf0971d895baccd4c53be5d8474065b",
-    "catalog.css": "4b6327038aa461babcb1526bb33b4adfd43c811f9c7065ce3bc7d3af03b87183",
+    "t-design-system.css": "c00e404706bdbc2a10e5d7697ec4dfd41f2939f0b608d488d26d04c2c2abbe35",
+    "catalog.css": "3831f576a5739493c2d6b784734e16d44ebeaed93c45da7a40bbc1ea2a375e0d",
     "index.html": "48b48910dc72de13dc24e1574dc96403027acd439a018b168563b5ddae99a3fa"
   }
 }

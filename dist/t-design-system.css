@@ -2289,6 +2289,7 @@
     corner-shape: round;
     background: var(--control-idle-bg);
     color: var(--text-color);
+    font-size: var(--fs-sm);
     line-height: 1.25;
     font-variant-numeric: tabular-nums;
     vertical-align: middle;

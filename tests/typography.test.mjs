@@ -4,7 +4,7 @@ import test from 'node:test';
 
 const textSizes = ['xs', 'sm', 'base', 'lg', 'display'];
 
-test('components leave font size and weight to the shared typography utilities', async () => {
+test('components use shared typography without local size or weight declarations', async () => {
   const directory = new URL('../src/components/', import.meta.url);
   for (const file of await readdir(directory)) {
     if (!file.endsWith('.scss')) continue;
@@ -16,10 +16,12 @@ test('components leave font size and weight to the shared typography utilities',
   for (const size of textSizes) {
     assert.match(css, new RegExp(`\\.tg-text-${size} \\{\\s*font-size:`));
   }
+  const badge = css.match(/^\s*\.tg-badge\s*\{[^}]*\}/m)?.[0];
+  assert.match(badge, /font-size:\s*var\(--fs-sm\)/);
   assert.match(css, /\.tg-fw-bold \{\s*font-weight: var\(--fw-bold\)/);
 });
 
-test('badge examples in the README and catalog leave text size to the parent', async () => {
+test('badge examples in the README and catalog leave text size to the component', async () => {
   const pages = (await readdir('docs')).filter(name => name.endsWith('.html'));
   const violations = [];
   for (const file of ['README.md', ...pages.map(name => 'docs/' + name)]) {

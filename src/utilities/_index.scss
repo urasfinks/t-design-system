@@ -54,7 +54,7 @@
   .tg-text-accent { color: var(--text-link); }
   .tg-text-destructive { color: var(--text-danger); }
   .tg-text-xs { font-size: var(--fs-xs); }
-  .tg-text-sm { font-size: var(--fs-sm); }
+  .tg-text-sm { @include base.text-sm; }
   .tg-text-base { font-size: var(--fs); }
   .tg-text-lg { font-size: var(--fs-lg); }
   .tg-text-display { font-size: var(--fs-display); }

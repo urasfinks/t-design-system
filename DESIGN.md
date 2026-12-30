@@ -11,10 +11,10 @@ The signature is the system itself: live components, clear examples, readable co
 
 - Use the platform system font; body text starts at 16 px. Secondary UI text is
   14 px, metadata and code at least 12 px. Headings use moderate weight and
-  tracking no tighter than −0.03 em. Components inherit font size and weight.
-  Catalog examples choose typography explicitly in their markup with
-  `tg-text-*` and `tg-fw-*` utilities. Badges and their labels always inherit
-  the parent’s font size. Keep size utilities and `font-size` off both.
+  tracking no tighter than −0.03 em. Components generally inherit font size
+  and weight. Catalog examples use `tg-text-*` and `tg-fw-*` utilities.
+  Badges default to the same `--fs-sm` token as `tg-text-sm`. Labels inherit
+  that size from the badge. Keep size utilities and inline styles off both.
 - Spacing follows the existing 4 px scale. Rows, columns and grids share
   `--layout-gap` (normally 12 px) across both axes and nested layouts.
   [Verify spacing](docs/component-standard.md#расстояния-между-колонками)

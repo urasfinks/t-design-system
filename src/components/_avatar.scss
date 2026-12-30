@@ -156,6 +156,7 @@
     @include corners.apply(var(--radius-pill));
     background: var(--control-idle-bg);
     color: var(--text-color);
+    @include base.text-sm;
     line-height: 1.25;
     font-variant-numeric: tabular-nums;
     vertical-align: middle;

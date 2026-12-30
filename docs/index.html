@@ -438,12 +438,12 @@
 
 
 <section id="typography" class="catalog-section" data-catalog-title="Типографика" data-catalog-group="Основы" data-search-keywords="шрифт размер наследование начертание жирность .tg-text-xs .tg-text-sm .tg-text-base .tg-text-lg .tg-text-display .tg-fw-regular .tg-fw-medium .tg-fw-semibold .tg-fw-bold">
-  <div class="section-heading"><div><h2>Типографика</h2><p>Единая база: системный шрифт, 1 rem (обычно 16 px) и обычное начертание 400. Компоненты наследуют размер и начертание от родителя.</p></div><code translate="no" class="class-tag">.tg-text-* · .tg-fw-*</code></div>
+  <div class="section-heading"><div><h2>Типографика</h2><p>Базовый текст использует системный шрифт, 1 rem (обычно 16 px) и начертание 400. Большинство компонентов наследуют размер и начертание от родителя.</p></div><code translate="no" class="class-tag">.tg-text-* · .tg-fw-*</code></div>
   <div class="example-panel"><div class="example-body tg-col" data-ui data-example>
     <h3 class="tg-header__title">Заголовок с базовой типографикой</h3>
-    <div class="tg-row"><button type="button" class="tg-btn tg-btn--secondary">Обычная кнопка</button><span class="tg-badge tg-badge--secondary">105 994 голосов</span></div>
-    <div class="tg-col tg-text-sm"><span>Контейнер с tg-text-sm</span><div class="tg-row"><button type="button" class="tg-btn tg-btn--secondary">Наследует размер</button><span class="tg-badge tg-badge--secondary">Тоже наследует</span></div><span class="tg-text-base">tg-text-base возвращает базовый размер</span></div>
-  </div><p class="example-rule">Кнопки, бейджи, поля и заголовки сами не уменьшают текст и не делают его жирным. Утилита на контейнере распространяется на вложенные компоненты; размер текста задаётся утилитами <code translate="no" class="class-tag">.tg-text-*</code>.</p></div>
+    <div class="tg-row"><button type="button" class="tg-btn tg-btn--secondary">Обычная кнопка</button><span class="tg-badge tg-badge--secondary">105 994 голоса</span></div>
+    <div class="tg-col tg-text-sm"><span>Контейнер с tg-text-sm</span><div class="tg-row"><button type="button" class="tg-btn tg-btn--secondary">Наследует размер</button><span class="tg-badge tg-badge--secondary">105 994 голоса</span></div><span class="tg-text-base">tg-text-base возвращает базовый размер</span></div>
+  </div><p class="example-rule">Кнопка наследует размер текста от контейнера. В обеих строках <a href="#badges">бейдж</a> сохраняет размер <code translate="no" class="class-tag">.tg-text-sm</code> по умолчанию.</p></div>
   <div class="example-panel"><div class="example-body tg-col" data-ui data-example>
     <span class="tg-text-xs">tg-text-xs — 12–13 px</span>
     <span class="tg-text-sm">tg-text-sm — 13–14 px</span>
@@ -511,7 +511,7 @@
 </section>
 
 <section id="badges" class="catalog-section" data-catalog-title="Бейджи" data-catalog-group="Элементы и действия" data-search-keywords="Бейджи .tg-action-slot .tg-badge .tg-badge--destructive .tg-badge--primary .tg-badge--secondary .tg-badge__dot .tg-btn .tg-btn--secondary .tg-col .tg-gap-1 .tg-header__title .tg-icon .tg-row .tg-sr-only .tg-table .tg-table--stack .tg-table-wrap">
-  <div class="section-heading"><div><h2>Бейджи</h2><p>Бейдж наследует размер текста от родителя. Не меняйте размер текста на самом бейдже и в его подписи с помощью классов или <code translate="no">font-size</code>.</p></div><code translate="no" class="class-tag">.tg-badge</code></div>
+  <div class="section-heading"><div><h2>Бейджи</h2><p>Все бейджи по умолчанию используют размер <code translate="no" class="class-tag">.tg-text-sm</code> (13–14 px). Подпись наследует размер от бейджа. Оставляйте оба элемента без классов размера текста и явного <code translate="no">font-size</code>.</p></div><code translate="no" class="class-tag">.tg-badge</code></div>
 
 <h3 id="badge-variants" class="catalog-subheading" data-catalog-title="Варианты и семантика" data-catalog-parent="badges" data-catalog-group="Элементы и действия">Варианты и семантика</h3>
 <div data-catalog-example="buttons:10" class="example-panel" id="button-badges"><div class="example-body tg-col" data-ui data-example data-spec="M6">
