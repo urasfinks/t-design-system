@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, access } from 'node:fs/promises';
+import { readFile, readdir, access } from 'node:fs/promises';
 import * as sass from 'sass';
 
 const css = async () => readFile(new URL('../dist/t-design-system.css', import.meta.url), 'utf8');
@@ -21,6 +21,20 @@ test('layout containers and matching edge spacing use one layout token', async (
   assert.match(text, /\.tg-row,\s*\.tg-col,\s*\.tg-grid\s*\{\s*gap:\s*var\(--layout-gap\)/);
   assert.match(text, /\.tg-p-layout\s*\{\s*padding:\s*var\(--layout-gap\)/);
   assert.match(text, /\.tg-mt-layout\s*\{\s*margin-block-start:\s*var\(--layout-gap\)/);
+});
+test('catalog layouts do not pin the default gap with a spacing utility', async () => {
+  const violations = [];
+  for (const file of (await readdir('docs')).filter(name => name.endsWith('.html'))) {
+    const html = await readFile('docs/' + file, 'utf8');
+    for (const match of html.matchAll(/\bclass\s*=\s*(["'])(.*?)\1/gs)) {
+      const classes = match[2].split(/\s+/);
+      if (classes.some(name => ['tg-row', 'tg-col', 'tg-grid'].includes(name)) &&
+          classes.some(name => ['tg-gap-3', 'tg-gap-space-3'].includes(name))) {
+        violations.push(`${file}:${html.slice(0, match.index).split('\n').length} ${match[2]}`);
+      }
+    }
+  }
+  assert.deepEqual(violations, []);
 });
 test('height utilities distinguish minimum, viewport and parent height', async () => {
   const text = await css();

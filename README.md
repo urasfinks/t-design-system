@@ -223,8 +223,8 @@ macOS и гостевые страницы, которые сервер отда
 
 Другой размер и начертание задаются явно утилитами в HTML. Класс на контейнере
 распространяется на вложенные компоненты. Класс на конкретном тексте меняет его роль.
-У бейджей размер текста всегда наследуется от родителя. Оставляйте `.tg-badge`
-и его подпись без классов размера текста и явного `font-size`.
+Все бейджи, включая кнопки и ссылки, наследуют размер текста от родителя.
+Оставляйте `.tg-badge` и его подпись без классов размера текста и явного `font-size`.
 
 | Размер | Токен | Диапазон при базовом размере браузера 16 px |
 | --- | --- | --- |
@@ -638,7 +638,8 @@ button-feedback требует effects. При подключении `ui.js` в
 - У `.tg-row`, `.tg-col` и `.tg-grid` [общий зазор](docs/component-standard.md#расстояния-между-колонками)
   по обеим осям — `--layout-gap`. По умолчанию он равен `--space-3` (12 px).
   Его можно изменить для всего экрана или одной группы вместе с её вложенными
-  контейнерами. Для прежнего зазора сетки в 16 px есть утилита `.tg-gap-4`.
+  контейнерами. Для стандартного зазора достаточно класса контейнера.
+  Добавляйте `.tg-gap-*` только для другого шага, например `.tg-gap-4` для 16 px.
 - `.tg-p-layout` задаёт поля по краям контейнера, `.tg-mt-layout` — отступ сверху
   у отдельного блока. Обе утилиты используют `--layout-gap`. Внутри строки
   или колонки достаточно штатного зазора между элементами.
@@ -857,7 +858,7 @@ existing palette, typography and geometry tokens; consumers do not need CSS.
   `tg-tabs--responsive` makes tabs full-width on mobile; use on `tg-tabs`.
 - `tg-source-link` composes a list link with leading/trailing icons.
 - `tg-media` wraps an image and caption; direct images fit within
-  `--media-max-size` (55dvh) without cropping. Combine with `tg-col tg-gap-3`.
+  `--media-max-size` (55dvh) without cropping. Combine with `tg-col`.
 - Native open `dialog.tg-modal` locks body scrolling. The host still calls
   `showModal()`/`close()` and handles dismissal.
 

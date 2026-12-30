@@ -13,11 +13,15 @@ The signature is the system itself: live components, clear examples, readable co
   14 px, metadata and code at least 12 px. Headings use moderate weight and
   tracking no tighter than −0.03 em. Components inherit font size and weight.
   Catalog examples choose typography explicitly in their markup with
-  `tg-text-*` and `tg-fw-*` utilities.
-- Spacing follows the existing 4 px scale. Rows, columns and grids share one
-  gap (`--layout-gap`, normally 12 px) across both axes and nested layouts.
-  Related controls share a 12 px gap;
-  panels use 24 px padding; sections get 64 px separation on desktop.
+  `tg-text-*` and `tg-fw-*` utilities. Badges and their labels always inherit
+  the parent’s font size. Keep size utilities and `font-size` off both.
+- Spacing follows the existing 4 px scale. Rows, columns and grids share
+  `--layout-gap` (normally 12 px) across both axes and nested layouts.
+  [Verify spacing](docs/component-standard.md#расстояния-между-колонками)
+  by changing the token and measuring the resulting gaps. Cards use
+  `--card-padding`, and segments use `--option-gap` between choices.
+  On desktop, catalog example panels normally use 24 px of padding and
+  catalog sections have 64 px of separation.
 - Cards use 16 px corners. Buttons and fields share 12 px corners; inset controls
   use 8 px. Pills are reserved for chips, badges and switches.
 - Four input colors define each theme. Each family exposes three shared roles;

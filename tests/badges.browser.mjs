@@ -47,5 +47,30 @@ try {
       }
     }
   }
-  console.log('Badges: borderless and text contrast ≥ 4.5 in three themes and three accents.');
+  // Exercise the actual examples, including labels nested inside buttons and links.
+  for (const file of ['index.html', 'compositions.html', 'workspace.html']) {
+    const html = await readFile('docs/' + file, 'utf8');
+    const mismatches = await page.evaluate(html => {
+      const source = document.createElement('template');
+      source.innerHTML = html;
+      const badges = [...source.content.querySelectorAll('.tg-badge')];
+      document.body.replaceChildren(...badges);
+      const errors = [];
+      for (const size of ['13px', '18px']) {
+        document.body.style.fontSize = size;
+        for (const badge of badges) {
+          for (const node of [badge, ...badge.querySelectorAll('*')]) {
+            if (node.closest('svg')) continue;
+            if (node.style.fontSize || getComputedStyle(node).fontSize !== size) {
+              errors.push({label: badge.textContent.trim(), size, actual: getComputedStyle(node).fontSize});
+            }
+          }
+        }
+      }
+      return {count: badges.length, errors};
+    }, html);
+    assert.ok(mismatches.count > 0, file);
+    assert.deepEqual(mismatches.errors, [], file);
+  }
+  console.log('Badge examples inherit text size. Icons, borders, height and contrast passed in three themes.');
 } finally { await browser.close(); }

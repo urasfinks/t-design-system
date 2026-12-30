@@ -326,7 +326,7 @@ dialog.catalog-search.is-instant[open] { animation: none; }
 .spec-stack { display: grid; gap: var(--space-6); min-inline-size: 0; }
 .spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--space-6); align-items: start; min-inline-size: 0; }
 .spec-caption { margin: 0 0 var(--space-2); color: var(--text-secondary); font-size: var(--catalog-caption); font-weight: 600; }
-.banner-demo { gap: var(--space-3); padding-inline: 0; }
+.banner-demo { padding-inline: 0; }
 .banner-demo .tg-banner { border-block: 1px solid var(--border-color); }
 .toast-inline { position: static; opacity: 1; visibility: visible; transform: none; pointer-events: auto; margin-inline: 0; max-inline-size: 100%; }
 .signin-demo { max-inline-size: 24rem; inline-size: 100%; }
