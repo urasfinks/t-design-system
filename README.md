@@ -848,8 +848,9 @@ existing palette, typography and geometry tokens; consumers do not need CSS.
   While that menu is open, the comment stays above the shared blurred page backdrop.
 - `tg-toolbar` is a wrapping row with spaced ends; `tg-toolbar--responsive` stretches
   items on mobile. `tg-toolbar--compact` uses a compact gap.
-- `tg-toolbar tg-toolbar--grouped` places command groups and a segmented control
-  on the same row. Narrow toolbars reduce padding inside the segment buttons.
+- `tg-toolbar tg-toolbar--grouped` keeps groups on one row while they fit.
+  Narrow toolbars reduce segment padding and wrap whole groups when needed.
+  Tabs and segments keep a minimum width and height of `--control-h`.
   The filled tracks of `tg-tabs` and `tg-segmented` have equal padding on all four
   sides, using `--space-1` by default and half that below a toolbar width of 18rem.
   Keep the default gap between segments.

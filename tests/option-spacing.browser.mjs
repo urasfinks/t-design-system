@@ -41,20 +41,27 @@ try {
       </div>`;
   });
   const toolbar = page.locator('.tg-toolbar--grouped');
-  for (const [width, inset] of [[420, 16], [320, 8], [260, 4]]) {
+  for (const [width, inset] of [[420, 16], [336, 16], [335, 8], [320, 8], [288, 8], [287, 4], [260, 4]]) {
     const metrics = await toolbar.evaluate((el, width) => {
       el.style.inlineSize = width + 'px';
       const [actions, modes] = el.children;
-      const [first, second] = modes.children;
-      const box = node => node.getBoundingClientRect();
-      return [
-        parseFloat(getComputedStyle(first).paddingInlineStart),
-        box(second).left - box(first).right,
-        box(modes).top - box(actions).top,
-        modes.scrollWidth - modes.clientWidth,
-      ];
+      const buttons = Array.from(el.querySelectorAll('button'), b => b.getBoundingClientRect());
+      const [first, second] = Array.from(modes.children, b => b.getBoundingClientRect());
+      const left = actions.getBoundingClientRect();
+      const right = modes.getBoundingClientRect();
+      const gap = parseFloat(getComputedStyle(el).gap);
+      // When the two full groups cannot fit, the second group wraps intact.
+      const fits = left.width + gap + right.width <= width;
+      return {
+        inset: parseFloat(getComputedStyle(modes.firstElementChild).paddingInlineStart),
+        gap: second.left - first.right,
+        overflow: modes.scrollWidth - modes.clientWidth,
+        minSide: Math.min(...buttons.map(b => Math.min(b.width, b.height))),
+        offset: right.top - (fits ? left.top : left.bottom + gap),
+      };
     }, width);
-    assert.deepEqual(metrics, [inset, 2, 0, 0]);
+    assert.ok(metrics.minSide >= 44, `${width}px toolbar: smallest target side is ${metrics.minSide}px`);
+    assert.deepEqual([metrics.inset, metrics.gap, metrics.overflow, metrics.offset], [inset, 2, 0, 0]);
   }
   // Measure from the inside of the frame to the outermost buttons, including
   // groups nested in a toolbar narrower than the viewport.
@@ -83,5 +90,37 @@ try {
       }
     }
   }
-  console.log('Option collections share 2px spacing, follow token changes, and the owner picker has a measured 2px gap.');
+  // Short tabs, toggles and native radio labels share the same target, even on a compact toolbar.
+  await toolbar.evaluate(el => {
+    el.style.removeProperty('--space-1');
+    el.style.inlineSize = '260px';
+    el.innerHTML = `
+      <div class="tg-tabs"><button class="tg-tab">А</button><button class="tg-tab">Б</button></div>
+      <div class="tg-segmented tg-text-xs">
+        <button class="tg-segmented__item" aria-pressed="true">А</button>
+        <button class="tg-segmented__item" aria-pressed="false">Б</button>
+      </div>
+      <fieldset class="tg-segmented tg-segmented--vertical">
+        <label class="tg-segmented__item"><input type="radio" name="mode" checked>А</label>
+        <label class="tg-segmented__item"><input type="radio" name="mode">Б</label>
+      </fieldset>`;
+  });
+  for (const viewport of [320, 1280]) {
+    await page.setViewportSize({width: viewport, height: 800});
+    for (const size of [null, 56]) {
+      const targets = await toolbar.evaluate((el, size) => {
+        if (size === null) el.style.removeProperty('--control-h');
+        else el.style.setProperty('--control-h', size + 'px');
+        return Array.from(el.querySelectorAll('.tg-tab, .tg-segmented__item, input'), node => {
+          const {width, height} = node.getBoundingClientRect();
+          return {name: node.className || node.type, width, height};
+        });
+      }, size);
+      assert.equal(targets.length, 8);
+      for (const target of targets) {
+        assert.ok(Math.min(target.width, target.height) >= (size ?? 44), JSON.stringify(target));
+      }
+    }
+  }
+  console.log('Option gaps, track insets and minimum tab and segment targets follow shared tokens.');
 } finally { await browser?.close(); server.kill(); }

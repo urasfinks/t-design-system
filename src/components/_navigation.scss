@@ -119,7 +119,6 @@
     align-items: center;
     justify-content: center;
     gap: var(--space-2);
-    min-inline-size: var(--control-h);
     padding-inline: var(--space-3);
     > .tg-icon { flex: 0 0 auto; }
     &:not([aria-selected='true']) > .tg-tab__label {

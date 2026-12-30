@@ -1,9 +1,9 @@
 {
-  "sourceCommit": "ab73781+choice-insets",
-  "description": "Reviewed TDS styles with adaptive chip, segment and site navigation insets and balanced avatar counters. The original catalog HTML is retained for stable comparisons.",
+  "sourceCommit": "647b934+segment-targets",
+  "description": "Reviewed TDS styles with shared layout spacing and minimum targets for tabs and segments. The original catalog HTML is retained for stable comparisons.",
   "files": {
-    "t-design-system.css": "e18640aa801fa54666864e43b07eb1062b312417bedba745daff95a03bbf2b27",
-    "catalog.css": "56e3194b19d746d3d6dd514afdfc4a8079ba37bc49387870fc0818c124f95c8a",
+    "t-design-system.css": "e98c46b628b9d2c7ba39e62af18327b9edf0971d895baccd4c53be5d8474065b",
+    "catalog.css": "4b6327038aa461babcb1526bb33b4adfd43c811f9c7065ce3bc7d3af03b87183",
     "index.html": "48b48910dc72de13dc24e1574dc96403027acd439a018b168563b5ddae99a3fa"
   }
 }

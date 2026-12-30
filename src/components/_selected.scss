@@ -22,6 +22,7 @@
 
 // A segment at rest: quiet text on the trough.
 @mixin segment($compact: false) {
+  min-inline-size: var(--control-h);
   min-block-size: var(--control-h);
   padding-block: var(--space-2);
   @include choice-inset($compact);
