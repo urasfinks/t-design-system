@@ -3500,6 +3500,22 @@
     text-decoration: none;
     white-space: nowrap;
   }
+  .tg-toolbar-stage {
+    overflow: clip;
+    border-radius: var(--radius-lg);
+    corner-shape: var(--corner-shape);
+    border: var(--border-width) dashed var(--control-border-color);
+    background-color: var(--background-main);
+    background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+    background-size: var(--space-4) var(--space-4);
+  }
+  .tg-toolbar-stage--centered {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    min-block-size: 9rem;
+    padding: var(--space-6);
+  }
   .tg-toolbar {
     display: flex;
     flex-wrap: wrap;

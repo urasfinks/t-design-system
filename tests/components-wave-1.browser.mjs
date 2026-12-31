@@ -142,6 +142,26 @@ try {
 
   // B13 — floating toolbar
   const tb = `${ex('B13')} .tg-toolbar--floating`;
+  const stage = `${ex('B13')} .tg-toolbar-stage`;
+  for (const name of ['light', 'dark', 'ios-dark']) {
+    await theme(name);
+    check(`B13 ${name}: dotted canvas with dashed frame`,
+      (await css(stage, 'background-image')).includes('radial-gradient') &&
+      await css(stage, 'border-top-style') === 'dashed' &&
+      await px(stage, 'border-top-left-radius') === await length('var(--radius-lg)'));
+    const outer = await box(stage), inner = await box(tb);
+    check(`B13 ${name}: toolbar centered inside the stage`,
+      Math.abs(inner.x + inner.width / 2 - outer.x - outer.width / 2) < 1 &&
+      Math.abs(inner.y + inner.height / 2 - outer.y - outer.height / 2) < 1);
+  }
+  await theme(null);
+  const followsGrid = await page.locator(stage).evaluate(el => {
+    el.style.setProperty('--space-4', '23px');
+    const size = getComputedStyle(el).backgroundSize;
+    el.style.removeProperty('--space-4');
+    return size === '23px 23px';
+  });
+  check('B13 dot spacing follows the shared spacing token', followsGrid);
   check('B13 floating toolbar uses the overlay shadow', await css(tb, 'box-shadow') !== 'none');
   check('B13 floating toolbar keeps the control radius', await css(tb, 'border-top-left-radius') === `${await length('var(--radius-control)')}px`);
   check('B13 separator is a 1px rule', Math.round((await box(`${tb} .tg-toolbar__separator`)).width) === 1);

@@ -307,7 +307,6 @@ dialog.catalog-search.is-instant[open] { animation: none; }
 
 
 /* Component examples: stages and sizing for the spec examples, never component paint. */
-.toolbar-stage { display: grid; place-items: center; min-block-size: 9rem; padding: var(--space-6); border: 1px dashed var(--control-border-color); corner-shape: var(--corner-shape); border-radius: var(--radius-lg); background-color: var(--background-main); background-image: radial-gradient(var(--border-color) 1px, transparent 1px); background-size: 1rem 1rem; }
 .toolbar-zoom { min-inline-size: 3.25rem; text-align: center; font-size: var(--fs-sm); }
 .copy-demo > .tg-copy { max-inline-size: 26rem; }
 .spec-stack { display: grid; gap: var(--space-6); min-inline-size: 0; }

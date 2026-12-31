@@ -23,6 +23,22 @@
     --tg-container-padding-end: calc(var(--tg-composer-height, var(--composer-reserved-size)) + var(--space-6));
   }
   .tg-brand { display: inline-flex; align-items: center; gap: var(--space-3); text-decoration: none; white-space: nowrap; }
+  // A passive drawing surface. Only the centered variant lays out its contents.
+  .tg-toolbar-stage {
+    overflow: clip;
+    @include corners.apply(var(--radius-lg));
+    border: var(--border-width) dashed var(--control-border-color);
+    background-color: var(--background-main);
+    background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+    background-size: var(--space-4) var(--space-4);
+  }
+  .tg-toolbar-stage--centered {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+    min-block-size: 9rem;
+    padding: var(--space-6);
+  }
   .tg-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
   .tg-toolbar--compact { gap: var(--space-1); }
   // Narrow toolbars reduce the track inset equally on all four sides.

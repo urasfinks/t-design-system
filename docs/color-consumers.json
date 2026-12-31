@@ -1,7 +1,7 @@
 {
   "componentFiles": 41,
   "foundationFiles": 4,
-  "declarations": 708,
+  "declarations": 711,
   "consumers": [
     {
       "file": "base/_index.scss",
@@ -1572,6 +1572,31 @@
         "--background-main"
       ],
       "value": "var(--background-main)"
+    },
+    {
+      "file": "components/_compositions.scss",
+      "property": "border",
+      "roles": [
+        "--border-width",
+        "--control-border-color"
+      ],
+      "value": "var(--border-width) dashed var(--control-border-color)"
+    },
+    {
+      "file": "components/_compositions.scss",
+      "property": "background-color",
+      "roles": [
+        "--background-main"
+      ],
+      "value": "var(--background-main)"
+    },
+    {
+      "file": "components/_compositions.scss",
+      "property": "background-image",
+      "roles": [
+        "--border-color"
+      ],
+      "value": "radial-gradient(var(--border-color) 1px, transparent 1px)"
     },
     {
       "file": "components/_compositions.scss",

@@ -856,6 +856,11 @@ existing palette, typography and geometry tokens; consumers do not need CSS.
   outside the grid. See [the live example](docs/index.html#scene-discussion).
 - Add `tg-comment--focus-menu` when a comment contains a native `tg-menu` popover.
   While that menu is open, the comment stays above the shared blurred page backdrop.
+- `tg-toolbar-stage` gives a diagram or canvas a dotted background and a dashed
+  outline. The host sets the size. The grid stays fixed when the drawing moves.
+  Use `<div class="tg-toolbar-stage" role="region" aria-label="Diagram"></div>`
+  as a drawing host. Add `tg-toolbar-stage--centered` for a standalone floating
+  toolbar with padding and a minimum height. The stage adds no keyboard behavior.
 - `tg-toolbar` is a wrapping row with spaced ends; `tg-toolbar--responsive` stretches
   items on mobile. `tg-toolbar--compact` uses a compact gap.
 - `tg-toolbar tg-toolbar--grouped` keeps groups on one row while they fit.
@@ -1081,7 +1086,7 @@ const dispose = initEffects(); // указатель для .tg-effect-*, хол
 | B4 | Кнопка копирования | `.tg-copy`, `.tg-copy__value`, `.tg-copy__action` |
 | B5 | Кнопка с ходом выполнения | `.tg-btn__progress`, `.tg-btn__states` |
 | B9 | Группа кнопок и сплит-кнопка | `.tg-btn-group`, `.tg-btn-group--attached`, `.tg-split-btn`, `.tg-split-btn__main`, `.tg-split-btn__menu` |
-| B13 | Панель инструментов и dock | `.tg-toolbar--floating`, `.tg-toolbar__separator` |
+| B13 | Панель инструментов и dock | `.tg-toolbar-stage`, `.tg-toolbar--floating`, `.tg-toolbar__separator` |
 | B17 | Toast, snackbar и баннер-уведомление | `.tg-toast__action` |
 | C2 | Медиа-карточка | `.tg-card--overlay`, `.tg-card__media--video` |
 | C11 | Хронология и ход процесса | `.tg-timeline`, `.tg-timeline__item`, `.tg-timeline__marker`, `.tg-timeline__time` |
