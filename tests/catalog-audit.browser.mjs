@@ -1,6 +1,19 @@
 import { openCatalog } from './helpers/catalog-page.mjs';
 const { page, check, close } = await openCatalog({ port: 4194 });
 try {
+  const offsets = await page.locator('p .class-tag > span').evaluateAll(tokens => tokens.map(token => {
+    // Empty inline blocks sit on the baseline of their surrounding text.
+    const outside = document.createElement('span');
+    outside.style.display = 'inline-block';
+    const inside = outside.cloneNode();
+    token.append(inside);
+    token.parentElement.after(outside);
+    const offset = inside.getBoundingClientRect().top - outside.getBoundingClientRect().top;
+    inside.remove();
+    outside.remove();
+    return offset;
+  }));
+  check('inline class names share the paragraph baseline', offsets.length > 0 && offsets.every(d => Math.abs(d) <= 1), [...new Set(offsets)].join(', '));
   check('HTML viewers use public TDS disclosures', await page.locator('details.example-code').evaluateAll(els => els.length > 100 && els.every(el => el.matches('.tg-disclosure') && el.querySelector(':scope > summary.tg-disclosure__trigger') && el.querySelector(':scope > .tg-disclosure__content > pre'))));
   await page.getByRole('button', { name: 'Поиск по каталогу', exact: true }).first().click();
   await page.locator('#catalog-search-input').fill('.tg-btn');

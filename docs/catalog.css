@@ -146,7 +146,7 @@ h1 > span { color: var(--text-link); }
 }
 .catalog-overview-title { margin: 0; font-size: var(--fs-sm); line-height: 1.4; scroll-margin-block-start: calc(var(--catalog-header) + var(--space-4)); }
 .catalog-overview th > .class-tag { display: block; margin-block-start: var(--space-2); }
-.class-tag > span { display: inline-block; max-inline-size: 100%; overflow-wrap: anywhere; vertical-align: top; }
+.class-tag > span { display: inline-block; max-inline-size: 100%; overflow-wrap: anywhere; }
 .catalog-overview td > p { max-inline-size: 65ch; font-size: var(--catalog-text); line-height: 1.6; }
 .catalog-overview td > .example-code { margin-block-start: var(--space-4); }
 .example-rule { margin: 0; padding: var(--space-4) var(--example-inset); border-top: var(--border); color: var(--text-secondary); font-size: var(--catalog-text); line-height: 1.6; text-wrap: pretty; padding-inline-end: max(var(--example-inset), calc(100% - 72ch - var(--example-inset))); }
