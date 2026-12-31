@@ -561,6 +561,17 @@
     gap: 0;
     isolation: isolate;
   }
+  :is(.tg-btn-group--attached, .tg-split-btn) > :is(.tg-btn--secondary, .tg-icon-btn:not(.tg-icon-btn--primary, .tg-icon-btn--ghost), .tg-select, .tg-input) + :is(.tg-btn--secondary, .tg-icon-btn:not(.tg-icon-btn--primary, .tg-icon-btn--ghost), .tg-select, .tg-input) {
+    margin-inline-start: -1px;
+  }
+  :is(.tg-btn-group--attached, .tg-split-btn) > :not(:first-child) {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+  :is(.tg-btn-group--attached, .tg-split-btn) > :not(:last-child) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
   :is(.tg-btn-group--attached, .tg-split-btn) > :is(.tg-btn, .tg-icon-btn, .tg-select, .tg-input) {
     position: relative;
     flex: 0 0 auto;
@@ -572,17 +583,6 @@
     flex: 1 1 auto;
     inline-size: auto;
     min-inline-size: 0;
-  }
-  :is(.tg-btn-group--attached, .tg-split-btn) > :not(:first-child) {
-    border-start-start-radius: 0;
-    border-end-start-radius: 0;
-  }
-  :is(.tg-btn-group--attached, .tg-split-btn) > :not(:last-child) {
-    border-start-end-radius: 0;
-    border-end-end-radius: 0;
-  }
-  :is(.tg-btn-group--attached, .tg-split-btn) > :is(.tg-btn--secondary, .tg-icon-btn:not(.tg-icon-btn--primary, .tg-icon-btn--ghost), .tg-select, .tg-input) + :is(.tg-btn--secondary, .tg-icon-btn:not(.tg-icon-btn--primary, .tg-icon-btn--ghost), .tg-select, .tg-input) {
-    margin-inline-start: -1px;
   }
   :is(.tg-btn-group--attached, .tg-split-btn) > :is(.tg-btn--secondary, .tg-icon-btn:not(.tg-icon-btn--primary, .tg-icon-btn--ghost)) {
     border-color: var(--group-border-color);
@@ -2298,6 +2298,31 @@
     border-color: var(--action-border-color);
     cursor: pointer;
   }
+  .tg-badge-group {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    gap: 0;
+    isolation: isolate;
+  }
+  .tg-badge-group > :is(button, a[href]).tg-badge + :is(button, a[href]).tg-badge {
+    margin-inline-start: -1px;
+  }
+  .tg-badge-group > :not(:first-child) {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+  .tg-badge-group > :not(:last-child) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+  .tg-badge-group {
+    max-inline-size: 100%;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+  }
+  .tg-badge-group > .tg-badge:focus-visible {
+    z-index: 1;
+  }
   .tg-badge {
     --control-idle-bg: var(--surface-muted);
     --control-hover-bg: var(--control-idle-bg);
@@ -2351,6 +2376,9 @@
 @layer tds.components {
   :where(a[href], button, summary) .tg-badge {
     border: var(--border-action);
+  }
+  :where(a[href], button, summary) .tg-badge-group > .tg-badge + .tg-badge {
+    margin-inline-start: -1px;
   }
   :is(button, a[href]).tg-badge {
     position: relative;

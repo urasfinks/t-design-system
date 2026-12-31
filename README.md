@@ -567,6 +567,7 @@ button-feedback требует effects. При подключении `ui.js` в
 | Нижняя панель | `.tg-tabbar`, `.tg-tabbar__item` | `aria-current="page"` |
 | Аватар | `.tg-avatar`, `--outlined`, `.tg-avatar__clip`, `.tg-avatar__initials` | Статичный `span` без рамки; выбор — `button` с `role="checkbox"`, `aria-checked` и рамкой |
 | Бейдж | `.tg-badge`, `--primary`, `--secondary`, `--destructive` | Статус без рамки; `a[href]`/`button` получает рамку и область 44 px. Внутри аватара — в углу |
+| Группа бейджей | `.tg-badge-group` | Поместите `.tg-badge` прямо в группу. Между бейджами нет зазора и скруглений. Соседние рамки совпадают на стыке. |
 | Сообщение | `.tg-notice`, `--destructive`, `--accent`, `--with-icon` | Для динамических сообщений приложение задаёт live region |
 | Прогресс | `.tg-progress`, `.tg-progress__bar`, `--striped` | Нативный `value/max` или `--progress:42%` с `role="progressbar"` |
 | Индикатор | `.tg-spinner` | Декоративный: `aria-hidden="true"`; состояние загрузки на родителе |

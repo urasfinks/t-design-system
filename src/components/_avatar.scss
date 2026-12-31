@@ -1,9 +1,14 @@
 @use 'inline-content';
+@use 'attached';
 @use '../base/corners';
 @use '../base/focus';
 @use 'media-surface';
 @use 'hit-target';
 @use '../base';
+
+$badge-action: ':is(button, a[href]).tg-badge';
+$action-host: ':where(a[href], button, summary)';
+
 @layer tds.components {
   .tg-avatar {
     position: relative;
@@ -142,6 +147,15 @@
     cursor: pointer;
   }
 
+  .tg-badge-group {
+    @include attached.row($badge-action);
+    max-inline-size: 100%;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+
+    > .tg-badge:focus-visible { z-index: 1; }
+  }
+
   .tg-badge {
     --control-idle-bg: var(--surface-muted);
     --control-hover-bg: var(--control-idle-bg);
@@ -200,8 +214,11 @@
 @layer tds.components {
   // A badge inside something clickable (a link row, a button) is part of that action, so it
   // draws the same action outline. :where keeps a badge on an avatar with its own ring.
-  :where(a[href], button, summary) .tg-badge { border: var(--border-action); }
-  :is(button, a[href]).tg-badge {
+  #{$action-host} {
+    .tg-badge { border: var(--border-action); }
+    .tg-badge-group { @include attached.share-border('.tg-badge'); }
+  }
+  #{$badge-action} {
     @include hit-target.compact;
     appearance: none;
     transition: none;

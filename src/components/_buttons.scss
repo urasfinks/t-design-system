@@ -2,6 +2,7 @@
 @use '../base';
 @use 'selected';
 @use 'button-surface';
+@use 'attached';
 
 @layer tds.components {
   // One geometry and paint rule; variants supply values rather than copying states.
@@ -96,10 +97,7 @@
     max-inline-size: 100%;
   }
   :is(.tg-btn-group--attached, .tg-split-btn) {
-    display: inline-flex;
-    flex-wrap: nowrap;
-    gap: 0;
-    isolation: isolate;
+    @include attached.row(':is(.tg-btn--secondary, .tg-icon-btn:not(.tg-icon-btn--primary, .tg-icon-btn--ghost), .tg-select, .tg-input)');
 
     > :is(.tg-btn, .tg-icon-btn, .tg-select, .tg-input) {
       position: relative;
@@ -107,12 +105,6 @@
       &:focus-visible { z-index: 1; }
     }
     > :is(.tg-select, .tg-input) { flex: 1 1 auto; inline-size: auto; min-inline-size: 0; }
-    > :not(:first-child) { border-start-start-radius: 0; border-end-start-radius: 0; }
-    > :not(:last-child) { border-start-end-radius: 0; border-end-end-radius: 0; }
-    // Outlined neighbours share one border line instead of doubling it.
-    > :is(.tg-btn--secondary, .tg-icon-btn:not(.tg-icon-btn--primary, .tg-icon-btn--ghost), .tg-select, .tg-input) + :is(.tg-btn--secondary, .tg-icon-btn:not(.tg-icon-btn--primary, .tg-icon-btn--ghost), .tg-select, .tg-input) {
-      margin-inline-start: -1px;
-    }
     // A joined group is one outlined control, with or without a field in it: every outlined
     // part draws the same group outline (the field's), and neighbours share one line.
     > :is(.tg-btn--secondary, .tg-icon-btn:not(.tg-icon-btn--primary, .tg-icon-btn--ghost)) {

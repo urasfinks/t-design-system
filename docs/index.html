@@ -510,7 +510,7 @@
   <p class="example-rule">Каждая клавиша — свой <code translate="no">kbd</code>, сочетание — внешний <code translate="no">kbd</code> с вложенными клавишами; знак «+» между ними остаётся тихим текстом. Клавиша не переносится по частям. У символа вроде ⌘ есть <code translate="no">title</code> с названием клавиши, а приложение показывает символы своей ОС.</p></div>
 </section>
 
-<section id="badges" class="catalog-section" data-catalog-title="Бейджи" data-catalog-group="Элементы и действия" data-search-keywords="Бейджи .tg-action-slot .tg-badge .tg-badge--destructive .tg-badge--primary .tg-badge--secondary .tg-badge__dot .tg-btn .tg-btn--secondary .tg-col .tg-gap-1 .tg-header__title .tg-icon .tg-row .tg-sr-only .tg-table .tg-table--stack .tg-table-wrap">
+<section id="badges" class="catalog-section" data-catalog-title="Бейджи" data-catalog-group="Элементы и действия" data-search-keywords="Бейджи .tg-badge-group .tg-action-slot .tg-badge .tg-badge--destructive .tg-badge--primary .tg-badge--secondary .tg-badge__dot .tg-btn .tg-btn--secondary .tg-col .tg-gap-1 .tg-header__title .tg-icon .tg-row .tg-sr-only .tg-table .tg-table--stack .tg-table-wrap">
   <div class="section-heading"><div><h2>Бейджи</h2><p>Все бейджи по умолчанию используют размер <code translate="no" class="class-tag">.tg-text-sm</code> (13–14 px). Подпись наследует размер от бейджа. Оставляйте оба элемента без классов размера текста и явного <code translate="no">font-size</code>.</p></div><code translate="no" class="class-tag">.tg-badge</code></div>
 
 <h3 id="badge-variants" class="catalog-subheading" data-catalog-title="Варианты и семантика" data-catalog-parent="badges" data-catalog-group="Элементы и действия">Варианты и семантика</h3>
@@ -525,6 +525,26 @@
 <tr><th class="tg-fw-semibold" scope="row"><div>С иконкой</div><code translate="no" class="class-tag">.tg-badge .tg-icon</code></th><td data-label="Примеры"><div class="example-body tg-col" data-ui><div class="tg-row"><span class="tg-badge tg-gap-1"><svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/heart.svg#heart"></use></svg>42</span><span class="tg-badge tg-badge--primary tg-gap-1"><svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/heart.svg#heart"></use></svg>42</span><span class="tg-badge tg-badge--secondary tg-gap-1"><svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/heart.svg#heart"></use></svg>42</span><span class="tg-badge tg-badge--destructive tg-gap-1"><svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/heart.svg#heart"></use></svg>42</span></div></div></td></tr>
 <tr><th class="tg-fw-semibold" scope="row"><div>Самостоятельное действие</div><code translate="no" class="class-tag">.tg-action-slot · button.tg-badge · a.tg-badge</code></th><td data-label="Примеры"><div class="example-body tg-col" data-ui><div class="tg-row"><span class="tg-action-slot"><button type="button" class="tg-badge tg-gap-1" aria-label="12 сообщений, открыть"><svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/message-square.svg#message-square"></use></svg>12</button></span><span class="tg-action-slot"><button type="button" class="tg-badge tg-badge--primary tg-gap-1" aria-label="12 сообщений, открыть"><svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/message-square.svg#message-square"></use></svg>12</button></span><span class="tg-action-slot"><button type="button" class="tg-badge tg-badge--secondary tg-gap-1" aria-label="12 сообщений, открыть"><svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/message-square.svg#message-square"></use></svg>12</button></span><span class="tg-action-slot"><button type="button" class="tg-badge tg-badge--destructive tg-gap-1" aria-label="12 сообщений, открыть"><svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/message-square.svg#message-square"></use></svg>12</button></span><span class="tg-action-slot"><a class="tg-badge tg-badge--primary" href="#lists">Все сообщения</a></span></div></div></td></tr>
 <tr><th class="tg-fw-semibold" scope="row"><div>Внутри действия</div><code translate="no" class="class-tag">.tg-badge внутри a · button · summary</code></th><td data-label="Примеры"><div class="example-body tg-col" data-ui><div class="tg-row"><button type="button" class="tg-btn tg-btn--secondary tg-fw-medium">Сообщения <span class="tg-badge tg-fw-regular">12</span></button></div></div></td></tr>
+<tr><th class="tg-fw-semibold" scope="row"><div>Группа бейджей</div><code translate="no" class="class-tag">.tg-badge-group</code></th><td data-label="Примеры">
+<div class="example-body tg-col" data-ui>
+  <div class="tg-row">
+    <span class="tg-badge-group">
+      <span class="tg-badge">Тесты</span>
+      <span class="tg-badge tg-badge--primary">48 из 50</span>
+      <span class="tg-badge tg-badge--destructive">2 сбоя</span>
+    </span>
+  </div>
+  <div class="tg-row">
+    <span class="tg-action-slot">
+      <span class="tg-badge-group">
+        <a class="tg-badge" href="#buttons">Кнопки</a>
+        <a class="tg-badge tg-badge--primary" href="#forms">Формы</a>
+      </span>
+    </span>
+  </div>
+</div>
+<p>Поместите связанные бейджи прямо в группу. Скругление остаётся только по краям группы. Соседние рамки соединяются в одну линию.</p>
+</td></tr>
 </tbody></table></div>
   </div>
   <p class="example-rule">Бейдж показывает короткий статус или число. Без действия он не имеет рамки. <strong class="tg-fw-bold">Рамка означает, что бейдж предполагает действие или находится в зоне действия.</strong> Самостоятельное действие — <code translate="no">button.tg-badge</code> или <code translate="no">a.tg-badge</code>. Бейдж внутри ссылки, кнопки или summary получает рамку как часть общей кликабельной области, но сам отдельной кнопкой не становится. Цвет задаёт смысл, а не кликабельность. Иконка внутри автоматически имеет размер 16×16 px; стандартная высота бейджа равна дорожке переключателя — 26 px. Точка повторяет цвет текста бейджа и помогает быстро пробежать глазами столбец статусов. Смысл по-прежнему несёт слово: точка без текста — не статус.</p></div>

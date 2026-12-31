@@ -47,6 +47,55 @@ try {
       }
     }
   }
+  await page.setContent(`<style>${css}</style>
+    <span class="tg-badge">Отдельный</span>
+    <span class="tg-badge-group">
+      <span class="tg-badge">Статус</span>
+      <button class="tg-badge">12</button>
+      <a class="tg-badge" href="#">34</a>
+    </span>`);
+  const group = page.locator('.tg-badge-group');
+  for (const theme of ['light', 'dark', 'ios-dark']) {
+    for (const dir of ['ltr', 'rtl']) {
+      const result = await group.evaluate((group, { theme, dir }) => {
+        document.documentElement.dataset.theme = theme;
+        group.dir = dir;
+        const badges = [...group.children];
+        const rects = badges.map(el => el.getBoundingClientRect());
+        const styles = badges.map(el => getComputedStyle(el));
+        const radius = getComputedStyle(group.previousElementSibling).borderStartStartRadius;
+        const gap = (a, b) => dir === 'rtl' ? a.left - b.right : b.left - a.right;
+        return {
+          gaps: [gap(rects[0], rects[1]), gap(rects[1], rects[2])],
+          heights: new Set(rects.map(r => r.height)).size,
+          corners: styles.every((s, i) =>
+            [s.borderStartStartRadius, s.borderEndStartRadius].every(r => r === (i === 0 ? radius : '0px')) &&
+            [s.borderStartEndRadius, s.borderEndEndRadius].every(r => r === (i === 2 ? radius : '0px'))),
+          borders: styles.map(s => [s.borderInlineStartWidth, s.borderInlineEndWidth])
+        };
+      }, { theme, dir });
+      assert.deepEqual(result, {
+        gaps: [0, -1], heights: 1, corners: true,
+        borders: [['0px', '0px'], ['1px', '1px'], ['1px', '1px']]
+      }, theme + '/' + dir);
+    }
+  }
+  // A group inside one action inherits its outline on every badge.
+  await group.evaluate(group => {
+    const link = document.createElement('a');
+    link.href = '#';
+    group.replaceWith(link);
+    link.append(group);
+    group.dir = 'rtl';
+    group.replaceChildren(group.firstElementChild, group.firstElementChild.cloneNode(true));
+    link.style.setProperty('--radius-pill', '9px');
+  });
+  assert.deepEqual(await group.evaluate(group => {
+    const [first, last] = group.children;
+    return [getComputedStyle(first).borderStartStartRadius, getComputedStyle(last).borderEndEndRadius,
+      getComputedStyle(first).borderInlineEndWidth, getComputedStyle(last).borderInlineStartWidth,
+      first.getBoundingClientRect().left - last.getBoundingClientRect().right];
+  }), ['9px', '9px', '1px', '1px', -1]);
   // Exercise the actual examples, including labels nested inside buttons and links.
   for (const file of ['index.html', 'compositions.html', 'workspace.html']) {
     const html = await readFile('docs/' + file, 'utf8');
