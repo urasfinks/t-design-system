@@ -160,7 +160,6 @@
         padding: var(--space-3) var(--space-4);
         @include corners.apply(var(--radius-control));
         background: var(--background-muted);
-        font-family: var(--font-family-mono);
         line-height: 1.5;
       }
     }
@@ -332,7 +331,6 @@
     > .tg-spinner { inline-size: .875rem; block-size: .875rem; }
   }
   .tg-agent-step__label { min-inline-size: 0; @include base.truncate; }
-  .tg-agent-step__label code { font-family: var(--font-family-mono); }
   .tg-agent-step__time { font-variant-numeric: tabular-nums; }
   .tg-agent-step__detail {
     margin-block: var(--space-1) var(--space-2);

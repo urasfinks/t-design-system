@@ -695,11 +695,11 @@
 <p class="tg-text-sm tg-text-muted">Для графов и схем используйте точечный фон <code translate="no">.tg-toolbar-stage</code>. Модификатор <code translate="no">.tg-toolbar-stage--centered</code> добавляет поля и помещает плавающую панель в центр. Группы действий разделяет <code translate="no">__separator</code>. У панели с <code translate="no">role="toolbar"</code> одна остановка Tab: стрелки, Home и End двигают фокус внутри. Без этой клавиатуры роль не указывают. Если места не хватает, лишние действия уходят в меню «Ещё», а не в прокрутку.</p></td></tr>
 <tr data-catalog-example="buttons:7"><th class="tg-fw-semibold" scope="row"><h3 id="button-copy" class="catalog-overview-title tg-fw-bold" data-catalog-title="Копирование" data-catalog-parent="buttons" data-catalog-group="Элементы и действия">Копирование</h3><code translate="no" class="class-tag">.tg-copy</code></th><td data-label="Примеры"><div class="example-body tg-col copy-demo" data-ui data-spec="B4">
 <div class="tg-copy" id="demo-copy-promo">
-  <code class="tg-copy__value tg-text-sm" translate="no" id="demo-promo">21DEV-LEO</code>
+  <code class="tg-copy__value" translate="no" id="demo-promo">21DEV-LEO</code>
   <button class="tg-btn tg-btn--secondary tg-copy__action tg-text-sm tg-fw-medium" type="button" aria-describedby="demo-promo" data-copy="demo-promo"><span class="tg-btn__states"><span data-state="idle"><svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/copy.svg#copy"></use></svg>Копировать</span><span data-state="success"><svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/check.svg#check"></use></svg>Скопировано</span><span data-state="error"><svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/alert-circle.svg#alert-circle"></use></svg>Не вышло</span></span></button>
 </div>
 <div class="tg-copy">
-  <code class="tg-copy__value tg-text-sm" translate="no" id="demo-install">npm install t-design-system</code>
+  <code class="tg-copy__value" translate="no" id="demo-install">npm install t-design-system</code>
   <button class="tg-icon-btn tg-icon-btn--ghost tg-copy__action tg-fw-medium" type="button" aria-label="Скопировать команду" aria-describedby="demo-install" data-copy="demo-install"><svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/copy.svg#copy"></use></svg></button>
 </div>
 <span class="tg-sr-only" role="status" id="demo-copy-status"></span>
@@ -1750,7 +1750,7 @@
 <h3 class="tg-editor__block tg-text-lg tg-fw-semibold">Просрочка</h3>
 <ul class="tg-editor__block"><li>с 1-го дня — письмо и звонок менеджера;</li><li>с 15-го дня — пени 0,1% в день.</li></ul>
 <blockquote class="tg-editor__block">Исключения согласует финансовый директор.</blockquote>
-<p class="tg-editor__block">Реквизиты берутся из карточки клиента: <code class="tg-text-sm" translate="no">client.requisites</code>.</p>
+<p class="tg-editor__block">Реквизиты берутся из карточки клиента: <code translate="no">client.requisites</code>.</p>
 </div>
 <div class="tg-editor__status tg-text-xs"><span>Изменено сегодня в 14:02</span><span data-editor-count>48 слов</span></div>
 <div class="tg-selection-toolbar" role="toolbar" aria-label="Действия с выделенным" id="demo-selection-toolbar" hidden><button class="tg-btn tg-btn--ghost tg-text-sm tg-fw-medium" type="button" data-selection-action="improve"><svg class="tg-icon tg-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/zap.svg#zap"></use></svg><span class="tg-btn__label">Улучшить</span></button><button class="tg-btn tg-btn--ghost tg-text-sm tg-fw-medium" type="button" data-selection-action="comment"><svg class="tg-icon tg-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/message-circle.svg#message-circle"></use></svg><span class="tg-btn__label">Комментарий</span></button><span class="tg-toolbar__separator" role="separator" aria-orientation="vertical"></span><button class="tg-icon-btn tg-icon-btn--ghost tg-fw-medium" type="button" aria-label="Жирный" data-command="bold"><svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/bold.svg#bold"></use></svg></button></div>
@@ -1762,7 +1762,7 @@
 <h3 id="scene-discussion" class="catalog-subheading" data-catalog-title="Обсуждение и ввод сообщения" data-catalog-parent="compositions" data-catalog-group="Сцены и экраны">Обсуждение и ввод сообщения</h3>
 <div data-catalog-example="compositions:0" class="example-panel"><div class="example-body"><iframe class="composition-preview" id="composition-preview" src="compositions.html" title="Интерактивный пример композиций TDS"></iframe></div>
   <p class="example-rule">Используйте <code translate="no">tg-comment__action-grid</code> внутри <code translate="no">tg-comment__actions</code> для реакций, ответа и вложений. Кнопки центрируются в равных ячейках: две колонки в узкой группе и четыре при ширине от 30&nbsp;rem. Время и сообщения статуса оставляйте вне сетки; для обычного ряда подходит <code translate="no">tg-comment__actions tg-row</code>.</p>
-  <details class="example-code tg-disclosure tg-disclosure--compact tg-disclosure--embedded" name="catalog-html"><summary class="tg-disclosure__trigger tg-text-sm tg-fw-medium">Посмотреть HTML</summary><div class="tg-disclosure__content tg-col"><pre class="tg-code-block tg-scroll-region tg-text-xs" tabindex="0" role="group" aria-label="HTML примера" translate="no"><code translate="no">&lt;div class="tg-page-shell"&gt;
+  <details class="example-code tg-disclosure tg-disclosure--compact tg-disclosure--embedded" name="catalog-html"><summary class="tg-disclosure__trigger tg-text-sm tg-fw-medium">Посмотреть HTML</summary><div class="tg-disclosure__content tg-col"><pre class="tg-code-block tg-scroll-region" tabindex="0" role="group" aria-label="HTML примера" translate="no"><code translate="no">&lt;div class="tg-page-shell"&gt;
   &lt;header class="tg-page-header"&gt;
     &lt;div class="tg-container tg-row"&gt;
       &lt;a class="tg-brand tg-header__title tg-text" href="#demo-content"&gt;&lt;svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;use href="../dist/icons/message-square.svg#message-square"&gt;&lt;/use&gt;&lt;/svg&gt;Обсуждение&lt;/a&gt;
@@ -1851,7 +1851,7 @@
 <ol class="tg-agent-steps" aria-label="Ход работы помощника">
 <li class="tg-agent-step tg-text-sm" data-state="done"><span class="tg-agent-step__icon"><svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/check.svg#check"></use></svg></span><span class="tg-agent-step__label">Нашёл 3 неоплаченных счёта</span><span class="tg-agent-step__time tg-text-xs">2,1 с</span>
 <details class="tg-agent-step__detail"><summary>Результаты поиска</summary><ul><li><a href="#compositions">INV-1043 · Север · 8 900 ₽</a></li><li><a href="#compositions">INV-1044 · Гранит · 31 000 ₽</a></li><li><a href="#compositions">INV-1045 · Лесная артель · 4 200 ₽</a></li></ul></details></li>
-<li class="tg-agent-step tg-text-sm" data-state="error"><span class="tg-agent-step__icon"><svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/alert-circle.svg#alert-circle"></use></svg></span><span class="tg-agent-step__label">Не удалось открыть <code class="tg-text-xs" translate="no">crm.export</code>: нет доступа</span><span class="tg-agent-step__time tg-text-xs">0,4 с</span></li>
+<li class="tg-agent-step tg-text-sm" data-state="error"><span class="tg-agent-step__icon"><svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/alert-circle.svg#alert-circle"></use></svg></span><span class="tg-agent-step__label">Не удалось открыть <code translate="no">crm.export</code>: нет доступа</span><span class="tg-agent-step__time tg-text-xs">0,4 с</span></li>
 <li class="tg-agent-step tg-text-sm" data-state="running" id="demo-agent-running"><span class="tg-agent-step__icon"><span class="tg-spinner" aria-hidden="true"></span></span><span class="tg-agent-step__label">Готовлю напоминания клиентам</span><span class="tg-agent-step__time tg-text-xs" data-agent-timer>3 с</span></li>
 </ol>
 <p class="tg-sr-only" role="status" id="demo-agent-status"></p>
@@ -1893,12 +1893,12 @@
 
 <section id="start" class="catalog-section start-section" data-search-keywords="подключение установка настройка css scss telegram t-design-system.css --button-color --button-text-color --radius --space-4" data-catalog-title="Подключение и настройка" data-catalog-group="Эффекты и интеграция">
   <div class="section-heading"><div><h2>Подключение и настройка</h2><p>Подключите таблицу стилей и добавьте классы TDS в HTML. Цвета, отступы и радиусы можно настроить через переменные CSS.</p></div><code translate="no" class="class-tag">t-design-system.css</code></div>
-  <div class="install-grid"><div><span class="mini-label">Обычный HTML</span><pre translate="no" class="tg-code-block tg-scroll-region tg-text-xs" tabindex="0" role="region" aria-label="Подключение CSS и кнопка"><code translate="no">&lt;link rel="stylesheet"
+  <div class="install-grid"><div><span class="mini-label">Обычный HTML</span><pre translate="no" class="tg-code-block tg-scroll-region" tabindex="0" role="region" aria-label="Подключение CSS и кнопка"><code translate="no">&lt;link rel="stylesheet"
   href="t-design-system.min.css"&gt;
 
 &lt;button class="tg-btn tg-btn--primary"&gt;
   Начать
-&lt;/button&gt;</code></pre></div><div><span class="mini-label">Ваши настройки</span><pre translate="no" class="tg-code-block tg-scroll-region tg-text-xs" tabindex="0" role="region" aria-label="Настройка токенов темы"><code translate="no">:root {
+&lt;/button&gt;</code></pre></div><div><span class="mini-label">Ваши настройки</span><pre translate="no" class="tg-code-block tg-scroll-region" tabindex="0" role="region" aria-label="Настройка токенов темы"><code translate="no">:root {
   --button-color: #18745b;
   --button-text-color: #fff;
   --radius: .75rem;
@@ -1906,7 +1906,7 @@
 }</code></pre></div></div>
   <div class="cascade-map" aria-label="Порядок CSS-слоёв"><span>reset</span><b>→</b><span>tokens</span><b>→</b><span>themes</span><b>→</b><span>base</span><b>→</b><span>components</span><b>→</b><span>utilities</span><b>→</b><span>visibility</span></div>
   <p>Для оформления и нативных элементов достаточно CSS. Чтобы добавить отклик на нажатие кнопки, подключите <code translate="no">ui.js</code> как модуль. Логику поиска, меню, вкладок и других сложных виджетов реализуйте в приложении.</p>
-  <pre translate="no" class="tg-code-block tg-scroll-region tg-text-xs" tabindex="0" role="region" aria-label="Подключение JavaScript"><code translate="no">&lt;script type="module" src="ui.js"&gt;&lt;/script&gt;</code></pre>
+  <pre translate="no" class="tg-code-block tg-scroll-region" tabindex="0" role="region" aria-label="Подключение JavaScript"><code translate="no">&lt;script type="module" src="ui.js"&gt;&lt;/script&gt;</code></pre>
   <p>Для Telegram подключите <code translate="no">telegram.css</code> после основного CSS и <code translate="no">telegram.js</code> как модуль для синхронизации темы. <a class="tg-link" href="../dist/ui.js" download>Скачать ui.js</a> · <a class="tg-link" href="../dist/effects.js" download>effects.js — зависимость ui.js</a> · <a class="tg-link" href="../dist/telegram.js" download>Скачать telegram.js</a>. Подробности, SCSS-модули, обязанности приложения и интеграция Angular — в <a class="tg-link" href="https://github.com/urasfinks/t-design-system#readme">README библиотеки</a>.</p>
   <p class="tg-text-sm tg-text-muted">Собственный CSS вне слоёв имеет приоритет при интеграции библиотеки. Приложения этого проекта используют публичные компоненты и утилиты TDS; общие недостающие варианты добавляют в библиотеку.</p>
   <div class="download-row"><a class="tg-btn tg-btn--primary tg-fw-medium" href="../dist/t-design-system.min.css" download>Скачать CSS<svg viewBox="0 0 24 24" class="tg-icon" aria-hidden="true"><use href="../dist/icons/arrow-down.svg#arrow-down"></use></svg></a><a class="tg-btn tg-btn--ghost tg-fw-medium" href="../dist/telegram.min.css" download>Адаптер Telegram<svg viewBox="0 0 24 24" class="tg-icon" aria-hidden="true"><use href="../dist/icons/arrow-down.svg#arrow-down"></use></svg></a></div>
@@ -1922,7 +1922,7 @@
   <div class="tg-empty" id="icon-empty" hidden><h3 class="tg-empty__title tg-text-lg tg-fw-semibold">Иконки не найдены</h3><p class="tg-empty__description">Попробуйте другой запрос.</p></div>
   <p class="tg-label tg-text-sm tg-fw-medium">Разметка выбранной иконки</p>
   <div class="tg-col">
-    <pre translate="no" class="tg-code-block code-block tg-text-xs"><code translate="no" id="icon-markup" tabindex="0" aria-label="Разметка выбранной иконки"></code></pre>
+    <pre translate="no" class="tg-code-block code-block"><code translate="no" id="icon-markup" tabindex="0" aria-label="Разметка выбранной иконки"></code></pre>
     <div class="tg-row">
       <button class="tg-btn tg-btn--secondary tg-fw-medium" id="icon-copy" type="button">Скопировать разметку</button>
       <span id="icon-copy-status" role="status" aria-live="polite"></span>

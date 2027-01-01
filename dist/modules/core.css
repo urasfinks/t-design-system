@@ -338,6 +338,10 @@
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
   }
+  :where(code, pre, .tg-code-block) {
+    font-size: var(--fs-sm);
+    font-family: var(--font-family-mono);
+  }
   :where(h1, h2, h3, h4, h5, h6, b, strong, small, sub, sup, th, button, input, select, textarea, kbd) {
     font-size: inherit;
     font-weight: inherit;

@@ -339,6 +339,10 @@
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
   }
+  :where(code, pre, .tg-code-block) {
+    font-size: var(--fs-sm);
+    font-family: var(--font-family-mono);
+  }
   :where(h1, h2, h3, h4, h5, h6, b, strong, small, sub, sup, th, button, input, select, textarea, kbd) {
     font-size: inherit;
     font-weight: inherit;
@@ -3740,11 +3744,7 @@
   .tg-message__body :is(ul, ol) {
     padding-inline-start: var(--space-6);
   }
-  .tg-message__body code {
-    font-family: var(--font-family-mono);
-  }
   .tg-message__body code:not(pre code) {
-    font-size: var(--fs-sm);
     padding: calc(var(--space-1) * 0.375) calc(var(--space-1) * 1.75);
     border-radius: var(--radius-xs);
     corner-shape: var(--corner-shape);
@@ -3759,7 +3759,6 @@
     border-radius: var(--radius-control);
     corner-shape: var(--corner-shape);
     background: var(--background-muted);
-    font-family: var(--font-family-mono);
     line-height: 1.5;
   }
   .tg-message--user {
@@ -4041,9 +4040,6 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-  .tg-agent-step__label code {
-    font-family: var(--font-family-mono);
   }
   .tg-agent-step__time {
     font-variant-numeric: tabular-nums;
@@ -5638,7 +5634,6 @@
     corner-shape: var(--corner-shape);
     background: var(--background-muted);
     color: var(--text-color);
-    font-family: var(--font-family-mono);
     line-height: 1.5;
     tab-size: 2;
   }
@@ -9130,11 +9125,7 @@
   .tg-editor__content li + li {
     margin-block-start: var(--space-1);
   }
-  .tg-editor__content code {
-    font-family: var(--font-family-mono);
-  }
   .tg-editor__content code:not(pre code) {
-    font-size: var(--fs-sm);
     padding: calc(var(--space-1) * 0.375) calc(var(--space-1) * 1.75);
     border-radius: var(--radius-xs);
     corner-shape: var(--corner-shape);

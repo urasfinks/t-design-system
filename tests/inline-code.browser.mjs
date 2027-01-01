@@ -16,6 +16,9 @@ try {
     table.className = 'tg-table';
     table.insertRow().insertCell().append(paragraph.cloneNode(true));
     message.replaceChildren(paragraph, table, pre);
+    const block = pre.cloneNode(true);
+    block.className = 'tg-code-block';
+    document.querySelector('#demo-editor-content').append(block);
   });
   for (const width of [320, 390, 1440]) for (const size of [16, 32]) {
     await page.setViewportSize({ width, height: 900 });
@@ -45,6 +48,9 @@ try {
           message: styles(message.querySelector('code')),
           cell: styles(message.querySelector('td code')),
           small: getComputedStyle(document.querySelector('.tg-badge')).fontSize,
+          mismatches: [...document.querySelectorAll('pre, code, .tg-code-block')]
+            .filter(node => getComputedStyle(node).fontSize !== getComputedStyle(code).fontSize)
+            .map(node => [node.tagName, node.className, getComputedStyle(node).fontSize]).slice(0, 5),
           blockPadding: getComputedStyle(message.querySelector('pre code')).padding
         };
       }, { theme, size });
@@ -56,6 +62,7 @@ try {
       assert.deepEqual(result.editor, result.cell, context);
       assert.equal(result.editor[0], `${size * 3 / 32}px ${size * 7 / 16}px`, context);
       assert.equal(result.editor[5], result.small, context);
+      assert.deepEqual(result.mismatches, [], context);
       assert.equal(result.blockPadding, '0px', context);
     }
   }
@@ -65,6 +72,9 @@ try {
     root.style.setProperty('--space-1', '8px');
     root.style.setProperty('--fs-sm', '15px');
     root.style.setProperty('--radius-xs', '7px');
+    for (const node of document.querySelectorAll('pre, code, .tg-code-block')) {
+      if (getComputedStyle(node).fontSize !== '15px') throw new Error(node.outerHTML.slice(0, 100));
+    }
     return ['#demo-editor code', '.tg-message__body p code', '.tg-message__body td code'].map(selector => {
       const code = document.querySelector(selector);
       const style = getComputedStyle(code);

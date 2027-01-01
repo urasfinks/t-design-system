@@ -5,7 +5,7 @@
       "name": "core",
       "file": "modules/core.css",
       "dependencies": [],
-      "bytes": 22382
+      "bytes": 22495
     },
     {
       "name": "icons",
@@ -102,7 +102,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 17168
+      "bytes": 16947
     },
     {
       "name": "bottom-panel",
@@ -143,7 +143,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 6058
+      "bytes": 6016
     },
     {
       "name": "progress",
@@ -199,7 +199,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 6004
+      "bytes": 5900
     },
     {
       "name": "actions",

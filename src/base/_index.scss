@@ -30,6 +30,11 @@
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
   }
+  // Size the block too, so its line box follows the same scale as the code.
+  :where(code, pre, .tg-code-block) {
+    @include text-sm;
+    font-family: var(--font-family-mono);
+  }
   // Semantic elements inherit the text scale. Set size and weight explicitly in markup.
   :where(h1, h2, h3, h4, h5, h6, b, strong, small, sub, sup, th, button, input, select, textarea, kbd) {
     font-size: inherit;

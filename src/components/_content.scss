@@ -33,7 +33,6 @@
     @include corners.apply(var(--radius-inset));
     background: var(--background-muted);
     color: var(--text-color);
-    font-family: var(--font-family-mono);
     line-height: 1.5;
     tab-size: 2;
   }

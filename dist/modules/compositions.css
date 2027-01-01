@@ -220,11 +220,7 @@
   .tg-message__body :is(ul, ol) {
     padding-inline-start: var(--space-6);
   }
-  .tg-message__body code {
-    font-family: var(--font-family-mono);
-  }
   .tg-message__body code:not(pre code) {
-    font-size: var(--fs-sm);
     padding: calc(var(--space-1) * 0.375) calc(var(--space-1) * 1.75);
     border-radius: var(--radius-xs);
     corner-shape: var(--corner-shape);
@@ -239,7 +235,6 @@
     border-radius: var(--radius-control);
     corner-shape: var(--corner-shape);
     background: var(--background-muted);
-    font-family: var(--font-family-mono);
     line-height: 1.5;
   }
   .tg-message--user {
@@ -521,9 +516,6 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-  .tg-agent-step__label code {
-    font-family: var(--font-family-mono);
   }
   .tg-agent-step__time {
     font-variant-numeric: tabular-nums;

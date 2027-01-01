@@ -1,15 +1,9 @@
-@use '../base';
 @use '../base/corners';
 
 @mixin code {
-  code {
-    font-family: var(--font-family-mono);
-  }
-
   // Preformatted blocks own their own padding, background and scrolling.
   code:not(pre code) {
     // Leave space between highlights even in compact table rows.
-    @include base.text-sm;
     padding: calc(var(--space-1) * .375) calc(var(--space-1) * 1.75);
     @include corners.apply(var(--radius-xs));
     background: var(--background-muted);

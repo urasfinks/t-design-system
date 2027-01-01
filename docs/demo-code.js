@@ -6,7 +6,7 @@ function disclosure(markup, { label = 'Посмотреть HTML', copy = false 
   summary.className = 'tg-disclosure__trigger tg-text-sm tg-fw-medium';
   summary.textContent = label;
   const pre = document.createElement('pre');
-  pre.className = 'tg-code-block tg-scroll-region tg-text-xs';
+  pre.className = 'tg-code-block tg-scroll-region';
   pre.tabIndex = 0;
   // Code viewers are small named groups, not hundreds of page landmarks.
   pre.setAttribute('role', 'group');
