@@ -1,3 +1,4 @@
+import { initLineNumbers } from '../dist/line-numbers.js';
 import '../dist/ui.js';
 import { initCatalogEffects } from './catalog-effects.js';
 import './icon-browser.js';
@@ -11,6 +12,7 @@ import { initCatalogComponents } from './catalog-components.js';
 initDemoNavigation();
 // Freeze copyable source before demo behavior enhances native fallbacks and ARIA.
 initDemoCode();
+initLineNumbers(document.getElementById('demo-source'));
 initCatalogDemos();
 initCatalogComponents();
 initCatalogEffects();

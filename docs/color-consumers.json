@@ -1,7 +1,7 @@
 {
-  "componentFiles": 41,
+  "componentFiles": 42,
   "foundationFiles": 4,
-  "declarations": 711,
+  "declarations": 713,
   "consumers": [
     {
       "file": "base/_index.scss",
@@ -2201,6 +2201,22 @@
         "--accent-soft"
       ],
       "value": "var(--accent-soft)"
+    },
+    {
+      "file": "components/_editor.scss",
+      "property": "border-inline-end",
+      "roles": [
+        "--border-subtle-color"
+      ],
+      "value": "1px solid var(--border-subtle-color)"
+    },
+    {
+      "file": "components/_editor.scss",
+      "property": "color",
+      "roles": [
+        "--text-secondary"
+      ],
+      "value": "var(--text-secondary)"
     },
     {
       "file": "components/_editor.scss",

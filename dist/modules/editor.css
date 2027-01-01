@@ -120,6 +120,86 @@
       padding: var(--space-4);
     }
   }
+  .tg-line-numbers {
+    display: flex;
+    min-inline-size: 0;
+    line-height: 1.5em;
+  }
+  .tg-line-numbers > textarea {
+    min-inline-size: 0;
+    min-block-size: 12rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--text-color);
+    font: inherit;
+  }
+  .tg-line-numbers > textarea:focus {
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+  }
+  .tg-line-numbers > textarea::placeholder {
+    color: var(--text-secondary);
+    opacity: 1;
+  }
+  .tg-line-numbers > textarea {
+    display: block;
+    flex: 1 1 0%;
+    max-inline-size: none;
+    resize: vertical;
+    padding: var(--space-3);
+    padding-inline-start: var(--space-4);
+  }
+  .tg-line-numbers:has(> .tg-line-numbers__gutter) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: minmax(max-content, 1fr);
+    contain: size;
+    contain-intrinsic-block-size: calc(var(--line-rows, 2) * 1lh + 2 * var(--space-3));
+    min-block-size: 12rem;
+    resize: vertical;
+    overflow: auto;
+  }
+  .tg-line-numbers:has(> .tg-line-numbers__gutter) > textarea {
+    align-self: stretch;
+    resize: none;
+    overflow: hidden;
+  }
+  .tg-line-numbers > textarea, .tg-line-numbers__row::after {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    text-align: start;
+  }
+  .tg-line-numbers__gutter {
+    flex: none;
+    inline-size: calc(var(--line-digits, 2) * 1ch + 2 * var(--space-3) + 1px);
+    padding: var(--space-3);
+    border-inline-end: 1px solid var(--border-subtle-color);
+    color: var(--text-secondary);
+    overflow: clip;
+    user-select: none;
+    pointer-events: none;
+  }
+  .tg-line-numbers__row {
+    position: relative;
+    min-block-size: 1lh;
+  }
+  .tg-line-numbers__row::before {
+    content: attr(data-line-number);
+    font-size: var(--fs-xs);
+    font-family: var(--font-family-mono);
+    position: absolute;
+    inset-inline: 0;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .tg-line-numbers__row::after {
+    content: attr(data-line-text);
+    display: block;
+    inline-size: var(--line-measure, 100%);
+    visibility: hidden;
+  }
   .tg-editor__block {
     margin-inline: calc(var(--space-2) * -1);
     padding: var(--space-1) var(--space-2);

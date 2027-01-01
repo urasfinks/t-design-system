@@ -20,6 +20,7 @@
     "./scss/components/*": "./src/components/_*.scss",
     "./telegram/js": "./dist/telegram.js",
     "./effects/js": "./dist/effects.js",
+    "./line-numbers/js": "./dist/line-numbers.js",
     "./ui/js": "./dist/ui.js",
     "./icons.json": "./dist/icons.json",
     "./icons/*": "./dist/icons/*.svg",

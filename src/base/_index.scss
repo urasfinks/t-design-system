@@ -2,6 +2,9 @@
 @use '../themes';
 @use '../components/control-states';
 
+@mixin text-xs { font-size: var(--fs-xs); }
+@mixin fw-light { font-weight: var(--fw-light); }
+
 // Shared by the small text utility and the badge's default typography.
 @mixin text-sm { font-size: var(--fs-sm); }
 

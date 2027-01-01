@@ -12,6 +12,7 @@
     --fs-sm: clamp(.8125rem, .78rem + .25vw, .875rem);
     --fs: 1rem;
     --fs-lg: clamp(1rem, .98rem + .35vw, 1.125rem);
+    --fw-light: 300;
     --fw-regular: 400;
     --fw-medium: 500;
     --fw-semibold: 600;
@@ -108,7 +109,7 @@
     --background-muted-derived: oklab(from var(--background-panel) clamp(0, calc(l + var(--color-inversion) * var(--surface-lightness-step)), 1) a b);
     --background-muted: var(--background-muted-derived);
     --text-main: var(--text-color);
-    --text-secondary: color-mix(in srgb, var(--text-main) 70%, var(--background-panel));
+    --text-secondary: color-mix(in srgb, var(--text-main) var(--text-secondary-weight), var(--background-panel));
     --accent-main: var(--button-color);
     --accent-strong: color-mix(in srgb, var(--accent-main) 72%, var(--color-black));
     --accent-soft: color-mix(in srgb, var(--accent-main) 12%, var(--surface-bg));
@@ -201,6 +202,7 @@
     --color-inversion: -1;
     --select-arrow: var(--select-arrow-light);
     --select-arrow-hover: var(--select-arrow-hover-light);
+    --text-secondary-weight: 59%;
     --tds-bg: #f5f5f5;
     --tds-button: #2481cc;
     --tds-text: #000000;
@@ -216,6 +218,7 @@
       --color-inversion: 1;
       --select-arrow: var(--select-arrow-dark);
       --select-arrow-hover: var(--select-arrow-hover-dark);
+      --text-secondary-weight: 60%;
       --tds-bg: #18212d;
       --tds-button: #2fa6ff;
       --tds-text: #ffffff;
@@ -226,6 +229,7 @@
       --color-inversion: 1;
       --select-arrow: var(--select-arrow-dark);
       --select-arrow-hover: var(--select-arrow-hover-dark);
+      --text-secondary-weight: 52%;
       --tds-bg: #000000;
       --tds-button: #2fa6ff;
       --tds-text: #ffffff;
@@ -237,6 +241,7 @@
     --color-inversion: 1;
     --select-arrow: var(--select-arrow-dark);
     --select-arrow-hover: var(--select-arrow-hover-dark);
+    --text-secondary-weight: 60%;
     --tds-bg: #18212d;
     --tds-button: #2fa6ff;
     --tds-text: #ffffff;
@@ -248,6 +253,7 @@
     --color-inversion: 1;
     --select-arrow: var(--select-arrow-dark);
     --select-arrow-hover: var(--select-arrow-hover-dark);
+    --text-secondary-weight: 52%;
     --tds-bg: #000000;
     --tds-button: #2fa6ff;
     --tds-text: #ffffff;
@@ -258,6 +264,7 @@
     --color-inversion: -1;
     --select-arrow: var(--select-arrow-light);
     --select-arrow-hover: var(--select-arrow-hover-light);
+    --text-secondary-weight: 59%;
     --tds-bg: #f5f5f5;
     --tds-button: #2481cc;
     --tds-text: #000000;

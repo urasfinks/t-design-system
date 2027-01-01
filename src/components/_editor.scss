@@ -3,6 +3,7 @@
 @use '../base';
 @use 'floating';
 @use 'panel-parts';
+@use 'field-surface';
 
 // Text editor shell and the toolbar at a selection. The editor engine owns editing;
 // TDS gives the frame, the reading typography inside and the selected-block state.
@@ -76,6 +77,74 @@
     ::selection { background: var(--accent-soft); }
     @media (max-width: 36rem) { padding: var(--space-4); }
   }
+  // Keep the text metrics identical on both sides, including soft wraps.
+  .tg-line-numbers {
+    display: flex;
+    min-inline-size: 0;
+    // Smaller digits inherit the resolved height of a textarea line.
+    line-height: 1.5em;
+    > textarea {
+      @include field-surface.bare-control(12rem);
+      display: block;
+      flex: 1 1 0%;
+      max-inline-size: none;
+      resize: vertical;
+      padding: var(--space-3);
+      padding-inline-start: var(--space-4);
+    }
+    // One scroll surface for both columns. Without JS the textarea keeps its own scroll.
+    &:has(> .tg-line-numbers__gutter) {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-rows: minmax(max-content, 1fr);
+      // Flex parents with an indefinite height must size the editor by rows, not the whole document.
+      contain: size;
+      contain-intrinsic-block-size: calc(var(--line-rows, 2) * 1lh + 2 * var(--space-3));
+      min-block-size: 12rem;
+      resize: vertical;
+      overflow: auto;
+      > textarea {
+        align-self: stretch;
+        resize: none;
+        overflow: hidden;
+      }
+    }
+    > textarea, &__row::after {
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
+      text-align: start;
+    }
+  }
+  .tg-line-numbers__gutter {
+    flex: none;
+    inline-size: calc(var(--line-digits, 2) * 1ch + 2 * var(--space-3) + 1px);
+    padding: var(--space-3);
+    border-inline-end: 1px solid var(--border-subtle-color);
+    color: var(--text-secondary);
+    overflow: clip;
+    user-select: none;
+    pointer-events: none;
+  }
+  .tg-line-numbers__row {
+    position: relative;
+    min-block-size: 1lh;
+    &::before {
+      content: attr(data-line-number);
+      @include base.text-xs;
+      font-family: var(--font-family-mono);
+      position: absolute;
+      inset-inline: 0;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    &::after {
+      content: attr(data-line-text);
+      display: block;
+      inline-size: var(--line-measure, 100%);
+      visibility: hidden;
+    }
+  }
+
   // A selected block: accent frame on the soft accent, set by the editor.
   .tg-editor__block {
     margin-inline: calc(var(--space-2) * -1);

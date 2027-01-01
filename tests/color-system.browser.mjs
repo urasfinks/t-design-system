@@ -11,7 +11,8 @@ try {
   for (const name of ['light', 'dark', 'ios-dark']) {
     await theme(name);
     await page.mouse.move(0, 0);
-    const sample = await page.evaluate(() => {
+    const weight = { light: 59, dark: 60, 'ios-dark': 52 }[name];
+    const sample = await page.evaluate(weight => {
       const ctx = document.createElement('canvas').getContext('2d');
       const rgb = color => { ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = color; ctx.fillRect(0, 0, 1, 1); return [...ctx.getImageData(0, 0, 1, 1).data]; };
       const resolve = expression => { const el = document.createElement('span'); el.style.color = expression; document.body.append(el); const color = getComputedStyle(el).color; el.remove(); return color; };
@@ -23,8 +24,11 @@ try {
       const inversion = Number(getComputedStyle(document.documentElement).getPropertyValue('--color-inversion'));
       const consumers = ['.tg-input', '.tg-search', '.tg-input-group', '.tg-btn--secondary', '.tg-tabs', '.tg-menu__item'].map(selector => ({ selector, rgba: rgb(getComputedStyle(document.querySelector('#color-system-test ' + selector)).backgroundColor) }));
       consumers.push({ selector: '.tg-switch::before', rgba: rgb(getComputedStyle(document.querySelector('#color-system-test .tg-switch'), '::before').backgroundColor) });
-      return { inversion, chromaticAxes, panelL: L(panel), baseL: L(base), mutedStep: L(muted) - L(panel), expectedMuted: rgb(muted), consumers };
-    });
+      const secondary = ['text-secondary', 'text-muted', 'hint-color', 'subtitle-text-color', 'section-header-text-color']
+        .map(role => ({ role, rgba: rgb(token(role)) }));
+      const expectedSecondary = rgb(resolve(`color-mix(in srgb, var(--text-main) ${weight}%, var(--background-panel))`));
+      return { inversion, chromaticAxes, panelL: L(panel), baseL: L(base), mutedStep: L(muted) - L(panel), expectedMuted: rgb(muted), consumers, secondary, expectedSecondary };
+    }, weight);
     assert.equal(sample.inversion, name === 'light' ? -1 : 1);
     assert.ok(Math.abs(sample.panelL - Math.min(1, Math.max(.215, sample.baseL + .06))) < .00001, `${name}: shared panel formula`);
     assert.ok(Math.abs(sample.mutedStep - sample.inversion * .065975) < .00001, `${name}: signed D surface step`);
@@ -33,7 +37,8 @@ try {
       assert.ok(axes.every((axis, i) => Math.abs(axis - baseAxes[i]) < .00001), `${name}: panels preserve both chromatic axes`);
     }
     for (const consumer of sample.consumers) assert.deepEqual(consumer.rgba, sample.expectedMuted, `${name}: ${consumer.selector} inherits the same surface`);
-    checks += 5 + sample.consumers.length;
+    for (const { role, rgba } of sample.secondary) assert.deepEqual(rgba, sample.expectedSecondary, `${name}: --${role} is MIX(T, ${weight}%, P)`);
+    checks += 5 + sample.consumers.length + sample.secondary.length;
     const button = page.locator('#color-system-test .tg-btn--secondary');
     await page.mouse.move(0, 0);
     const idle = await button.evaluate(el => getComputedStyle(el).backgroundColor);

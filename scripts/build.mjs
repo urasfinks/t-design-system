@@ -17,6 +17,9 @@ for (const [input, name] of [['index', 't-design-system'], ['telegram', 'telegra
 
 await buildModules(root);
 
+await copyFile(new URL('src/line-numbers.mjs', root), new URL('dist/line-numbers.js', root));
+await copyFile(new URL('src/line-numbers.d.ts', root), new URL('dist/line-numbers.d.ts', root));
+
 await copyFile(new URL('src/telegram.mjs', root), new URL('dist/telegram.js', root));
 console.log('Built dist/telegram.js (optional theme bridge)');
 

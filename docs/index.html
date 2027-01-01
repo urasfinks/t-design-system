@@ -1756,7 +1756,24 @@
 <div class="tg-selection-toolbar" role="toolbar" aria-label="Действия с выделенным" id="demo-selection-toolbar" hidden><button class="tg-btn tg-btn--ghost tg-text-sm tg-fw-medium" type="button" data-selection-action="improve"><svg class="tg-icon tg-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/zap.svg#zap"></use></svg><span class="tg-btn__label">Улучшить</span></button><button class="tg-btn tg-btn--ghost tg-text-sm tg-fw-medium" type="button" data-selection-action="comment"><svg class="tg-icon tg-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/message-circle.svg#message-circle"></use></svg><span class="tg-btn__label">Комментарий</span></button><span class="tg-toolbar__separator" role="separator" aria-orientation="vertical"></span><button class="tg-icon-btn tg-icon-btn--ghost tg-fw-medium" type="button" aria-label="Жирный" data-command="bold"><svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/bold.svg#bold"></use></svg></button></div>
 <p class="tg-sr-only" role="status" id="demo-editor-status"></p>
 </div>
+<div class="tg-field">
+  <label class="tg-label tg-text-sm tg-fw-medium" for="demo-source">Markdown с номерами строк</label>
+  <div class="tg-editor">
+    <div class="tg-line-numbers">
+      <textarea class="tg-editor__content" id="demo-source" name="source" rows="9" autocomplete="off"># Регламент оплаты
+
+Счёт выставляем в день отгрузки.
+Срок оплаты — 10 рабочих дней.
+
+## Напоминания
+
+- В первый день отправьте письмо.
+- Через неделю позвоните клиенту.</textarea>
+    </div>
   </div>
+</div>
+  </div>
+  <p class="example-rule">Для правок по номеру строки используйте <code translate="no" class="class-tag">.tg-line-numbers</code> и <code translate="no">initLineNumbers</code> из <code translate="no">line-numbers.js</code>. Пустая строка получает номер, а продолжение длинной строки остаётся без номера.</p>
   <p class="example-rule">Оболочка редактора даёт рамку, панель форматирования с клавиатурой панели инструментов и типографику текста внутри: заголовки, списки, код и цитаты выглядят так же, как в остальной системе. Кнопки форматирования показывают состояние выделения через <code translate="no">aria-pressed</code>. Escape внутри блока выбирает блок целиком, стрелки вверх и вниз переходят к соседнему блоку, выбранный блок отмечен рамкой акцента. Над выделенным текстом появляется панель действий; Alt+F10 переводит в неё фокус, Escape возвращает к тексту.</p></div>
 <div class="tg-row tg-mt-4"><a class="tg-btn tg-btn--primary tg-fw-medium" href="compositions.html" target="_blank" rel="noopener">Открыть полный пример<svg class="tg-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/arrow-up-right.svg#arrow-up-right"></use></svg></a><span class="tg-text-sm tg-text-muted">Попробуйте ответ, отправку сообщения и просмотр медиа.</span></div>
 <h3 id="scene-discussion" class="catalog-subheading" data-catalog-title="Обсуждение и ввод сообщения" data-catalog-parent="compositions" data-catalog-group="Сцены и экраны">Обсуждение и ввод сообщения</h3>

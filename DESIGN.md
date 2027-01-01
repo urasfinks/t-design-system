@@ -252,8 +252,9 @@ or a requirement to reproduce its data, business logic or every visual decision.
 The normative color contract is [docs/color-system.md](docs/color-system.md).
 All derivations use `src/tokens/_color-formulas.scss`: TONE in OKLCH with a signed
 light/dark direction, PANEL elevation with a common floor, semantic MIX, and ALPHA.
-Themes provide four source colors and inversion only. No fixed Desktop panel,
-iOS-only mixing weight, switch-only tone formula, or per-component color literal.
+Themes provide four source colors and inversion, and select the shared secondary
+text weight calibrated for at least 4.5:1 contrast on panels and field backgrounds.
+Panel and switch surfaces use shared formulas across themes.
 Fields, switches and neutral control surfaces share the same derived role.
 The complete component role inventory is [docs/color-consumers.json](docs/color-consumers.json).
 Run `npm run check:colors` before completion and regenerate the inventory when consumers change.

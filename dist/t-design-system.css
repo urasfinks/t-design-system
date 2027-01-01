@@ -13,6 +13,7 @@
     --fs-sm: clamp(.8125rem, .78rem + .25vw, .875rem);
     --fs: 1rem;
     --fs-lg: clamp(1rem, .98rem + .35vw, 1.125rem);
+    --fw-light: 300;
     --fw-regular: 400;
     --fw-medium: 500;
     --fw-semibold: 600;
@@ -109,7 +110,7 @@
     --background-muted-derived: oklab(from var(--background-panel) clamp(0, calc(l + var(--color-inversion) * var(--surface-lightness-step)), 1) a b);
     --background-muted: var(--background-muted-derived);
     --text-main: var(--text-color);
-    --text-secondary: color-mix(in srgb, var(--text-main) 70%, var(--background-panel));
+    --text-secondary: color-mix(in srgb, var(--text-main) var(--text-secondary-weight), var(--background-panel));
     --accent-main: var(--button-color);
     --accent-strong: color-mix(in srgb, var(--accent-main) 72%, var(--color-black));
     --accent-soft: color-mix(in srgb, var(--accent-main) 12%, var(--surface-bg));
@@ -202,6 +203,7 @@
     --color-inversion: -1;
     --select-arrow: var(--select-arrow-light);
     --select-arrow-hover: var(--select-arrow-hover-light);
+    --text-secondary-weight: 59%;
     --tds-bg: #f5f5f5;
     --tds-button: #2481cc;
     --tds-text: #000000;
@@ -217,6 +219,7 @@
       --color-inversion: 1;
       --select-arrow: var(--select-arrow-dark);
       --select-arrow-hover: var(--select-arrow-hover-dark);
+      --text-secondary-weight: 60%;
       --tds-bg: #18212d;
       --tds-button: #2fa6ff;
       --tds-text: #ffffff;
@@ -227,6 +230,7 @@
       --color-inversion: 1;
       --select-arrow: var(--select-arrow-dark);
       --select-arrow-hover: var(--select-arrow-hover-dark);
+      --text-secondary-weight: 52%;
       --tds-bg: #000000;
       --tds-button: #2fa6ff;
       --tds-text: #ffffff;
@@ -238,6 +242,7 @@
     --color-inversion: 1;
     --select-arrow: var(--select-arrow-dark);
     --select-arrow-hover: var(--select-arrow-hover-dark);
+    --text-secondary-weight: 60%;
     --tds-bg: #18212d;
     --tds-button: #2fa6ff;
     --tds-text: #ffffff;
@@ -249,6 +254,7 @@
     --color-inversion: 1;
     --select-arrow: var(--select-arrow-dark);
     --select-arrow-hover: var(--select-arrow-hover-dark);
+    --text-secondary-weight: 52%;
     --tds-bg: #000000;
     --tds-button: #2fa6ff;
     --tds-text: #ffffff;
@@ -259,6 +265,7 @@
     --color-inversion: -1;
     --select-arrow: var(--select-arrow-light);
     --select-arrow-hover: var(--select-arrow-hover-light);
+    --text-secondary-weight: 59%;
     --tds-bg: #f5f5f5;
     --tds-button: #2481cc;
     --tds-text: #000000;
@@ -3384,6 +3391,9 @@
   }
   .tg-text-display {
     font-size: var(--fs-display);
+  }
+  .tg-fw-light {
+    font-weight: var(--fw-light);
   }
   .tg-fw-regular, .tg-disclosure__trigger--regular {
     font-weight: var(--fw-regular);
@@ -9157,6 +9167,86 @@
     .tg-editor__content {
       padding: var(--space-4);
     }
+  }
+  .tg-line-numbers {
+    display: flex;
+    min-inline-size: 0;
+    line-height: 1.5em;
+  }
+  .tg-line-numbers > textarea {
+    min-inline-size: 0;
+    min-block-size: 12rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--text-color);
+    font: inherit;
+  }
+  .tg-line-numbers > textarea:focus {
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+  }
+  .tg-line-numbers > textarea::placeholder {
+    color: var(--text-secondary);
+    opacity: 1;
+  }
+  .tg-line-numbers > textarea {
+    display: block;
+    flex: 1 1 0%;
+    max-inline-size: none;
+    resize: vertical;
+    padding: var(--space-3);
+    padding-inline-start: var(--space-4);
+  }
+  .tg-line-numbers:has(> .tg-line-numbers__gutter) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: minmax(max-content, 1fr);
+    contain: size;
+    contain-intrinsic-block-size: calc(var(--line-rows, 2) * 1lh + 2 * var(--space-3));
+    min-block-size: 12rem;
+    resize: vertical;
+    overflow: auto;
+  }
+  .tg-line-numbers:has(> .tg-line-numbers__gutter) > textarea {
+    align-self: stretch;
+    resize: none;
+    overflow: hidden;
+  }
+  .tg-line-numbers > textarea, .tg-line-numbers__row::after {
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    text-align: start;
+  }
+  .tg-line-numbers__gutter {
+    flex: none;
+    inline-size: calc(var(--line-digits, 2) * 1ch + 2 * var(--space-3) + 1px);
+    padding: var(--space-3);
+    border-inline-end: 1px solid var(--border-subtle-color);
+    color: var(--text-secondary);
+    overflow: clip;
+    user-select: none;
+    pointer-events: none;
+  }
+  .tg-line-numbers__row {
+    position: relative;
+    min-block-size: 1lh;
+  }
+  .tg-line-numbers__row::before {
+    content: attr(data-line-number);
+    font-size: var(--fs-xs);
+    font-family: var(--font-family-mono);
+    position: absolute;
+    inset-inline: 0;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+  .tg-line-numbers__row::after {
+    content: attr(data-line-text);
+    display: block;
+    inline-size: var(--line-measure, 100%);
+    visibility: hidden;
   }
   .tg-editor__block {
     margin-inline: calc(var(--space-2) * -1);

@@ -239,7 +239,7 @@ macOS и гостевые страницы, которые сервер отда
 | `tg-text-display` | `--fs-display` | 24–32 px |
 
 Размеры кроме базового адаптируются к ширине экрана в пределах токенов TDS.
-Начертания: `tg-fw-regular` — 400, `tg-fw-medium` — 500,
+Начертания: `tg-fw-light` — 300, `tg-fw-regular` — 400, `tg-fw-medium` — 500,
 `tg-fw-semibold` — 600, `tg-fw-bold` — 700.
 `tg-text-base` и `tg-fw-regular` возвращают базовый размер и обычное начертание
 внутри контейнера с другой типографикой.
@@ -294,7 +294,7 @@ macOS и гостевые страницы, которые сервер отда
 | Цвета | `--bg-color`, `--text-color`, `--hint-color`, `--link-color`, `--button-color`, `--button-text-color` |
 | Поверхности | `--section-bg-color`, `--secondary-bg-color`, `--header-bg-color`, `--bottom-bar-bg-color` |
 | Семантика | `--accent-text-color`, `--destructive-text-color`, `--subtitle-text-color`, `--section-header-text-color`, `--section-separator-color`, `--highlight-bg-color`, `--highlight-ficus-color` |
-| Шрифты | `--font-family`, `--fs-xs`, `--fs-sm`, `--fs`, `--fs-lg`, `--fs-display`, `--fw-regular`, `--fw-medium`, `--fw-semibold`, `--fw-bold` |
+| Шрифты | `--font-family`, `--fs-xs`, `--fs-sm`, `--fs`, `--fs-lg`, `--fs-display`, `--fw-light`, `--fw-regular`, `--fw-medium`, `--fw-semibold`, `--fw-bold` |
 | Ритм | `--space-1` … `--space-6`, `--space-8`, `--space-10`, `--space-12`, `--space-16` (4–64 px при 1rem = 16px) |
 | [Отступы панелей и полей](docs/component-standard.md#отступы-соседних-карточек) | `--layout-gap` между панелями, `--card-padding` внутри карточки, `--field-gap` между подписью, контролом и подсказкой |
 | Геометрия | `--radius-xs`, `--radius-sm`, `--radius`, `--radius-lg`, `--radius-pill`, `--control-h`, `--icon-avatar` |
@@ -804,6 +804,46 @@ backdrop-filter остаётся полупрозрачная поверхнос
 из исходного `styles.scss` и осознанные исключения можно найти
 в [отчёте аудита](docs/source-audit.md) в репозитории.
 
+## Текст с номерами строк
+
+Для Markdown и других документов, в которых важно найти строку по номеру,
+поместите обычное поле в `.tg-line-numbers` внутри `.tg-editor`.
+Подключите CSS системы (или модули core и editor) и модуль `dist/line-numbers.js`.
+
+```html
+<div class="tg-field">
+  <label class="tg-label tg-text-sm tg-fw-medium" for="demo-source">Markdown с номерами строк</label>
+  <div class="tg-editor">
+    <div class="tg-line-numbers">
+      <textarea class="tg-editor__content" id="demo-source" name="source" rows="9" autocomplete="off"># Регламент оплаты
+
+Счёт выставляем в день отгрузки.
+Срок оплаты — 10 рабочих дней.
+
+## Напоминания
+
+- В первый день отправьте письмо.
+- Через неделю позвоните клиенту.</textarea>
+    </div>
+  </div>
+</div>
+<script type="module">
+  import { initLineNumbers } from './dist/line-numbers.js';
+  const lines = initLineNumbers(document.getElementById('demo-source'));
+</script>
+```
+
+Первая строка имеет номер 1. Пустые строки и перевод строки в конце файла
+учитываются. Перенос по ширине не меняет номер. Оставьте стандартный мягкий
+перенос. Текст и номера прокручиваются вместе внутри `.tg-line-numbers`.
+Браузер управляет выделением и вводом. Номера скрыты от
+скринридеров и не попадают в значение поля. Без JS остаётся обычное поле.
+
+Вызывайте `initLineNumbers` один раз после вставки поля в DOM. После присвоения
+`textarea.value` вызовите `lines.refresh()`. При удалении поля вызовите
+`lines.destroy()`. Обычный ввод, сброс формы и изменение ширины компонент
+обрабатывает сам. Атрибуты `readonly` и `disabled` задавайте на textarea.
+
 ## Проверки
 
 ```sh
@@ -1192,7 +1232,7 @@ const dispose = initEffects(); // указатель для .tg-effect-*, хол
 | B16 | Диалог и выдвижная панель | `.tg-modal` |
 | PR2 | Карточка тарифа | `.tg-card--featured`, `.tg-price`, `.tg-feature-list`, `.tg-feature-list__item--off` |
 | TS1 | Карточка отзыва | `.tg-testimonial`, `.tg-testimonial__quote`, `.tg-testimonial__author`, `.tg-testimonial__rating`, `.tg-testimonial__media` |
-| T1 | Оболочка редактора и выделение блоков | `.tg-editor`, `.tg-editor__toolbar`, `.tg-editor__content`, `.tg-editor__status`, `.tg-editor__block` |
+| T1 | Оболочка редактора и выделение блоков | `.tg-editor`, `.tg-editor__toolbar`, `.tg-editor__content`, `.tg-editor__status`, `.tg-editor__block`, `.tg-line-numbers` |
 | T2 | Панель у выделения | `.tg-selection-toolbar` |
 | **7. Продвинутые компоненты** | | |
 | B6 | Подтверждение удержанием или свайпом | `.tg-hold-btn`, `.tg-slide-confirm` |

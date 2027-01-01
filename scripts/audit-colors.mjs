@@ -12,7 +12,7 @@ for (const file of files) {
   const source = clean(await readFile(`src/${file}`, 'utf8'));
   assert.doesNotMatch(source, /#[\da-f]{3,8}\b|\b(?:rgb|rgba|hsl|hsla|oklch|oklab|color-mix|light-dark)\s*\(/i, `${file}: color literals or local calculations are prohibited`);
   assert.doesNotMatch(source, /(?<![-\w])(?:black|white)(?![-\w])/i, `${file}: use the neutral/mask roles`);
-  assert.doesNotMatch(source, /--(?:color-inversion|surface-lightness-step|panel-lightness-rise|panel-lightness-floor|control-hover-brightness|text-chroma-ceiling|semantic-readable-dark-weight|background-(?:main|raised|panel|muted(?:-derived)?)|(?:accent|danger)-(?:main|soft|strong|readable)|text-(?:main|secondary|muted|link)|field-bg)\s*:/, `${file}: global roles and coefficients belong to tokens`);
+  assert.doesNotMatch(source, /--(?:color-inversion|surface-lightness-step|panel-lightness-rise|panel-lightness-floor|control-hover-brightness|text-chroma-ceiling|semantic-readable-dark-weight|background-(?:main|raised|panel|muted(?:-derived)?)|(?:accent|danger)-(?:main|soft|strong|readable)|text-(?:main|secondary|secondary-weight|muted|link)|field-bg)\s*:/, `${file}: global roles and coefficients belong to tokens`);
   for (const parameter of source.matchAll(/--control-hover-lightness-step:\s*([^;]+);/g)) assert.equal(parameter[1].trim(), '0', `${file}: only documented no-hover may opt out with zero`);
   for (const match of source.matchAll(/color\.([\w-]+)\(/g)) {
     const allowed = file === 'components/_control-states.scss' && match[1] === 'tone'
@@ -32,8 +32,8 @@ compileString('@use "sass:meta";\n' + [...colorWords].map(word => `@debug "#{met
 });
 const themes = clean(await readFile('src/themes/_index.scss', 'utf8'));
 const definitions = [...themes.matchAll(/(--[\w-]+)\s*:/g)].map(match => match[1]);
-const allowedThemeRoles = new Set(['--color-inversion', '--select-arrow', '--select-arrow-hover', '--tds-bg', '--tds-button', '--tds-text', '--tds-destructive-text']);
-assert.deepEqual([...new Set(definitions.filter(role => !allowedThemeRoles.has(role)))], [], 'themes supply source colors and direction only');
+const allowedThemeRoles = new Set(['--color-inversion', '--text-secondary-weight', '--select-arrow', '--select-arrow-hover', '--tds-bg', '--tds-button', '--tds-text', '--tds-destructive-text']);
+assert.deepEqual([...new Set(definitions.filter(role => !allowedThemeRoles.has(role)))], [], 'themes may only supply palette inputs and select shared theme parameters');
 if (process.argv.includes('--write')) await writeFile('docs/color-consumers.json', JSON.stringify({ componentFiles, foundationFiles: files.length - componentFiles, declarations: inventory.length, consumers: inventory }, null, 2) + '\n');
 console.log(`Color contract: ${componentFiles} component files + ${files.length - componentFiles} base/utility files; ${inventory.length} role consumers; no local paint formulas or theme-specific role overrides.`);
 export { inventory };

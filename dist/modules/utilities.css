@@ -149,6 +149,9 @@
   .tg-text-display {
     font-size: var(--fs-display);
   }
+  .tg-fw-light {
+    font-weight: var(--fw-light);
+  }
   .tg-fw-regular, .tg-disclosure__trigger--regular {
     font-weight: var(--fw-regular);
   }

@@ -1,5 +1,9 @@
 @use '../layers';
 @use 'color-formulas' as color;
+$secondary-weight-light: 59%;
+$secondary-weight-desktop-dark: 60%;
+$secondary-weight-ios-dark: 52%;
+
 @layer tds.tokens {
   :root {
     --layout-reading-width: 48rem;
@@ -13,6 +17,7 @@
     --fs-sm: clamp(.8125rem, .78rem + .25vw, .875rem);
     --fs: 1rem;
     --fs-lg: clamp(1rem, .98rem + .35vw, 1.125rem);
+    --fw-light: 300;
     --fw-regular: 400;
     --fw-medium: 500;
     --fw-semibold: 600;
@@ -117,7 +122,9 @@
     --background-muted-derived: #{color.tone(var(--background-panel), var(--surface-lightness-step))};
     --background-muted: var(--background-muted-derived);
     --text-main: var(--text-color);
-    --text-secondary: #{color.mix(var(--text-main), 70%, var(--background-panel))};
+    // Для каждой штатной темы выбран минимальный целый процент основного текста,
+    // дающий контраст не ниже 4,5:1 и на панели, и на фоне поля (см. docs/color-system.md).
+    --text-secondary: #{color.mix(var(--text-main), var(--text-secondary-weight), var(--background-panel))};
     --accent-main: var(--button-color);
     --accent-strong: #{color.mix(var(--accent-main), 72%, var(--color-black))};
     --accent-soft: #{color.mix(var(--accent-main), 12%, var(--surface-bg))};
