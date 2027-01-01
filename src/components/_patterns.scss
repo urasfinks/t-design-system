@@ -84,6 +84,12 @@
       --disclosure-radius-end: 0px;
       border-inline: 0;
       border-block-end: 0;
+
+      // Follow the card edge without clipping focus rings or floating children.
+      // The closed trigger already accounts for the card's 1px border.
+      :where(.tg-card, .tg-card > .tg-col:last-child) > &:where(:last-child) {
+        --disclosure-radius-end: var(--radius-lg);
+      }
     }
     // Quiet trigger: the shared state engine keeps resting paint, without dimming children.
     &__trigger--no-hover {

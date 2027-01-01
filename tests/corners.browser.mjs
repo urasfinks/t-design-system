@@ -31,5 +31,53 @@ try {
       assert.ok(round.every(row => row[0] === 'round'));
     }
   }
+  const section = `<details class="tg-disclosure tg-disclosure--embedded">
+    <summary class="tg-disclosure__trigger">Входящие связи</summary>
+    <div class="tg-disclosure__content">Связи</div></details>`;
+  await page.evaluate(section => {
+    document.body.className = 'tg-p-layout';
+    document.body.innerHTML = ['', 'tg-col tg-gap-0'].map(group =>
+      `<section class="tg-card tg-col tg-gap-0 tg-p-0">${group ? `<div class="${group}">` : ''}
+        Карточка${section}${section}${group ? '</div>' : ''}</section>`).join('');
+    const content = document.querySelector('section:last-child details:last-child .tg-disclosure__content');
+    content.style.position = 'relative';
+    content.innerHTML = '<button class="tg-btn" style="position:absolute;top:100%">Меню</button>';
+  }, section);
+  for (const theme of ['light', 'dark', 'ios-dark']) for (const radius of ['', '32px']) {
+    for (const open of [false, true]) {
+      const cards = await page.evaluate(({ theme, radius, open }) => {
+        const root = document.documentElement;
+        root.dataset.theme = theme;
+        root.style.removeProperty('--corner-shape');
+        root.style.setProperty('--radius-lg', radius);
+        return [...document.querySelectorAll('section')].map(card => {
+          const [middle, last] = card.querySelectorAll('details');
+          last.open = open;
+          const trigger = last.querySelector('summary');
+          const outer = getComputedStyle(card);
+          const edge = getComputedStyle(last);
+          const inner = getComputedStyle(trigger);
+          return {
+            expected: outer.borderBottomLeftRadius,
+            ends: [edge.borderBottomLeftRadius, edge.borderBottomRightRadius],
+            flat: [edge.borderTopLeftRadius, getComputedStyle(middle).borderBottomLeftRadius],
+            trigger: inner.borderBottomLeftRadius,
+            overflow: [outer.overflow, edge.overflow]
+          };
+        });
+      }, { theme, radius, open });
+      for (const card of cards) {
+        assert.deepEqual(card.ends, [card.expected, card.expected]);
+        assert.deepEqual(card.flat, ['0px', '0px']);
+        assert.equal(card.trigger, open ? '0px' : (parseFloat(card.expected) - 1) + 'px');
+        assert.deepEqual(card.overflow, ['visible', 'visible']);
+      }
+    }
+  }
+  await page.keyboard.press('Tab');
+  const summary = page.locator('summary').last();
+  await summary.focus();
+  assert.ok(await summary.evaluate(el => el.matches(':focus-visible') && getComputedStyle(el).outlineStyle !== 'none'));
+  await page.locator('button').click({ timeout: 3000 });
   console.log(browser.browserType().name(), supported ? 'continuous corners' : 'radius fallback');
 } finally { await browser.close(); }

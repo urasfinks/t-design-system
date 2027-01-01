@@ -157,6 +157,9 @@
     border-inline: 0;
     border-block-end: 0;
   }
+  :where(.tg-card, .tg-card > .tg-col:last-child) > .tg-disclosure--embedded:where(:last-child) {
+    --disclosure-radius-end: var(--radius-lg);
+  }
   .tg-disclosure__trigger--no-hover {
     --control-hover-lightness-step: 0;
     --control-hover-bg: var(--control-idle-bg);

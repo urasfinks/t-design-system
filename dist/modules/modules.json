@@ -118,7 +118,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 20701
+      "bytes": 20850
     },
     {
       "name": "button-feedback",
