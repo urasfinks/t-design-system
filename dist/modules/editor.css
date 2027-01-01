@@ -91,7 +91,8 @@
     font-family: var(--font-family-mono);
   }
   .tg-editor__content code:not(pre code) {
-    padding: calc(var(--space-1) / 2) var(--space-2);
+    font-size: var(--fs-sm);
+    padding: calc(var(--space-1) * 0.375) calc(var(--space-1) * 1.75);
     border-radius: var(--radius-xs);
     corner-shape: var(--corner-shape);
     background: var(--background-muted);

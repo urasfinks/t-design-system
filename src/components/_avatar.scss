@@ -1,4 +1,3 @@
-@use 'inline-content';
 @use 'attached';
 @use '../base/corners';
 @use '../base/focus';
@@ -164,7 +163,7 @@ $action-host: ':where(a[href], button, summary)';
     justify-content: center;
     min-inline-size: 1.5rem;
     min-block-size: var(--switch-h);
-    @include inline-content.insets;
+    padding: calc(var(--space-1) / 2) var(--space-2);
     // A status is information, not an action: no outline at rest.
     border: 0;
     @include corners.apply(var(--radius-pill));

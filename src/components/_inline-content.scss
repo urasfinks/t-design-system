@@ -1,10 +1,5 @@
+@use '../base';
 @use '../base/corners';
-
-// A badge and a code fragment share insets. Only the badge needs a minimum
-// height: inline code must wrap with its paragraph without raising the line.
-@mixin insets {
-  padding: calc(var(--space-1) / 2) var(--space-2);
-}
 
 @mixin code {
   code {
@@ -13,7 +8,9 @@
 
   // Preformatted blocks own their own padding, background and scrolling.
   code:not(pre code) {
-    @include insets;
+    // Leave space between highlights even in compact table rows.
+    @include base.text-sm;
+    padding: calc(var(--space-1) * .375) calc(var(--space-1) * 1.75);
     @include corners.apply(var(--radius-xs));
     background: var(--background-muted);
     overflow-wrap: anywhere;

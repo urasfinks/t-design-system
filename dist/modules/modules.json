@@ -102,7 +102,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 17122
+      "bytes": 17168
     },
     {
       "name": "bottom-panel",
@@ -199,7 +199,7 @@
       "dependencies": [
         "core"
       ],
-      "bytes": 5958
+      "bytes": 6004
     },
     {
       "name": "actions",
