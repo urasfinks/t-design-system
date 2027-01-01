@@ -36,7 +36,7 @@ try {
   assert.equal(await input.evaluate(el => el === document.activeElement), true);
   assert.equal(await page.locator('#catalog-search-results [role="option"]').count(), SECTIONS);
   assert.match(await page.locator('#catalog-search-status').textContent(), new RegExp(String(SECTIONS)));
-  assert.equal(await page.locator('#catalog-search-results [role="option"]').first().locator('span').first().textContent(), 'Один язык для интерфейсов.', 'line breaks in headings become spaces');
+  assert.equal(await page.locator('#catalog-search-results [role="option"]').first().locator('span').first().textContent(), 'Каталог компонентов', 'line breaks in headings become spaces');
   await page.keyboard.press('Control+K');
   assert.equal(await page.locator('dialog[open]').count(), 1, 'shortcut does not reopen an active modal');
   await input.fill('  КНОПКИ  ');
