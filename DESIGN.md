@@ -18,8 +18,11 @@ The signature is the system itself: live components, clear examples, readable co
 - Spacing follows the existing 4 px scale. Rows, columns and grids share
   `--layout-gap` (normally 12 px) across both axes and nested layouts.
   [Verify spacing](docs/component-standard.md#расстояния-между-колонками)
-  by changing the token and measuring the resulting gaps. Cards use
-  `--card-padding`, and segments use `--option-gap` between choices.
+  by changing each token independently and measuring the resulting gaps.
+  Cards use `--card-padding` (normally 16 px), including sidebar cards.
+  A `tg-field` uses `--field-gap` (normally 8 px) between its label, control
+  and help text. Both tokens are defined on `:root` in the core token layer.
+  Segments use `--option-gap` between choices.
   On desktop, catalog example panels normally use 24 px of padding and
   catalog sections have 64 px of separation.
 - Cards use 16 px corners. Buttons and fields share 12 px corners; inset controls
@@ -42,7 +45,9 @@ The signature is the system itself: live components, clear examples, readable co
 - Flat cards use a border, not a shadow. Shadows distinguish floating overlays and genuinely layered or dragged surfaces.
   Selected segments and internal controls stay flat. Glass is an opt-in material demonstrated in
   the effects catalog, not the default surface.
-- Touch controls keep a minimum 44 px target; long labels wrap. Hover requires
+- Touch controls keep a minimum 44 px target. Long labels wrap by default.
+  [Single-line field labels](README.md#подпись-в-одну-строку) can keep the
+  beginning or end of a path when space is limited. Hover requires
   hover capability. Keyboard focus stays visible; reduced motion removes movement.
   Compact actions keep their visible size; `.tg-action-slot` reserves each extended
   hit target in wrapping groups. Named `.tg-scroll-region` containers become Tab

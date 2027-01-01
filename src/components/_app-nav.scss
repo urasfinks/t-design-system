@@ -72,7 +72,7 @@
     &:dir(rtl)::after { transform: rotate(90deg); }
     details[open] > &::after { transform: none; }
   }
-  .tg-sidebar__text { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tg-sidebar__text { min-inline-size: 0; @include base.truncate; }
   .tg-sidebar__footer {
     display: flex;
     align-items: center;

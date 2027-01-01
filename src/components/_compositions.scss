@@ -300,7 +300,7 @@
   .tg-contents { display: contents; }
   .tg-nowrap { flex-wrap: nowrap; }
   .tg-text-nowrap { white-space: nowrap; }
-  .tg-truncate { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .tg-truncate { @include base.truncate; }
   .tg-ms-auto { margin-inline-start: auto; }
   .tg-justify-start { justify-content: flex-start; }
   .tg-justify-center { justify-content: center; }
@@ -331,7 +331,7 @@
     > .tg-icon { inline-size: 1rem; block-size: 1rem; }
     > .tg-spinner { inline-size: .875rem; block-size: .875rem; }
   }
-  .tg-agent-step__label { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tg-agent-step__label { min-inline-size: 0; @include base.truncate; }
   .tg-agent-step__label code { font-family: var(--font-family-mono); }
   .tg-agent-step__time { font-variant-numeric: tabular-nums; }
   .tg-agent-step__detail {

@@ -296,6 +296,7 @@ macOS и гостевые страницы, которые сервер отда
 | Семантика | `--accent-text-color`, `--destructive-text-color`, `--subtitle-text-color`, `--section-header-text-color`, `--section-separator-color`, `--highlight-bg-color`, `--highlight-ficus-color` |
 | Шрифты | `--font-family`, `--fs-xs`, `--fs-sm`, `--fs`, `--fs-lg`, `--fs-display`, `--fw-regular`, `--fw-medium`, `--fw-semibold`, `--fw-bold` |
 | Ритм | `--space-1` … `--space-6`, `--space-8`, `--space-10`, `--space-12`, `--space-16` (4–64 px при 1rem = 16px) |
+| [Отступы панелей и полей](docs/component-standard.md#отступы-соседних-карточек) | `--layout-gap` между панелями, `--card-padding` внутри карточки, `--field-gap` между подписью, контролом и подсказкой |
 | Геометрия | `--radius-xs`, `--radius-sm`, `--radius`, `--radius-lg`, `--radius-pill`, `--control-h`, `--icon-avatar` |
 | Детали | `--border-color`, `--shadow-soft`, `--shadow-elev`, `--field-bg`, `--field-bg-hover`, `--safe-area-bottom` |
 | Состояния | `--choice-border-color` (граница невыбранных checkbox/radio), `--action-border-color` и `--border-action` (общая тихая рамка действий; ALPHA .04, усиленная при повышенном контрасте), `--disabled-opacity` (единая прозрачность недоступных контролов) |
@@ -556,7 +557,7 @@ button-feedback требует effects. При подключении `ui.js` в
 | --- | --- | --- |
 | Кнопка | `.tg-btn`, `--primary`, `--secondary`, `--ghost`, `--destructive` | `disabled`, `aria-busy`, `data-pressed` |
 | Иконкокнопка | `.tg-icon-btn`, `--primary` | Нужен `aria-label` |
-| Поля | `.tg-field`, `.tg-label`, `.tg-input`, `.tg-select`, `.tg-textarea`, `.tg-help` | `disabled`, `readonly`, `aria-invalid`, `.tg-help--error` |
+| Поля | `.tg-field`, [`.tg-label`](#подпись-в-одну-строку), `.tg-input`, `.tg-select`, `.tg-textarea`, `.tg-help` | `disabled`, `readonly`, `aria-invalid`, `.tg-help--error` |
 | Нативный выбор | `.tg-choice`, `.tg-check`, `.tg-radio` | Нативные `checked`, `disabled`; граница без выбора — `--choice-border-color` |
 | Числа | `.tg-num`, `.tg-table__num` (на `th`/`td`) | Табличные цифры и выравнивание к концу строки для сумм и количеств |
 | Переключатель | `.tg-switch` + `.tg-switch__knob` | `role="switch"`, `aria-checked` |
@@ -636,6 +637,38 @@ button-feedback требует effects. При подключении `ui.js` в
 </dialog>
 ```
 
+### Подпись в одну строку
+
+Укажите, какая часть длинной подписи должна остаться видимой. Ширину задаёт
+контейнер, многоточие появляется только при переполнении. Прокрутки нет.
+При модульной сборке подключите `core` и `forms`, для поиска в примере
+добавьте `patterns`. JavaScript не нужен.
+
+| Классы | Поведение в узкой колонке |
+| --- | --- |
+| `tg-label` | Весь текст с переносами |
+| `tg-label tg-label--keep-start` | Сохраняет начало, например `/Проекты/Магазин/…` |
+| `tg-label tg-label--keep-end` | Сохраняет конец, например `…/Макеты/Оплата.pdf` |
+
+```html
+<div class="tg-field">
+  <label class="tg-label tg-label--keep-end" for="file-search">
+    <bdi dir="ltr">/Проекты/Магазин/Личный кабинет/Макеты/Оплата.pdf</bdi>
+  </label>
+  <div class="tg-search">
+    <input class="tg-search__input" id="file-search" type="search" placeholder="Поиск в файле">
+  </div>
+</div>
+```
+
+Для показа начала замените `tg-label--keep-end` на `tg-label--keep-start`.
+Сохраняйте в HTML полную подпись и связь `for` с `id` поля. В путях и именах
+файлов `<bdi dir="ltr">` сохраняет порядок цифр и знаков. Для текста на языке
+интерфейса используйте `<bdi>` с автоматическим направлением. В интерфейсе RTL
+начало строки находится справа. Для пути слева направо в таком интерфейсе
+поставьте `dir="ltr"` и на саму подпись. Если пользователь должен видеть всю
+подпись, оставьте переносы или дайте отдельный способ прочитать полный текст.
+
 ## Компоновка и утилиты
 
 - `.tg-container`: центрированный контейнер до 72rem с внутренним отступом.
@@ -648,6 +681,10 @@ button-feedback требует effects. При подключении `ui.js` в
   Если компонент уже задаёт собственную сетку, например `.tg-card__body`,
   подключите тот же зазор через `.tg-gap-layout`. Для другого шага выбирайте
   числовую утилиту, например `.tg-gap-4` для 16 px.
+- Для одинаковых отступов соседних панелей используйте `.tg-card` и
+  `.tg-card.tg-sidebar` без `.tg-p-*`. Подпись, поле ввода или поиск и подсказку
+  объединяйте в `.tg-field` без `.tg-gap-*`. По умолчанию `--card-padding`
+  равен `--space-4` (16 px), а `--field-gap` равен `--space-2` (8 px).
 - `.tg-p-layout` задаёт поля по краям контейнера. `.tg-mt-layout` и `.tg-mb-layout`
   добавляют такой же отступ перед блоком и после него. Используйте их там,
   где нет родительского зазора, например после `legend` внутри `fieldset`.

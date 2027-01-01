@@ -30,7 +30,7 @@
   .tg-player__meta {
     display: grid;
     min-inline-size: 0;
-    > strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    > strong { @include base.truncate; }
     > span { color: var(--text-secondary); }
   }
   .tg-player__progress {

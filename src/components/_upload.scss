@@ -93,7 +93,7 @@
   .tg-upload__name {
     display: grid;
     min-inline-size: 0;
-    > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    > :first-child { @include base.truncate; }
     > :not(:first-child) { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
   }
   .tg-upload__item[data-state='error'] .tg-upload__name > :not(:first-child) { color: var(--danger-readable); }

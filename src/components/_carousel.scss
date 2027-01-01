@@ -185,9 +185,7 @@
     &#{focus.$visible} { outline: 2px solid var(--text-link); outline-offset: -3px; }
     > span {
       @include media-surface.caption;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      @include base.truncate;
     }
     @media (width > 36rem) {
       &[aria-expanded='false'] > span {

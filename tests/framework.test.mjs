@@ -23,15 +23,30 @@ test('layout containers and matching edge spacing use one layout token', async (
   assert.match(text, /\.tg-mt-layout\s*\{\s*margin-block-start:\s*var\(--layout-gap\)/);
   assert.match(text, /\.tg-mb-layout\s*\{\s*margin-block-end:\s*var\(--layout-gap\)/);
 });
-test('catalog layouts do not pin the default gap with a spacing utility', async () => {
+test('card padding and field gap have one default each in the core token layer', async () => {
+  const core = await readFile('dist/modules/core.css', 'utf8');
+  const root = core.match(/@layer tds\.tokens\s*\{\s*:root\s*\{([^}]*)/)?.[1];
+  assert.ok(root, 'core must define the shared tokens on :root');
+  const text = await css();
+  for (const [role, step] of [['--card-padding', 4], ['--field-gap', 2]]) {
+    assert.ok(root.includes(`${role}: var(--space-${step});`), `${role} must default to --space-${step} on :root`);
+    const declarations = text.match(new RegExp(`^\\s*${role}\\s*:`, 'gm'));
+    assert.equal(declarations?.length, 1, `${role} must not be reset by a component`);
+  }
+  assert.match(text, /\.tg-card\s*\{[^}]*padding:\s*var\(--card-padding\)/);
+  assert.match(text, /\.tg-field\s*\{[^}]*gap:\s*var\(--field-gap\)/);
+});
+test('catalog layouts do not override shared spacing with utilities', async () => {
   const violations = [];
   for (const file of (await readdir('docs')).filter(name => name.endsWith('.html'))) {
     const html = await readFile('docs/' + file, 'utf8');
     for (const match of html.matchAll(/\bclass\s*=\s*(["'])(.*?)\1/gs)) {
       const classes = match[2].split(/\s+/);
-      if ((classes.some(name => ['tg-row', 'tg-col', 'tg-grid'].includes(name)) &&
-          classes.some(name => ['tg-gap-3', 'tg-gap-space-3'].includes(name))) ||
-          (classes.includes('tg-gap-layout') && classes.some(name => /^tg-gap-(?:space-)?\d+$/.test(name)))) {
+      const layout = classes.some(name => ['tg-row', 'tg-col', 'tg-grid'].includes(name));
+      if ((layout && classes.some(name => ['tg-gap-3', 'tg-gap-space-3'].includes(name))) ||
+          (classes.includes('tg-gap-layout') && classes.some(name => /^tg-gap-(?:space-)?\d+$/.test(name))) ||
+          (classes.includes('tg-card') && classes.some(name => /^tg-p-(?:layout|\d+)$/.test(name))) ||
+          (classes.includes('tg-field') && (layout || classes.some(name => name.startsWith('tg-gap-'))))) {
         violations.push(`${file}:${html.slice(0, match.index).split('\n').length} ${match[2]}`);
       }
     }

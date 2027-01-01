@@ -25,7 +25,12 @@ try {
   const families = await page.locator('main section[data-catalog-title]').evaluateAll(nodes => nodes.map(node => node.id));
   assert.equal(families[families.indexOf('buttons') + 1], 'forms', 'standard inputs follow buttons immediately');
   assert.equal(await page.locator('#inputs-overview [data-example]').count(), 1, 'standard inputs share one HTML example');
-  assert.equal(await page.locator('#inputs-overview tbody > tr').count(), 15, 'native and compound input categories remain discoverable');
+  assert.equal(await page.locator('#inputs-overview tbody > tr').count(), 16, 'fields and label variants remain discoverable');
+  const labelRow = page.locator('#inputs-overview tr:has(#label-overflow)');
+  const labelHTML = await labelRow.locator('td > details.example-code code').textContent();
+  for (const side of ['start', 'end']) {
+    assert.ok(labelHTML.includes('tg-label--keep-' + side), 'copyable label preserving the ' + side);
+  }
   for (const selector of ['input[type="number"]', 'input[type="password"]', 'input[type="date"]', 'input[type="time"]', 'input[type="color"]', 'input[type="file"]', 'textarea', 'select', 'input[type="checkbox"]', 'input[type="radio"]', '[role="switch"]', 'input[type="range"]']) {
     assert.ok(await page.locator(`#inputs-overview ${selector}`).count() > 0, `${selector} is in the standard overview`);
   }

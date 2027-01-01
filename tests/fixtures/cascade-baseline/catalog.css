@@ -146,7 +146,7 @@ h1 > span { color: var(--text-link); }
 }
 .catalog-overview-title { margin: 0; font-size: var(--fs-sm); line-height: 1.4; scroll-margin-block-start: calc(var(--catalog-header) + var(--space-4)); }
 .catalog-overview th > .class-tag { display: block; margin-block-start: var(--space-2); }
-.class-tag > span { display: inline-block; max-inline-size: 100%; overflow-wrap: anywhere; vertical-align: top; }
+.class-tag > span { display: inline-block; max-inline-size: 100%; overflow-wrap: anywhere; }
 .catalog-overview td > p { max-inline-size: 65ch; font-size: var(--catalog-text); line-height: 1.6; }
 .catalog-overview td > .example-code { margin-block-start: var(--space-4); }
 .example-rule { margin: 0; padding: var(--space-4) var(--example-inset); border-top: var(--border); color: var(--text-secondary); font-size: var(--catalog-text); line-height: 1.6; text-wrap: pretty; padding-inline-end: max(var(--example-inset), calc(100% - 72ch - var(--example-inset))); }
@@ -217,7 +217,7 @@ pre { max-width: 100%; margin: 0; }
   .hero-description { max-width: 42ch; }
   .hero-actions { gap: var(--space-4); font-size: var(--fs-sm); }
   .preview-stage { padding: var(--space-5); }
-  .app-preview { max-width: none; padding: var(--space-5); }
+  .app-preview { max-width: none; }
   .feature-strip { grid-template-columns: 1fr; gap: var(--space-4); }
   .feature-strip > div { grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: var(--space-3); align-items: baseline; }
   .catalog-section, .example-panel + .section-heading { padding-top: var(--space-12); }
@@ -232,7 +232,7 @@ pre { max-width: 100%; margin: 0; }
   pre { padding: var(--space-5); }
 }
 @media (max-width: 380px) {
-  .preview-stage, .app-preview { padding: var(--space-4); }
+  .preview-stage { padding: var(--space-4); }
   .brand { font-size: .8125rem; }
   .theme-select { max-width: 7rem; }
 }
@@ -307,7 +307,6 @@ dialog.catalog-search.is-instant[open] { animation: none; }
 
 
 /* Component examples: stages and sizing for the spec examples, never component paint. */
-.toolbar-stage { display: grid; place-items: center; min-block-size: 9rem; padding: var(--space-6); border: 1px dashed var(--control-border-color); corner-shape: var(--corner-shape); border-radius: var(--radius-lg); background-color: var(--background-main); background-image: radial-gradient(var(--border-color) 1px, transparent 1px); background-size: 1rem 1rem; }
 .toolbar-zoom { min-inline-size: 3.25rem; text-align: center; font-size: var(--fs-sm); }
 .copy-demo > .tg-copy { max-inline-size: 26rem; }
 .spec-stack { display: grid; gap: var(--space-6); min-inline-size: 0; }

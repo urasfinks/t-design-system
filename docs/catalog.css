@@ -217,7 +217,7 @@ pre { max-width: 100%; margin: 0; }
   .hero-description { max-width: 42ch; }
   .hero-actions { gap: var(--space-4); font-size: var(--fs-sm); }
   .preview-stage { padding: var(--space-5); }
-  .app-preview { max-width: none; padding: var(--space-5); }
+  .app-preview { max-width: none; }
   .feature-strip { grid-template-columns: 1fr; gap: var(--space-4); }
   .feature-strip > div { grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: var(--space-3); align-items: baseline; }
   .catalog-section, .example-panel + .section-heading { padding-top: var(--space-12); }
@@ -232,7 +232,7 @@ pre { max-width: 100%; margin: 0; }
   pre { padding: var(--space-5); }
 }
 @media (max-width: 380px) {
-  .preview-stage, .app-preview { padding: var(--space-4); }
+  .preview-stage { padding: var(--space-4); }
   .brand { font-size: .8125rem; }
   .theme-select { max-width: 7rem; }
 }

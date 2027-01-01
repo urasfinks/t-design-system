@@ -65,6 +65,7 @@
   <optgroup label="Ввод и выбор">
     <option value="forms">Формы ввода</option>
     <option value="field-basics">Формы ввода / Input: поля и состояния</option>
+    <option value="label-overflow">Формы ввода / Подпись в одну строку</option>
     <option value="input-textarea">Формы ввода / Textarea: многострочный текст</option>
     <option value="input-select">Формы ввода / Select: выбор из списка</option>
     <option value="choice-basics">Формы ввода / Checkbox: независимый выбор</option>
@@ -242,6 +243,7 @@
   <div class="nav-group" role="group" aria-labelledby="nav-group-3"><span class="nav-group-label" id="nav-group-3">Ввод и выбор</span>
 <div class="catalog-nav-family"><details><summary class="catalog-nav-toggle" data-nav-target="forms"><svg class="tg-icon catalog-nav-chevron" viewBox="0 0 24 24" aria-hidden="true"><use href="../dist/icons/chevron-right.svg#chevron-right"></use></svg><span>Формы ввода</span></summary><div class="catalog-nav-children"><a href="#forms" class="nav-link"><span>Обзор раздела</span></a>
 <a href="#field-basics" class="nav-link"><span>Input: поля и состояния</span></a>
+<a href="#label-overflow" class="nav-link"><span>Подпись в одну строку</span></a>
 <a href="#input-textarea" class="nav-link"><span>Textarea: многострочный текст</span></a>
 <a href="#input-select" class="nav-link"><span>Select: выбор из списка</span></a>
 <a href="#choice-basics" class="nav-link"><span>Checkbox: независимый выбор</span></a>
@@ -388,7 +390,7 @@
 
 <div class="preview-stage" id="scene-preview">
     <div class="preview-label">Пример интерфейса · из компонентов ниже</div>
-    <article class="app-preview tg-card tg-no-border tg-p-5" data-ui aria-label="Пример интерфейса">
+    <article class="app-preview tg-card tg-no-border" data-ui aria-label="Пример интерфейса">
       <div class="preview-top"><span class="preview-icon"><svg viewBox="0 0 24 24" class="tg-icon" aria-hidden="true"><use href="../dist/icons/grid.svg#grid"></use></svg></span><span class="tg-badge tg-badge--secondary">Пространство</span></div>
       <h2 class="tg-header__title tg-mb-2 tg-text-lg tg-fw-semibold">Всё на своих местах</h2><p class="tg-text-muted tg-text-sm tg-mt-0 tg-mb-0">Небольшие детали. Цельный интерфейс.</p>
       <div class="tg-list tg-list--plain tg-mt-5">
@@ -749,6 +751,21 @@
 <div class="tg-field"><label class="tg-label tg-text-sm tg-fw-medium" for="demo-email">Электронная почта<span class="tg-label__required tg-fw-semibold" aria-hidden="true">*</span></label><input class="tg-input" id="demo-email" name="email" type="email" required autocomplete="email" spellcheck="false" value="mail@" aria-invalid="true" aria-describedby="email-error"><p id="email-error" class="tg-help tg-help--error tg-text-sm">Укажите адрес целиком, например name@mail.ru.</p></div>
 <div class="tg-field"><label class="tg-label tg-text-sm tg-fw-medium" for="demo-disabled">Идентификатор</label><input class="tg-input" id="demo-disabled" name="workspace_id" value="Будет создан автоматически" disabled><p class="tg-help tg-text-sm">Пример недоступного поля.</p></div>
 </div><p class="tg-text-sm tg-text-muted">Рамка поля обозначает место ввода. Placeholder не заменяет подпись. <code translate="no">aria-invalid</code> всегда сопровождается связанной текстовой ошибкой: красный цвет только поддерживает текст.</p></td></tr>
+<tr><th class="tg-fw-semibold" scope="row"><h3 id="label-overflow" class="catalog-overview-title tg-fw-bold" data-catalog-title="Подпись в одну строку" data-catalog-parent="forms" data-catalog-group="Ввод и выбор" data-search-keywords="label многоточие обрезка переполнение начало конец путь без переноса ellipsis truncate">Подпись в одну строку</h3><code translate="no" class="class-tag">.tg-label · .tg-label--keep-start · .tg-label--keep-end</code></th><td data-label="Примеры"><div class="example-body tg-col" data-ui>
+<div class="tg-grid">
+  <div class="tg-field">
+    <label class="tg-label tg-label--keep-start tg-text-sm tg-fw-medium" for="demo-label-start"><bdi dir="ltr">/Проекты/Интернет-магазин/Личный кабинет/История заказов/Макеты для разработки/Подтверждение оплаты</bdi></label>
+    <div class="tg-search"><input class="tg-search__input" type="search" id="demo-label-start" name="project_query" placeholder="Поиск в папке" aria-describedby="demo-label-start-help"></div>
+    <p class="tg-help tg-text-sm" id="demo-label-start-help">Видно начало пути с названием проекта.</p>
+  </div>
+  <div class="tg-field">
+    <label class="tg-label tg-label--keep-end tg-text-sm tg-fw-medium" for="demo-label-end"><bdi dir="ltr">/Проекты/Интернет-магазин/Личный кабинет/История заказов/Макеты для разработки/Подтверждение оплаты</bdi></label>
+    <div class="tg-search"><input class="tg-search__input" type="search" id="demo-label-end" name="folder_query" placeholder="Поиск в папке" aria-describedby="demo-label-end-help"></div>
+    <p class="tg-help tg-text-sm" id="demo-label-end-help">Виден конец пути с названием папки.</p>
+  </div>
+</div>
+</div><p class="tg-text-sm tg-text-muted">Добавьте к <code translate="no" class="class-tag">.tg-label</code> один модификатор. <code translate="no" class="class-tag">.tg-label--keep-start</code> сохраняет начало, <code translate="no" class="class-tag">.tg-label--keep-end</code> — конец. При нехватке места появится многоточие без переноса и прокрутки.</p>
+<p class="tg-text-sm tg-text-muted">Оставьте полный путь в <code translate="no">&lt;bdi dir="ltr"&gt;</code>, чтобы сохранить порядок знаков. Без модификатора подпись переносится.</p></td></tr>
 <tr><th class="tg-fw-semibold" scope="row"><h3 id="input-textarea" class="catalog-overview-title tg-fw-bold" data-catalog-title="Textarea: многострочный текст" data-catalog-parent="forms" data-catalog-group="Ввод и выбор">Textarea: многострочный текст</h3><code translate="no" class="class-tag">.tg-textarea</code></th><td data-label="Примеры"><div class="example-body tg-col" data-ui>
 <div class="tg-field form-wide"><label class="tg-label tg-text-sm tg-fw-medium" for="demo-bio">О себе</label><textarea class="tg-textarea" id="demo-bio" name="bio" placeholder="Несколько слов о том, чем вы занимаетесь…" rows="3"></textarea></div>
 </div><p class="tg-text-sm tg-text-muted">Многострочное поле для свободного текста. Подпись остаётся видимой, placeholder показывает пример ответа.</p></td></tr>
@@ -1905,7 +1922,7 @@
   <div class="tg-empty" id="icon-empty" hidden><h3 class="tg-empty__title tg-text-lg tg-fw-semibold">Иконки не найдены</h3><p class="tg-empty__description">Попробуйте другой запрос.</p></div>
   <p class="tg-label tg-text-sm tg-fw-medium">Разметка выбранной иконки</p>
   <div class="tg-col">
-    <pre translate="no" class="tg-code-block code-block tg-card tg-text-xs"><code translate="no" id="icon-markup" tabindex="0" aria-label="Разметка выбранной иконки"></code></pre>
+    <pre translate="no" class="tg-code-block code-block tg-text-xs"><code translate="no" id="icon-markup" tabindex="0" aria-label="Разметка выбранной иконки"></code></pre>
     <div class="tg-row">
       <button class="tg-btn tg-btn--secondary tg-fw-medium" id="icon-copy" type="button">Скопировать разметку</button>
       <span id="icon-copy-status" role="status" aria-live="polite"></span>

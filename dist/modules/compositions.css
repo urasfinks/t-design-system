@@ -448,8 +448,8 @@
   }
   .tg-truncate {
     overflow: hidden;
-    white-space: nowrap;
     text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .tg-ms-auto {
     margin-inline-start: auto;

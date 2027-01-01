@@ -5,11 +5,13 @@ import { openCatalog } from './helpers/catalog-page.mjs';
 const { browser, page, close } = await openCatalog({ port: 4268, path: '/docs/#nav-tabs' });
 try {
   const clean = await browser.newPage({ reducedMotion: 'reduce' });
+  const labelExample = '.tg-grid:has(#demo-label-start)';
   const cases = [
     '.tg-tabs--segmented', '.tg-tabs--vertical', '.tg-tabs--collapsed-labels', '.tg-tabs--underline',
     'fieldset:has([name="notify"])', 'fieldset:has([name="plan"])',
     '.tg-row:has(> .tg-field #demo-guests)', '.tg-row:has(> #demo-ring)',
-    '.pricing-card > .tg-card__body', '.tg-glass > .tg-header', '#demo-banner-maintenance'
+    '.pricing-card > .tg-card__body', '.tg-glass > .tg-header', '#demo-banner-maintenance',
+    labelExample
   ];
   const snippets = await page.evaluate(selectors => selectors.map(selector => {
     const el = document.querySelector(selector);
@@ -38,6 +40,15 @@ try {
     for (const tab of [page, clean]) await tab.setViewportSize({ width, height: 900 });
     const standalone = await clean.evaluate(geometry, cases);
     assert.deepEqual(standalone, await page.evaluate(geometry, cases), 'Copied HTML at ' + width);
+    // Both the viewport (responsive text size) and the available column width matter.
+    const available = await page.locator(labelExample).evaluate(el => el.getBoundingClientRect().width);
+    await clean.locator(labelExample).evaluate((el, width) => el.style.inlineSize = width + 'px', available);
+    const labelMetrics = grid => Array.from(grid.querySelectorAll('label'), el => {
+      const { direction, textOverflow } = getComputedStyle(el);
+      return [direction, textOverflow, el.clientWidth, el.clientHeight, el.scrollWidth];
+    });
+    assert.deepEqual(await clean.locator(labelExample).evaluate(labelMetrics),
+      await page.locator(labelExample).evaluate(labelMetrics), 'Copied single-line labels at ' + width);
     const [regular, vertical, collapsed, underline] = standalone;
     for (const tab of [regular, vertical, collapsed, underline]) {
       const gap = width <= 700 ? '4px' : tab === underline ? '20px' : '8px';

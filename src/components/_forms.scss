@@ -9,7 +9,7 @@
     // Neighbouring fields may have different amounts of help text. Free space
     // stays below the content instead of stretching labels and native controls.
     align-content: start;
-    gap: var(--space-2);
+    gap: var(--field-gap);
     min-inline-size: 0;
   }
 
@@ -20,6 +20,20 @@
   }
 
   .tg-label { overflow-wrap: anywhere; }
+  .tg-label--keep-start, .tg-label--keep-end {
+    display: block;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    @include base.truncate(clip);
+  }
+  // The block direction places the ellipsis. A nested bdi preserves the
+  // direction of the text itself, including punctuation in file paths.
+  .tg-label--keep-end {
+    direction: rtl;
+    text-align: end;
+    &:dir(rtl) { direction: ltr; }
+  }
+
   .tg-help {
     margin: 0;
     color: var(--text-secondary);
@@ -395,11 +409,9 @@
   .tg-copy__value {
     flex: 1 1 auto;
     min-inline-size: 0;
-    overflow: hidden;
+    @include base.truncate;
     color: var(--text-color);
     font-family: var(--font-family-mono);
-    text-overflow: ellipsis;
-    white-space: nowrap;
     -webkit-user-select: all;
     user-select: all;
     background: none;

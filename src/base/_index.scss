@@ -5,6 +5,14 @@
 // Shared by the small text utility and the badge's default typography.
 @mixin text-sm { font-size: var(--fs-sm); }
 
+// Labels use clip to prevent scrolling even during selection. Existing controls
+// keep their hidden overflow and the associated flex item sizing.
+@mixin truncate($overflow: hidden) {
+  overflow: $overflow;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 @layer tds.reset {
   *, *::before, *::after { box-sizing: border-box; }
   :where(html) { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }

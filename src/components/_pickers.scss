@@ -40,7 +40,7 @@
     &:dir(rtl) { background-position: left var(--space-3) center; }
     > .tg-icon, > .tg-avatar { flex: 0 0 auto; }
     > .tg-avatar { --icon-avatar: 1.75rem; margin-block: calc(var(--space-1) * -1); padding: 0; border-width: 0; }
-    > :not(.tg-icon, .tg-avatar) { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    > :not(.tg-icon, .tg-avatar) { min-inline-size: 0; @include base.truncate; }
     // While its list is open the trigger keeps the hovered and focused look, like a field in focus.
     &:focus-visible, &[aria-expanded='true'] {
       outline: none;

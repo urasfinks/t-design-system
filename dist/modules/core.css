@@ -3,6 +3,8 @@
   :root {
     --layout-reading-width: 48rem;
     --layout-gap: var(--space-3);
+    --card-padding: var(--space-4);
+    --field-gap: var(--space-2);
     --composer-reserved-size: 10rem;
     --composer-input-max-size: calc(var(--space-16) * 2);
     --media-max-size: 55dvh;

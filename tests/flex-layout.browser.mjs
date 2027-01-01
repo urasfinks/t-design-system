@@ -99,5 +99,63 @@ try {
       nodes.map(el => getComputedStyle(el).padding));
     assert.deepEqual(padding, [inset, '12px', inset, inset, inset]);
   }
-  console.log('Flexible containers, equal row, column and grid gaps, and card insets passed.');
+  // Measure the visible edges of a search and a regular field, including a nested card.
+  await page.evaluate(() => {
+    document.documentElement.style.removeProperty('--space-4');
+    document.body.innerHTML = `
+      <div class="tg-row tg-nowrap">
+        <aside class="tg-card tg-sidebar">
+          <form class="tg-field" role="search">
+            <label class="tg-label" for="query">Path</label>
+            <div class="tg-search"><input type="search" class="tg-search__input" id="query"></div>
+            <p class="tg-help">Search the tree</p>
+          </form>
+        </aside>
+        <section class="tg-card tg-grow tg-col">
+          <div class="tg-field">
+            <label class="tg-label" for="id">ID</label>
+            <input class="tg-input" id="id">
+            <p class="tg-help">Project ID</p>
+          </div>
+          <div class="tg-card">
+            <div class="tg-field">
+              <label class="tg-label" for="name">Name</label>
+              <input class="tg-input" id="name">
+              <p class="tg-help">Project name</p>
+            </div>
+          </div>
+        </section>
+      </div>`;
+  });
+  for (const theme of ['light', 'dark', 'ios-dark']) {
+    await page.evaluate(value => document.documentElement.dataset.theme = value, theme);
+    const measure = (token, value) => page.evaluate(([token, value]) => {
+      const root = document.documentElement;
+      if (token) root.style.setProperty(token, value + 'px');
+      const rect = el => el.getBoundingClientRect();
+      const [tree, panel] = document.querySelector('.tg-row').children;
+      const fields = Array.from(document.querySelectorAll('.tg-field'), field => {
+        const card = field.parentElement;
+        const border = getComputedStyle(card);
+        const [label, control, help] = Array.from(field.children, rect);
+        return [label.top - rect(card).top - parseFloat(border.borderTopWidth),
+          control.left - rect(card).left - parseFloat(border.borderLeftWidth),
+          control.top - label.bottom, help.top - control.bottom];
+      });
+      const layout = rect(panel).left - rect(tree).right;
+      if (token) root.style.removeProperty(token);
+      return { layout, fields };
+    }, [token, value]);
+    for (const [token, value, layout, inset, gap] of [
+      [null, null, 12, 16, 8],
+      ['--space-2', 10, 12, 16, 10],
+      ['--card-padding', 23, 12, 23, 8],
+      ['--field-gap', 11, 12, 16, 11],
+      ['--layout-gap', 19, 19, 16, 8],
+    ]) {
+      assert.deepEqual(await measure(token, value), { layout, fields: Array(3).fill([inset, inset, gap, gap]) },
+        `${theme}: ${token ?? 'defaults'}`);
+    }
+  }
+  console.log('Flexible containers, layout gaps, card insets and field gaps passed.');
 } finally { await browser.close(); }
